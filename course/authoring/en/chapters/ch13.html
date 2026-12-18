@@ -1,0 +1,234 @@
+<section data-topic="ch13-t01" data-title="Loggers" data-kind="practice" data-objective="Loggers" data-sources="t1-historical-pdf t2-logger">
+  <article class="slide" id="ch13-t01-s01">
+    <h2>Loggers</h2>
+    <p class="claim">A logger is an object that records data and stores it in a database. There are two types:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Data logger:</strong> records the values of one or more variables at the same time, such as temperature and speed.</li>
+          <li><strong>Event logger:</strong> records the properties of one or more events, such as a login or a changed value.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>DataStore:</strong> Every logger needs a DataStore (chapter 12). Two or more loggers can share the same one.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch13-t02" data-title="Data logger" data-kind="practice" data-objective="Data logger" data-sources="t1-legacy-m07 t1-historical-pdf t2-data-logger t2-logger-add t2-logger-deadband">
+  <article class="slide" id="ch13-t02-s01">
+    <h2>Main properties</h2>
+    <p class="claim">At every sample, the <strong>DataLogger</strong> adds a record to a table.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Property</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Variables to log</strong></td><td>Model tags, CommDriver tags, or object properties</td></tr>
+            <tr><td><strong>Sampling mode</strong></td><td>When the values are recorded</td></tr>
+            <tr><td><strong>Store</strong></td><td>The DataStore that saves the records</td></tr>
+            <tr><td><strong>Table name</strong></td><td>Optional: the database table where records are stored</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch13-t02-s02">
+    <h2>Sampling modes</h2>
+    <p class="claim">The <strong>Sampling mode</strong> decides when a record is added.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Periodic:</strong> records all the variables at every <strong>Sampling period</strong>.</li>
+          <li><strong>Change in value:</strong> checks the variables at every <strong>Polling time</strong> and records only those that changed.</li>
+          <li><strong>None:</strong> records only when you call the <strong>Log</strong> method.</li>
+        </ul>
+        <p>The format of a period is <code>dd:hh:mm:ss.fff</code>, e.g., <code>00:00:00:05.000</code> = 5 seconds.</p>
+      </div>
+      <div class="note">
+        <p><strong>Deadband:</strong> The minimum change to record, as an absolute value or a percentage. It applies to Change in value.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch13-t02-s03">
+    <h2>Table columns</h2>
+    <p class="claim">Optix creates the table and its columns automatically.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Timestamp:</strong> date and time of the sample (UTC).</li>
+          <li><strong>LocalTimestamp:</strong> local time, if <strong>Log local time</strong> is True.</li>
+          <li><strong>One column for each variable:</strong> its value at the time of the sample.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>For each variable:</strong> You can also store its own timestamp (<strong>Log timestamp</strong>) and the result of the reading from the controller (<strong>Log operation code</strong>).</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch13-t03" data-title="Event logger" data-kind="practice" data-objective="Event logger" data-sources="t1-legacy-m07 t1-historical-pdf t2-event-logger t2-event-logger-add">
+  <article class="slide" id="ch13-t03-s01">
+    <h2>Configuration</h2>
+    <p class="claim">The <strong>EventLogger</strong> records event properties (e.g., variable changes, user actions) to a DataStore.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Event source:</strong> an object, or empty for the whole project. With <strong>Listen subtree</strong>, its child nodes are included.</li>
+          <li><strong>Event type:</strong> the event to record.</li>
+          <li><strong>Event fields to log:</strong> the columns of the table.</li>
+          <li><strong>Database:</strong> where the records are stored.</li>
+        </ul>
+      </div>
+      <div class="note ok">
+        <p><strong>Many events:</strong> One EventLogger can record several types of events. Add one <strong>Event configuration</strong> for each.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch13-t03-s02">
+    <h2>Record structure</h2>
+    <p class="claim">At every event, a new record is added with the fields you selected. For a changed value:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Field</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Time</strong></td><td>Timestamp of the event</td></tr>
+            <tr><td><strong>Client User ID</strong></td><td>The user who triggered the event</td></tr>
+            <tr><td><strong>Source Node</strong></td><td>The object that generated the event</td></tr>
+            <tr><td><strong>Old Value</strong></td><td>The value before the change</td></tr>
+            <tr><td><strong>New Value</strong></td><td>The value after the change</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch13-t03-s03">
+    <h2>Record user actions</h2>
+    <p class="claim">The <strong>Audit Event Logger</strong> in the Template Library is ready to record user actions.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Event type</th><th>What it records</th></tr></thead>
+          <tbody>
+            <tr><td><strong>UserSessionEvent</strong></td><td>Login and logout</td></tr>
+            <tr><td><strong>AuditWriteUpdateEventType</strong></td><td>A user changes a value</td></tr>
+            <tr><td><strong>AuditUpdateMethodEvent</strong></td><td>A user runs a method</td></tr>
+            <tr><td><strong>RecipeApplicationEvent</strong></td><td>A recipe is applied</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Non-interactive sessions excluded:</strong> Set it to True to record only the actions of the users, not the changes made by the application logic.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch13-t04" data-title="View and export the data" data-kind="practice" data-objective="View and export the data" data-sources="t1-legacy-m07 t1-historical-pdf t2-logger-view t1-table-export">
+  <article class="slide" id="ch13-t04-s01">
+    <h2>View and export the data</h2>
+    <p class="claim">DataLogger and EventLogger records are shown in the same way, with a <strong>Data grid</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add a Data grid to a Screen: <strong>New → Data controls → Data grid</strong>.</li>
+          <li>Drag &amp; drop the logger onto it. The grid is automatically configured.</li>
+          <li>Customize the query, the columns, and the sorting in the Properties.</li>
+          <li>To show new records, call the <strong>Refresh</strong> method from a button or set <strong>Auto refresh time</strong>.</li>
+        </ol>
+      </div>
+      <div class="note ok">
+        <p><strong>Export:</strong> To save the data to a CSV file, use the <strong>Data Logger Exporter</strong> or the <strong>Generic Table Exporter</strong> script of the Template Library.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch13-t05" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m07 t1-historical-pdf t2-data-logger t2-event-logger t2-sqlite-store t2-combo">
+  <article class="slide" id="ch13-t05-s01">
+    <h2>Exercise 1 — DataLogger with Periodic Sampling</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add an <strong>Embedded database</strong> DataStore to the project.</li>
+          <li>Add a <strong>DataLogger</strong>, configure it to log 2–3 Model variables.</li>
+          <li>Set <strong>Sampling mode</strong> to <strong>Periodic</strong> and <strong>Sampling period</strong> to <code>00:00:00:05.000</code> (5 seconds).</li>
+          <li>Assign the Embedded database as the target DataStore.</li>
+          <li>Run the project. You will check the records in the next exercise.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch13-t05-s02">
+    <h2>Exercise 2 — DataGrid Viewer</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>On a Screen, add a <strong>Data grid</strong>.</li>
+          <li>Drag &amp; drop the DataLogger onto the Data grid.</li>
+          <li>Run the project: the grid should display logged records.</li>
+          <li>Add a Button with a <strong>Refresh</strong> command (local method of the Data grid).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch13-t05-s03">
+    <h2>Exercise 3 — Manual Log &amp; Start/Stop</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add a Button with a <strong>MouseClick</strong> event that calls the DataLogger's <strong>Log</strong> method (triggers a manual log entry).</li>
+          <li>Create a Boolean Model variable <code>Logging</code> and link it to the <strong>Checked</strong> property of a Switch.</li>
+          <li>Link the <strong>Sampling mode</strong> of the DataLogger to <code>Logging</code> with a <strong>Conditional Converter</strong>: True = Periodic (1), False = None (0).</li>
+          <li>Run the project, stop the logger with the Switch, change values, then trigger manual logs to verify.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch13-t05-s04">
+    <h2>Exercise 4 — Filter with a Combo Box</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add an Int32 variable <code>Line</code> to the DataLogger.</li>
+          <li>Add a Combo box with the database as <strong>Model</strong> and this <strong>Query</strong>: <code>SELECT DISTINCT Line FROM DataLogger1</code>.</li>
+          <li>Set <strong>Display value path</strong> and <strong>Selected value path</strong> to <code>Line</code>.</li>
+          <li>In the Data grid, build the <strong>Query</strong> with a String formatter: <code>SELECT * FROM DataLogger1 WHERE Line = {0:sql_literal}</code>. Link <code>{0}</code> to the <strong>Selected value</strong> of the Combo box.</li>
+          <li>Run the project, change <code>Line</code> a few times, and select a line.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch13-t05-s05">
+    <h2>Exercise 5 — Back Up and Restore the Database</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add three buttons for the methods of the Embedded database: <strong>Backup</strong>, <strong>Restore</strong>, and <strong>Query</strong> with <code>DELETE FROM DataLogger1</code>.</li>
+          <li>Use the same file path for Backup and Restore.</li>
+          <li>Run the project, make a backup, delete the rows, and refresh the grid.</li>
+          <li>Restore the backup and refresh: the rows are back.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch13-t05-s06">
+    <h2>Exercise 6 — EventLogger</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add an <strong>EventLogger</strong> to the project.</li>
+          <li>Set <strong>Event source</strong> to a Model variable and <strong>Event type</strong> to <code>AuditWriteUpdateEventType</code>.</li>
+          <li>Select the event fields to log (Time, Client User ID, Source Node, Old Value, New Value) and assign the DataStore.</li>
+          <li>Add a <strong>Data grid</strong> and drag &amp; drop the EventLogger onto it.</li>
+          <li>Run the project, change the variable value from the UI, and verify the event log entries appear in the grid.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

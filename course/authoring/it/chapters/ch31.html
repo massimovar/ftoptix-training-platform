@@ -1,0 +1,111 @@
+<section data-topic="ch31-t01" data-title="Come funziona" data-kind="practice" data-objective="Come funziona" data-sources="t1-historical-pdf t1-timeline t1-auth-modes t2-auth">
+  <article class="slide" id="ch31-t01-s01">
+    <h2>Login con un server esterno</h2>
+    <p class="claim">Optix può inoltrare il login a un servizio esterno.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Nessun utente locale da creare:</strong> al primo login, Optix aggiunge l'utente al progetto.</li>
+          <li><strong>Il server controlla sempre il login:</strong> Optix non salva le password.</li>
+          <li><strong>Server non raggiungibile:</strong> gli utenti non possono fare il login.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch31-t01-s02">
+    <h2>Servizi di autenticazione</h2>
+    <p class="claim">Scegli il servizio che la tua azienda usa già.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Servizio</th><th>Dettagli</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Active Directory</strong></td><td>Gli utenti di un dominio Windows</td></tr>
+            <tr><td><strong>LDAP</strong></td><td>Anche nella versione sicura, LDAPS</td></tr>
+            <tr><td><strong>OAuth 2.0</strong></td><td>Login su una pagina web del server. Richiede PKCE e un endpoint JWKS</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch31-t02" data-title="Configurare l&#x27;autenticazione" data-kind="practice" data-objective="Configurare l&#x27;autenticazione" data-sources="t1-historical-pdf t1-auth-modes t2-auth-oauth t2-oauth-sample t2-oauth-entra">
+  <article class="slide" id="ch31-t02-s01">
+    <h2>Active Directory e LDAP</h2>
+    <p class="claim">Seleziona il nodo del progetto e apri <strong>Authentication</strong> nelle Properties.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Cosa inserire</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Authentication mode</strong></td><td>Domain only, Domain and local o Any</td></tr>
+            <tr><td><strong>Default user folder</strong></td><td>Dove Optix aggiunge gli utenti che fanno il login</td></tr>
+            <tr><td><strong>Default domain name</strong></td><td>Nome del dominio</td></tr>
+            <tr><td><strong>Domain server address</strong></td><td>Indirizzo del server</td></tr>
+            <tr><td><strong>CA certificate file</strong></td><td>Certificato esportato dal server: obbligatorio per LDAP e per i client Linux</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Client Windows nel dominio:</strong> Puoi lasciare vuoti gli ultimi tre campi.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch31-t02-s02">
+    <h2>OAuth 2.0</h2>
+    <p class="claim">Imposta <strong>Authentication mode</strong> su <strong>OAuth 2.0</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Cosa inserire</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Issuer, Domain</strong></td><td>Indirizzo del server</td></tr>
+            <tr><td><strong>Authorization path, Token path, JWKS path</strong></td><td>Percorsi degli endpoint del server</td></tr>
+            <tr><td><strong>Client ID</strong></td><td>ID dell'applicazione sul server</td></tr>
+            <tr><td><strong>Redirect URI</strong></td><td>Dove torna il server dopo il login</td></tr>
+            <tr><td><strong>Name claim, Group claim</strong></td><td>Campi del token con il nome utente e i gruppi</td></tr>
+            <tr><td><strong>Additional scopes, Audience</strong></td><td>Solo se il server li richiede</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Esempi:</strong> <a href="https://github.com/FactoryTalk-Optix/Optix_Sample_OAuth2" target="_blank" rel="noopener">Optix_Sample_OAuth2</a> e <a href="https://github.com/FactoryTalk-Optix/Optix_Sample_OAuth_EntraID" target="_blank" rel="noopener">Optix_Sample_OAuth_EntraID</a> su GitHub.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch31-t03" data-title="Gruppi e ruoli" data-kind="practice" data-objective="Gruppi e ruoli" data-sources="t1-historical-pdf t1-timeline t2-group-sample">
+  <article class="slide" id="ch31-t03-s01">
+    <h2>Gruppi del server</h2>
+    <p class="claim">Optix collega i gruppi del server ai gruppi del progetto con lo stesso nome.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Chiedi l'elenco dei gruppi a chi amministra il server.</li>
+          <li>Crea nel progetto gruppi con gli stessi nomi.</li>
+          <li>Usali per proteggere gli oggetti della UI.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Esempio:</strong> Se user1 è in "operators" sul server, può usare ciò che il gruppo "operators" può usare nel progetto.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch31-t03-s02">
+    <h2>Assegnare i ruoli a runtime</h2>
+    <p class="claim">Se non hai l'elenco dei gruppi, usa i ruoli.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea i ruoli nel progetto e usali per proteggere gli oggetti della UI.</li>
+          <li>Distribuisci il progetto.</li>
+          <li>A runtime, crea i gruppi con gli stessi nomi del server.</li>
+          <li>Assegna uno o più ruoli a ogni gruppo.</li>
+        </ol>
+      </div>
+      <div class="note ok">
+        <p><strong>Esempio:</strong> <a href="https://github.com/FactoryTalk-Optix/Optix_Sample_AssignRolesToGroupsAtRuntime" target="_blank" rel="noopener">Optix_Sample_AssignRolesToGroupsAtRuntime</a> su GitHub.</p>
+      </div>
+    </div>
+  </article>
+</section>

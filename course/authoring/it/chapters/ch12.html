@@ -1,0 +1,329 @@
+<section data-topic="ch12-t01" data-title="DataStore" data-kind="practice" data-objective="DataStore" data-sources="t1-legacy-m07 t1-historical-pdf t2-database">
+  <article class="slide" id="ch12-t01-s01">
+    <h2>Tipi di DataStore</h2>
+    <p class="claim">Un <strong>DataStore</strong> è il livello di astrazione tra il tuo progetto e il motore del database.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Tipo di DataStore</th><th>Motore</th><th>Quando usarlo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Embedded database</strong></td><td>SQLite</td><td>Locale, autonomo, senza server esterno. È la scelta predefinita.</td></tr>
+            <tr><td><strong>ODBC database</strong></td><td>SQL Server, MySQL</td><td>Database aziendali tramite driver ODBC.</td></tr>
+            <tr><td><strong>InfluxDB remoto</strong></td><td>InfluxDB</td><td>Serie temporali su un server dedicato.</td></tr>
+            <tr><td><strong>InfluxDB locale</strong></td><td>InfluxDB</td><td>Serie temporali salvate in locale.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t01-s02">
+    <h2>Oggetti che usano un DataStore</h2>
+    <p class="claim">Alcuni oggetti leggono i dati da un DataStore, altri li scrivono.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Oggetto</th><th>Interazione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Data grid, List box, Combo box</strong></td><td>Query (legge i dati)</td></tr>
+            <tr><td><strong>Trend</strong></td><td>Query (legge i dati da visualizzare)</td></tr>
+            <tr><td><strong>DataLogger, EventLogger</strong></td><td>Store (scrive i dati)</td></tr>
+            <tr><td><strong>Ricetta</strong></td><td>Store e query (legge e scrive)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch12-t02" data-title="Embedded database" data-kind="practice" data-objective="Embedded database" data-sources="t1-legacy-m07 t2-database t2-database-table t2-sqlite-store t1-table-export">
+  <article class="slide" id="ch12-t02-s01">
+    <h2>Proprietà principali</h2>
+    <p class="claim">L'Embedded database è un database SQLite all'interno del tuo progetto.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>In memory:</strong> True = i dati si perdono quando l'applicazione si riavvia. False = i dati restano.</li>
+          <li><strong>Filename:</strong> nome personalizzato del file del database.</li>
+          <li><strong>Record limit:</strong> quando una tabella lo supera, i record più vecchi vengono eliminati.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Record limit:</strong> La tabella deve avere una colonna <code>Timestamp</code> o <code>Time</code>. I logger la aggiungono da soli.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t02-s02">
+    <h2>Dove si trova il file</h2>
+    <p class="claim">Il database è un file <code>.sqlite</code> che puoi aprire con strumenti esterni.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Emulator:</strong> lavora su una copia del progetto in una cartella temporanea. I dati ci sono ancora all'avvio successivo.</li>
+          <li><strong>Runtime:</strong> il file è <code>&lt;ProjectDir&gt;\ApplicationFiles\&lt;DBName&gt;.sqlite</code>.</li>
+          <li><strong>Strumenti esterni:</strong> SQLite Browser (leggero, open source) o DBeaver (supporta diversi motori di database).</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> Il Runtime blocca il file <code>.sqlite</code>. Ferma il Runtime prima di aprire il database con uno strumento esterno.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t02-s03">
+    <h2>Backup ed esportazione</h2>
+    <p class="claim">Puoi salvare tutto il database in un file, oppure esportare una sola tabella.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Backup</strong> e <strong>Restore:</strong> metodi dell'Embedded database che lo salvano in un file e lo ricaricano mentre l'applicazione è in esecuzione.</li>
+          <li><strong>Generic Table Exporter:</strong> script della Template Library che esporta una tabella in CSV.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch12-t03" data-title="Database ODBC" data-kind="practice" data-objective="Database ODBC" data-sources="t1-historical-pdf t2-odbc t2-sql-create t2-sql-roles">
+  <article class="slide" id="ch12-t03-s01">
+    <h2>Proprietà ODBC</h2>
+    <p class="claim">Un database ODBC collega il tuo progetto a un server <strong>SQL Server</strong> o <strong>MySQL</strong> esterno.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>DBMS type</strong></td><td>SQL Server o MySQL</td></tr>
+            <tr><td><strong>DSN</strong></td><td>Facoltativo, solo su Windows: nome della ODBC Data Source</td></tr>
+            <tr><td><strong>Server</strong></td><td>Indirizzo IP, hostname o <code>Hostname\Instance Name</code></td></tr>
+            <tr><td><strong>TCP Port</strong></td><td>0 = porta predefinita (1433 per SQL Server, 3306 per MySQL)</td></tr>
+            <tr><td><strong>Database</strong></td><td>Nome del database sul server</td></tr>
+            <tr><td><strong>Username, Password</strong></td><td>Utente che può leggere e scrivere le tabelle</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> Optix non crea il database. Crealo prima sul server.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t03-s02">
+    <h2>Preparare SQL Server</h2>
+    <p class="claim">Con <strong>SQL Server Management Studio</strong> crea prima il database, poi il suo utente.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Seleziona <strong>Databases → New Database</strong> e inserisci un nome.</li>
+          <li>Seleziona <strong>Security → Logins → New Login</strong> e crea l'utente.</li>
+          <li>In <strong>User Mapping</strong>, seleziona il database e assegna il ruolo <strong>db_owner</strong>.</li>
+          <li>In Optix, inserisci lo stesso database, utente e password nel database ODBC.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t03-s03">
+    <h2>ODBC Data Source (DSN)</h2>
+    <p class="claim">Su Windows, un <strong>DSN</strong> può conservare i dati di connessione fuori dal progetto. È facoltativo.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Installa il driver: <strong>ODBC Driver 17 for SQL Server</strong> o <strong>MySQL Unicode</strong>.</li>
+          <li>Apri <strong>ODBC Data Sources (64-bit)</strong> in Windows e aggiungi una data source.</li>
+          <li>Imposta il nome, il database predefinito, l'utente e la password.</li>
+          <li>Inserisci lo stesso nome nella proprietà <strong>DSN</strong> in Optix.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>DSN:</strong> Se lo imposti, fornisce tutte le proprietà di connessione. Server, TCP Port, Database, Username e Password non possono cambiarle.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch12-t04" data-title="InfluxDB" data-kind="practice" data-objective="InfluxDB" data-sources="t1-historical-pdf t2-influx t2-influx-tokens t2-influx-buckets t2-influx-container t2-influx-limits">
+  <article class="slide" id="ch12-t04-s01">
+    <h2>Proprietà InfluxDB</h2>
+    <p class="claim"><strong>InfluxDB</strong> è un database per serie temporali. Queste proprietà collegano un server remoto.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Server, TCP Port</strong></td><td>Indirizzo e porta del server (di solito 8086)</td></tr>
+            <tr><td><strong>Organization</strong></td><td>Organizzazione definita sul server</td></tr>
+            <tr><td><strong>Bucket</strong></td><td>Dove si salvano i dati, con il loro tempo di conservazione</td></tr>
+            <tr><td><strong>Token</strong></td><td>Token di accesso creato sul server</td></tr>
+            <tr><td><strong>Use SSL</strong></td><td>Consigliato, per una connessione sicura</td></tr>
+            <tr><td><strong>Server Certificate</strong></td><td>Certificato esportato dal server</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Interfaccia web:</strong> Token, bucket, conservazione dei dati e accesso degli utenti si configurano nell'interfaccia web di InfluxDB.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t04-s02">
+    <h2>Server di prova con Docker</h2>
+    <p class="claim">Questo file Docker Compose avvia un server InfluxDB per le tue prove.</p>
+    <div class="slide-body">
+      <pre><code>services:
+  influxdb:
+    image: influxdb:2
+    container_name: influxdb
+    ports:
+      - '8086:8086'                                    # TCP Port in Optix
+    volumes:
+      - influxdb-storage:/var/lib/influxdb2
+    restart: unless-stopped
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=admin_pass
+      - DOCKER_INFLUXDB_INIT_ORG=organization          # Organization in Optix
+      - DOCKER_INFLUXDB_INIT_BUCKET=bucket             # Bucket in Optix
+      - DOCKER_INFLUXDB_INIT_RETENTION=4w              # Per quanto conservare i dati
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=MySecretToken # Token in Optix
+volumes:
+  influxdb-storage:</code></pre>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t04-s03">
+    <h2>Limitazioni</h2>
+    <p class="claim">InfluxDB è fatto per le serie temporali, quindi non può fare tutto quello che fa un database relazionale.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Il linguaggio di query <strong>Flux</strong> non è supportato. Optix traduce solo alcuni comandi SQL.</li>
+          <li>Le <strong>ricette</strong> non possono usare un database InfluxDB.</li>
+          <li>Gli orologi del dispositivo e del server devono essere sincronizzati.</li>
+          <li>I record con la stessa data e ora vengono sovrascritti.</li>
+        </ul>
+      </div>
+      <div class="note ok">
+        <p><strong>Tags:</strong> Per conservare i record con la stessa data e ora, collega la proprietà <strong>Tags</strong> della tabella a un valore unico, per esempio il nome dell'allarme.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch12-t05" data-title="Data grid, List box e Combo box" data-kind="practice" data-objective="Data grid, List box e Combo box" data-sources="t1-legacy-m07 t1-historical-pdf t2-grid t2-combo t2-data-controls">
+  <article class="slide" id="ch12-t05-s01">
+    <h2>Proprietà comuni</h2>
+    <p class="claim">Questi oggetti mostrano i dati di un database, ma anche di una cartella o di un oggetto.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Model</strong></td><td>L'origine dei dati: un DataStore, una cartella o un oggetto</td></tr>
+            <tr><td><strong>Item kind</strong></td><td>Facoltativo: tipo degli elementi, per sceglierne i campi in progettazione</td></tr>
+            <tr><td><strong>Query</strong></td><td>Query SQL per filtrare e ordinare i dati</td></tr>
+            <tr><td><strong>Selected item</strong></td><td>NodeId dell'elemento selezionato</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Refresh:</strong> Chiama questo metodo per aggiornare i dati su richiesta, per esempio da un pulsante.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t05-s02">
+    <h2>Colonne della Data grid</h2>
+    <p class="claim">Trascina una tabella del database su una <strong>Data grid</strong>, poi configura le colonne.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Text:</strong> il campo da mostrare, <code>{Item}/ColumnName</code>. Per un database ODBC, scrivi a mano il nome della colonna.</li>
+          <li><strong>Title:</strong> l'intestazione della colonna.</li>
+          <li><strong>Order by:</strong> il campo usato per ordinare le righe. Impostalo in almeno una colonna.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Auto refresh time:</strong> Questa proprietà della Data grid indica ogni quanto i dati vengono riletti. Con 0 è disattivata.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t05-s03">
+    <h2>Combo box e List box</h2>
+    <p class="claim">Funzionano come una Data grid, ma servono a <strong>selezionare un valore</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Display value path</strong></td><td>La proprietà mostrata nell'elenco</td></tr>
+            <tr><td><strong>Selected value path</strong></td><td>La proprietà salvata come valore selezionato</td></tr>
+            <tr><td><strong>Selected value</strong></td><td>La selezione attuale. Puoi collegarla a una variabile.</td></tr>
+            <tr><td><strong>Mode</strong> (solo Combo box)</td><td>Normal, Search (cerca un elemento scrivendo) o Editable (anche valori nuovi)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch12-t06" data-title="Query sul database" data-kind="practice" data-objective="Query sul database" data-sources="t1-legacy-m07 t1-historical-pdf t2-sql t2-sql-format">
+  <article class="slide" id="ch12-t06-s01">
+    <h2>SQL supportato</h2>
+    <p class="claim">Optix supporta un sottoinsieme dell'<strong>SQL standard</strong> e lo traduce per ogni database.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Supportati:</strong> <code>SELECT</code> (anche con <code>JOIN</code>), <code>UPDATE</code>, <code>DELETE</code></li>
+          <li><strong>Solo per tabelle e indici:</strong> <code>CREATE</code>, <code>DROP</code></li>
+          <li><strong>Non supportati:</strong> dialetti specifici come T-SQL, MySQL o Flux</li>
+          <li><strong><code>INSERT</code>:</strong> non disponibile nelle query. Le righe le aggiungono i logger, le ricette o il C#.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>InfluxDB:</strong> Supporta meno comandi, per esempio niente <code>UPDATE</code> e niente <code>JOIN</code>.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t06-s02">
+    <h2>Segnaposto</h2>
+    <p class="claim">Costruisci una query con lo <strong>String formatter</strong> e usa questi segnaposto per le parti che cambiano.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Segnaposto</th><th>Scopo</th><th>Esempio</th></tr></thead>
+          <tbody>
+            <tr><td><code>{0:sql_identifier}</code></td><td>Nomi di colonne e tabelle</td><td><code>SELECT {0:sql_identifier} FROM Table1</code></td></tr>
+            <tr><td><code>{0:sql_literal}</code></td><td>Valori: numeri, stringhe, date</td><td><code>SELECT * FROM Table1 WHERE Speed &gt; {0:sql_literal}</code></td></tr>
+          </tbody>
+        </table>
+        <p>Esempio con entrambi, per leggere i record dopo un certo istante:</p>
+        <p><code>SELECT * FROM {0:sql_identifier} WHERE Timestamp &gt; {1:sql_literal}</code></p>
+      </div>
+      <div class="note ok">
+        <p><strong>Perché:</strong> Evitano l'SQL injection e formattano ogni valore in modo corretto.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch12-t06-s03">
+    <h2>Tre modi di usare un database</h2>
+    <p class="claim">Scegli il modo più semplice che fa quello che ti serve.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li><strong>Loggers:</strong> DataLogger ed EventLogger scrivono i record in automatico. Non serve SQL.</li>
+          <li><strong>Metodi SQL:</strong> chiama il metodo <strong>Query</strong> del DataStore da un evento. Adatto alle query semplici.</li>
+          <li><strong>Script NetLogic:</strong> accesso completo in C#: costruisci query, leggi i risultati, gestisci gli errori. Massima flessibilità.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Consiglio:</strong> Dopo aver scritto un valore in una TextBox o SpinBox, premi Invio prima di chiamare un metodo del database. Altrimenti il valore non è ancora applicato.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch12-t07" data-title="Store and Forward" data-kind="practice" data-objective="Store and Forward" data-sources="t1-timeline t2-store-forward t2-odbc t2-influx">
+  <article class="slide" id="ch12-t07-s01">
+    <h2>Store and Forward</h2>
+    <p class="claim">Quando un database esterno non è raggiungibile, Optix tiene i dati in un <strong>buffer locale</strong> e li invia quando la connessione torna.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Dove funziona:</strong> ODBC e InfluxDB remoto.</li>
+          <li><strong>SF Enabled:</strong> proprietà del DataStore che lo attiva.</li>
+          <li><strong>SF Buffer usage:</strong> mostra quanti record sono in attesa nel buffer.</li>
+          <li><strong>SF Buffer overflow:</strong> diventa True quando il buffer è pieno.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>

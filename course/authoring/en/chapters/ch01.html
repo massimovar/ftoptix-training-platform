@@ -1,0 +1,268 @@
+<section data-topic="ch01-t01" data-title="Architecture Overview" data-kind="practice" data-objective="Architecture Overview" data-sources="t1-legacy-m00">
+  <article class="slide" id="ch01-t01-s01">
+    <h2>Architecture Overview</h2>
+    <p class="claim">FactoryTalk Optix is composed of three main pieces that work together from design to production:</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>🖥 FactoryTalk Optix Studio</h4>
+          <p>The <strong>Integrated Development Environment (IDE)</strong> used to design and deploy HMI and IIoT applications. Available both <em>on-premise</em> (installed on a local PC) and <em>as a service</em> (cloud instance compatible with any HTML5 browser).</p>
+        </div>
+        <div class="col">
+          <h4>📦 FactoryTalk Optix Application</h4>
+          <p>The <strong>compiled, portable application</strong> that combines the project code and the Runtime executable for the target (HMI panel or iPC). This is what actually runs on the device.</p>
+        </div>
+        <div class="col">
+          <h4>🔧 Runtime Tools</h4>
+          <p>A set of tools installed on the target device:<br>
+          <strong>Update Server</strong> — allows deployment of applications from Studio to the target.<br>
+          <strong>License Manager</strong> — manages the Runtime entitlements on the target device.</p>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Key insight</strong><br>
+      All applications are <em>cross-platform by design</em>. The developer does not need to choose or even know which deployment target will be used. The same project runs on Windows iPCs, OptixPanels, or Linux devices.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch01-t02" data-title="Key Features" data-kind="practice" data-objective="Key Features" data-sources="t1-legacy-m00">
+  <article class="slide" id="ch01-t02-s01">
+    <h2>Key Features</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <thead><tr><th>Category</th><th>Features</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Design</strong></td><td>Object-oriented paradigm, Software as a Service (WebIDE), Version Control (Git)</td></tr>
+            <tr><td><strong>Graphics &amp; Deployment</strong></td><td>Cross-platform, Universal UI, Audit trail</td></tr>
+            <tr><td><strong>Extensibility</strong></td><td>Natively OPC-UA, Template Libraries, C# scripting (.NET)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch01-t03" data-title="Studio Flavours" data-kind="practice" data-objective="Studio Flavours" data-sources="t1-legacy-m00">
+  <article class="slide" id="ch01-t03-s01">
+    <h2>Studio Flavours</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="cols">
+        <div class="col">
+          <h4>Standard <span class="badge ok">FREE</span></h4>
+          <ul>
+            <li>Installed on local PC</li>
+            <li>Design and deploy applications from your PC</li>
+            <li>No screens, tags, alarms or other Runtime features limitations</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>PRO <span class="badge">SUBSCRIPTION</span></h4>
+          <ul>
+            <li>All Standard capabilities, plus:</li>
+            <li><strong>Version Control System</strong> (Git on project and libraries) for multi-user collaboration</li>
+            <li>Design applications using the <strong>web-based Studio</strong> (WebIDE)</li>
+            <li>Annual subscription per user</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch01-t04" data-title="Runtime Token Model" data-kind="practice" data-objective="Runtime Token Model" data-sources="t1-legacy-m00 t1-timeline t1-feature-tokens">
+  <article class="slide" id="ch01-t04-s01">
+    <h2>Runtime Token Model</h2>
+    <p class="claim">Every <strong>feature</strong> used by the Runtime has a cost measured in <strong>tokens</strong>. The license size defines how many tokens are available.</p>
+    <div class="slide-body">
+      <div class="cols wide-first">
+        <div class="col">
+          <h4>Base tokens</h4>
+          <table>
+            <thead><tr><th>License Size</th><th>Tokens (iPC)</th><th>OptixPanel Compact</th><th>OptixPanel Standard</th></tr></thead>
+            <tbody>
+              <tr><td>XS</td><td>5</td><td>—</td><td>—</td></tr>
+              <tr><td>S</td><td>8</td><td>8</td><td>—</td></tr>
+              <tr><td>M</td><td>11</td><td>11</td><td>11</td></tr>
+              <tr><td>L</td><td>15</td><td>—</td><td>15</td></tr>
+              <tr><td>XL</td><td>21</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col">
+          <h4>Extended tokens</h4>
+          <p>Advanced features need an <strong>Extended package</strong>, added to the base license: XXS&nbsp;=&nbsp;3 tokens, XS&nbsp;=&nbsp;5, S&nbsp;=&nbsp;10.</p>
+          <table class="compact">
+            <thead><tr><th>Feature</th><th>Tokens</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Workstation Clients</td><td>1–5</td><td>1→1, 3→2, 5→3, 10→5</td></tr>
+              <tr><td>High Availability Cluster</td><td>3</td><td>Three nodes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="note ok">
+        <p><strong>Remember</strong><br>
+        The number of tags exchanged with the PLC is <strong>not counted</strong> by the license manager. Licensing is based on features, not tags!</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch01-t04-s02">
+    <h2>Token Cost per Feature</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols">
+        <table class="compact">
+          <thead><tr><th>Feature</th><th>Tokens</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Native UI</td><td>1</td><td></td></tr>
+            <tr><td>Web UI</td><td>1–7</td><td>Clients: 1→1, 3→2, 5→3, 10→5, 20→7</td></tr>
+            <tr><td>Alarms</td><td>1</td><td>Retentivity and event logging included</td></tr>
+            <tr><td>Event Logger</td><td>1</td><td>Requires at least one Database</td></tr>
+            <tr><td>DataLogger</td><td>1</td><td>Requires at least one Database</td></tr>
+            <tr><td>Recipes</td><td>1</td><td></td></tr>
+            <tr><td>Report</td><td>1</td><td></td></tr>
+            <tr><td>Retentivity</td><td>1</td><td></td></tr>
+            <tr><td>Audit Signature</td><td>1</td><td></td></tr>
+            <tr><td>Active Directory</td><td>1</td><td></td></tr>
+          </tbody>
+        </table>
+        <table class="compact">
+          <thead><tr><th>Feature</th><th>Tokens</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Comm Driver</td><td>1–2</td><td>1 station→1, multiple stations→2</td></tr>
+            <tr><td>Rockwell Hardware</td><td>−1</td><td>On controller connections</td></tr>
+            <tr><td>Runtime Tag Upload</td><td>1</td><td>Siemens S7 and Beckhoff</td></tr>
+            <tr><td>Embedded DB</td><td>0–1</td><td>SQLite→0, InfluxDB→1</td></tr>
+            <tr><td>ODBC Database</td><td>1–3</td><td>1 DB→1, 3 DB→2, 5 DB→3</td></tr>
+            <tr><td>Store and Forward</td><td>1</td><td></td></tr>
+            <tr><td>OPC-UA Server</td><td>1–7</td><td>Same scale as Web UI</td></tr>
+            <tr><td>OPC-UA Client</td><td>1–2</td><td>Same scale as Comm Driver</td></tr>
+            <tr><td>MQTT Broker</td><td>1</td><td>Up to 25 clients</td></tr>
+            <tr><td>MQTT Client</td><td>1–2</td><td>Publisher→1, Subscriber→1, for each third-party broker</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Dependencies consume tokens too!</strong></p>
+        <ul>
+          <li><strong>Event Logger</strong> and <strong>DataLogger</strong> require at least one <em>Database</em> (SQLite +0, others +1 or more) — can share the same DB.</li>
+          <li>Always count dependent features separately in your token budget.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch01-t04-s03">
+    <h2>Sizing Examples</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="cols">
+        <div class="col">
+          <h4>Small HMI → License S (8 tokens)</h4>
+          <table class="compact">
+            <tbody>
+              <tr><td>Native UI</td><td>1</td></tr>
+              <tr><td>Alarms</td><td>1</td></tr>
+              <tr><td>EventLogger</td><td>1</td></tr>
+              <tr><td>DataLogger</td><td>1</td></tr>
+              <tr><td>Embedded DB (shared)</td><td>0</td></tr>
+              <tr><td>Recipes</td><td>1</td></tr>
+              <tr><td>Comm Driver (1 station)</td><td>1</td></tr>
+            </tbody>
+            <tfoot><tr><td><strong>Total</strong></td><td><strong>6</strong></td></tr></tfoot>
+          </table>
+        </div>
+        <div class="col">
+          <h4>Medium HMI → License M (11 tokens)</h4>
+          <table class="compact">
+            <tbody>
+              <tr><td>Native UI</td><td>1</td></tr>
+              <tr><td>Web UI (3 clients)</td><td>2</td></tr>
+              <tr><td>Alarms</td><td>1</td></tr>
+              <tr><td>EventLogger</td><td>1</td></tr>
+              <tr><td>DataLogger</td><td>1</td></tr>
+              <tr><td>Embedded DB (shared)</td><td>0</td></tr>
+              <tr><td>Retentivity</td><td>1</td></tr>
+              <tr><td>Recipes</td><td>1</td></tr>
+              <tr><td>Comm Driver (multi-station)</td><td>2</td></tr>
+            </tbody>
+            <tfoot><tr><td><strong>Total</strong></td><td><strong>10</strong></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch01-t05" data-title="Ready to Start" data-kind="practice" data-objective="Ready to Start" data-sources="t1-legacy-m00">
+  <article class="slide" id="ch01-t05-s01">
+    <h2>Download and Install</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Create a <strong>MyRockwell account</strong></li>
+          <li>Download <strong>Optix Studio Standard</strong> for free from <code>compatibility.rockwellautomation.com</code></li>
+          <li>Optix Studio PRO is available as a <strong>90-day trial</strong> from <code>home.cloud.rockwellautomation.com</code></li>
+          <li>Install <strong>FactoryTalk Logix Echo</strong> for PLC simulation during hands-on exercises</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch01-t06" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m00">
+  <article class="slide" id="ch01-t06-s01">
+    <h2>Exercise 1 — Install FT Optix Studio</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Create a <strong>MyRockwell</strong> account at <code>home.cloud.rockwellautomation.com</code>.</li>
+          <li>Download and install <strong>FT Optix Studio Standard</strong> (free) from the compatibility portal.</li>
+          <li>Launch Studio, create a new <strong>blank project</strong> and explore the default folder structure.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch01-t06-s02">
+    <h2>Exercise 2 — Token Sizing Challenge</h2>
+    <p class="claim">A customer needs a project with the following requirements:</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <ul>
+            <li>Local touch screen + Web UI for 5 concurrent tablets</li>
+            <li>2 PLC connections (one single-station, one multi-station)</li>
+            <li>Alarms with full history</li>
+            <li>DataLogger for process trends</li>
+            <li>Recipes</li>
+            <li>Retentivity</li>
+            <li>OPC-UA Server (max 3 clients)</li>
+          </ul>
+          <p><strong>Calculate</strong> the total token cost and determine the minimum license size.</p>
+        </div>
+        <div class="col">
+          <details>
+            <summary>Show Solution</summary>
+            <table class="compact">
+              <tbody>
+                <tr><td>Native UI</td><td>1</td></tr>
+                <tr><td>Web UI (5 clients)</td><td>3</td></tr>
+                <tr><td>Alarms</td><td>1</td></tr>
+                <tr><td>EventLogger</td><td>1</td></tr>
+                <tr><td>DataLogger</td><td>1</td></tr>
+                <tr><td>Embedded DB (shared)</td><td>0</td></tr>
+                <tr><td>Recipes</td><td>1</td></tr>
+                <tr><td>Retentivity</td><td>1</td></tr>
+                <tr><td>Comm Driver (1 station)</td><td>1</td></tr>
+                <tr><td>Comm Driver (multi-station)</td><td>2</td></tr>
+                <tr><td>OPC-UA Server (3 clients)</td><td>2</td></tr>
+              </tbody>
+              <tfoot><tr><td><strong>Total</strong></td><td><strong>14 → License L (15 Tokens)</strong></td></tr></tfoot>
+            </table>
+          </details>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,137 @@
+<section data-topic="ch34-t01" data-title="Firma di audit" data-kind="practice" data-objective="Firma di audit" data-sources="t1-legacy-m09 t2-audit t2-audit-setup t2-part11-help">
+  <article class="slide" id="ch34-t01-s01">
+    <h2>A cosa serve</h2>
+    <p class="claim">La firma di audit chiede una firma quando un utente cambia una variabile critica.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Funzione</th><th>Domanda</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Login</strong></td><td>Chi sta usando l'applicazione?</td></tr>
+            <tr><td><strong>Firma di audit</strong></td><td>Chi approva questa modifica?</td></tr>
+            <tr><td><strong>Event logger</strong></td><td>Cosa è successo, e quando?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>21 CFR Part 11:</strong> La norma FDA su registrazioni e firme elettroniche. La firma di audit può aiutarti a rispettarla, ma la validazione del sistema spetta alla tua azienda.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch34-t01-s02">
+    <h2>Workflow</h2>
+    <p class="claim">Una finestra di dialogo mostra un riepilogo della modifica.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Workflow</th><th>Cosa richiede</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ConfirmWorkflow</strong></td><td>L'utente seleziona Confirm</td></tr>
+            <tr><td><strong>SignWorkflow</strong></td><td>L'utente inserisce le credenziali e seleziona Confirm</td></tr>
+            <tr><td><strong>DoubleSignWorkflow</strong></td><td>Due utenti inseriscono le loro credenziali e selezionano Confirm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Note:</strong> Gli utenti possono sempre aggiungere una nota.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch34-t02" data-title="Configurare le firme" data-kind="practice" data-objective="Configurare le firme" data-sources="t1-legacy-m09 t2-audit-setup t2-audit-properties t1-timeline">
+  <article class="slide" id="ch34-t02-s01">
+    <h2>Aggiungere il componente</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Trascina <strong>Signing Workflows</strong> dalla Template Library alla cartella <strong>UI</strong>.</li>
+          <li>Seleziona <strong>AuditDialogBox</strong> e collega <strong>Users</strong> a <strong>Security → Users</strong>.</li>
+          <li>Seleziona <strong>SigningController</strong> e scegli il tipo di workflow predefinito.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch34-t02-s02">
+    <h2>Chi può firmare</h2>
+    <p class="claim">Scegli utenti, gruppi o ruoli nel <strong>SigningController</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Chi</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Users, Groups, Roles Allowed To Sign</strong></td><td>Il primo utente</td></tr>
+            <tr><td><strong>Users, Groups, Roles Allowed To Double Sign</strong></td><td>Il secondo utente, che deve essere un'altra persona</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch34-t02-s03">
+    <h2>Proteggere una variabile</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Seleziona la variabile.</li>
+          <li>Nelle Properties, clicca <strong>(+)</strong> e seleziona <strong>AuditSigning Signature</strong>.</li>
+          <li>Se serve, scegli il tipo di workflow, gli utenti e i gruppi.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Priorità:</strong> Queste impostazioni sostituiscono quelle del SigningController.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch34-t03" data-title="Registrare le firme" data-kind="practice" data-objective="Registrare le firme" data-sources="t1-legacy-m09 t2-audit">
+  <article class="slide" id="ch34-t03-s01">
+    <h2>Registrare le firme</h2>
+    <p class="claim">Il <strong>SigningEventLogger</strong> del componente registra le firme.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Seleziona un database nella sua proprietà <strong>Store</strong>.</li>
+          <li>Trascina il SigningEventLogger su una Data grid per vedere le registrazioni.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch34-t04" data-title="Firma dei file" data-kind="practice" data-objective="Firma dei file" data-sources="t2-file-sign t2-file-sign-setup">
+  <article class="slide" id="ch34-t04-s01">
+    <h2>Firma dei file</h2>
+    <p class="claim">Lo script <strong>File sign and verify</strong> mostra se un file, come un report, è cambiato dopo la firma.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Trascinalo dalla Template Library alla cartella <strong>NetLogic</strong>.</li>
+          <li>Inserisci i percorsi di <strong>PublicKey</strong> e <strong>PrivateKey</strong>.</li>
+          <li>Chiama i suoi metodi dagli eventi: <strong>GeneratePublicAndPrivateKey</strong>, <strong>SignFile</strong> e <strong>VerifyFileSignature</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Non è un'approvazione:</strong> Controlla il file, non chi lo ha approvato.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch34-t05" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m09 t2-audit-setup">
+  <article class="slide" id="ch34-t05-s01">
+    <h2>Esercizio 1 — Firma di audit</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Aggiungi <strong>Signing Workflows</strong> al progetto e collega <strong>Users</strong> dell'AuditDialogBox.</li>
+          <li>Nel SigningController, scegli chi può firmare e chi può fare la seconda firma.</li>
+          <li>Aggiungi <strong>AuditSigning Signature</strong> a tre variabili, ognuna con un workflow diverso.</li>
+          <li>Seleziona un database nella proprietà <strong>Store</strong> del SigningEventLogger.</li>
+          <li>Mostra le variabili in campi di inserimento e il SigningEventLogger in una Data grid.</li>
+          <li>Avvia il progetto, fai il login e cambia ogni variabile.</li>
+          <li>Aggiorna la griglia e controlla le registrazioni.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,782 @@
+<section data-topic="ch07-t01" data-title="Interfaccia utente (UI)" data-kind="practice" data-objective="Interfaccia utente (UI)" data-sources="t1-historical-pdf t1-presentation">
+  <article class="slide" id="ch07-t01-s01">
+    <h2>Interfaccia utente (UI)</h2>
+    <p class="claim">Il nodo <strong>UI</strong> del progetto contiene gli oggetti che costruiscono l'interfaccia utente:</p>
+    <div class="slide-body roomy">
+      <div class="cols">
+        <div class="col">
+          <h4>Foglio di stile predefinito</h4>
+          <p>Permette di impostare in modo globale alcune proprietà di stile di tutti gli oggetti grafici del progetto.</p>
+        </div>
+        <div class="col">
+          <h4>Presentation Engine</h4>
+          <ul>
+            <li><strong>Native Presentation Engine</strong>: l'oggetto che crea l'interfaccia utente dell'applicazione.</li>
+            <li><strong>Web Presentation Engine</strong>: l'oggetto che crea l'interfaccia utente per l'accesso via web.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Main Window</h4>
+          <p>È il contenitore principale degli oggetti grafici.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t02" data-title="Foglio di stile predefinito" data-kind="practice" data-objective="Foglio di stile predefinito" data-sources="t1-legacy-m03 t1-styles t1-timeline">
+  <article class="slide" id="ch07-t02-s01">
+    <h2>Foglio di stile predefinito</h2>
+    <p class="claim">I fogli di stile controllano l'aspetto di ogni oggetto dell'applicazione. Sono divisi in due livelli:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Livello</th><th>Ambito</th><th>Esempi</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Global Style</strong></td><td>Proprietà comuni a <strong>tutti</strong> i tipi di oggetto</td><td>Raggio degli angoli, famiglia di caratteri, colori di base</td></tr>
+            <tr><td><strong>Control Styles</strong></td><td>Proprietà specifiche per ogni tipo di oggetto</td><td>Colori dei Button, larghezza della traccia dello Switch, bordo del TextBox</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Più temi:</strong> Puoi definire <strong>più fogli di stile</strong> (es. un tema <em>Light</em> e uno <em>Dark</em>) e passare dall'uno all'altro a runtime, cambiando la proprietà <code>StyleSheet</code> del Presentation Engine.</p>
+      </div>
+      <div class="note ok">
+        <p><strong>Buono a sapersi:</strong> Le <strong>Template Libraries</strong> contengono fogli di stile già pronti all'uso. Importane uno per ottenere subito un aspetto curato.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t02-s02">
+    <h2>Priorità degli stili</h2>
+    <p class="claim">La stessa proprietà può essere impostata a più livelli. Optix usa il primo livello che ha un valore, in questo ordine:</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Priorità</h4>
+          <ol>
+            <li><strong>Istanza dell'oggetto</strong>: il valore impostato su quel singolo oggetto.</li>
+            <li><strong>Tipo dell'oggetto</strong>: il valore impostato sul suo tipo.</li>
+            <li><strong>Control style</strong>: quello scelto nella proprietà <strong>Style</strong> dell'oggetto.</li>
+            <li><strong>Global style</strong>: la base per tutti gli oggetti.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <h4>Più stili per un controllo</h4>
+          <ul>
+            <li>Un foglio di stile può contenere <strong>più stili per lo stesso controllo</strong>. Puoi cambiare lo stile di un controllo a runtime, senza cambiare l'intero foglio di stile.</li>
+            <li><strong>Import control styles from</strong> copia gli stili mancanti da un altro foglio di stile del progetto.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Un tema per ogni utente:</strong> Ogni sessione può avere il proprio foglio di stile: un utente può cambiare tema senza effetti sugli altri. Le sessioni sono trattate nel capitolo 17.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t03" data-title="Presentation Engine" data-kind="practice" data-objective="Presentation Engine" data-sources="t1-legacy-m03 t1-presentation t1-web-engine t1-timeline">
+  <article class="slide" id="ch07-t03-s01">
+    <h2>Native Presentation Engine</h2>
+    <p class="claim">FactoryTalk Optix offre due modi per visualizzare la UI dell'applicazione. Entrambi si configurano sotto il nodo <strong>UI</strong> del progetto.</p>
+    <div class="slide-body">
+      <p>Il Native Presentation Engine crea la UI <strong>direttamente sul dispositivo di destinazione</strong>. È il motore standard per pannelli HMI e PC locali.</p>
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Dynamic Variables Polling Time</strong></td><td>Intervallo di aggiornamento delle variabili collegate. Imposta anche la frequenza di polling del driver di comunicazione per tutti i tag attivi (visibili).</td></tr>
+            <tr><td><strong>Start Window</strong></td><td>La MainWindow mostrata all'avvio dell'applicazione.</td></tr>
+            <tr><td><strong>Starting User</strong></td><td>L'utente usato all'avvio dell'applicazione (prima di qualsiasi login).</td></tr>
+            <tr><td><strong>Style Sheet</strong></td><td>Il foglio di stile predefinito applicato a tutta la UI dell'applicazione.</td></tr>
+            <tr><td><strong>Virtual Keyboard</strong></td><td>Tastiera a schermo per i campi di inserimento touch: None, Built-in o Custom (capitolo 32).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t03-s02">
+    <h2>Web Presentation Engine</h2>
+    <p class="claim">Pubblica la UI tramite un <strong>Web Server integrato</strong>: ogni dispositivo con un browser può accedere all'HMI.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Protocol</strong></td><td><code>http</code> oppure <code>https</code>.</td></tr>
+            <tr><td><strong>IP Address</strong></td><td>Indirizzo su cui ascolta il server. Usa <code>0.0.0.0</code> per ascoltare su tutte le interfacce di rete.</td></tr>
+            <tr><td><strong>Port</strong></td><td>Porta TCP del web server.</td></tr>
+            <tr><td><strong>Hostname</strong></td><td>Hostname facoltativo del web server.</td></tr>
+            <tr><td><strong>Allowed Remote Sources</strong></td><td>Siti web esterni che possono essere incorporati nell'applicazione (es. in un widget WebBrowser).</td></tr>
+            <tr><td><strong>Virtual Keyboard</strong></td><td>Tastiera a schermo: None o Custom (capitolo 32).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Puoi usare entrambi i motori contemporaneamente — uno per lo schermo locale e uno per l'accesso remoto via browser. Un progetto può contenere un solo motore per tipo.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t03-s03">
+    <h2>Connessioni web e workstation</h2>
+    <p class="claim">Il motore web serve due tipi di client. Ognuno ha il proprio limite di connessioni.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Web client</h4>
+          <ul>
+            <li>Aprono la UI in un <strong>browser</strong>.</li>
+            <li><strong>Maximum number of web connections</strong>: numero massimo di sessioni browser contemporanee.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Workstation client</h4>
+          <ul>
+            <li>Usano la stessa UI, <strong>installata da un browser supportato</strong> e aperta da un collegamento sul desktop.</li>
+            <li><strong>Maximum number of workstation connections</strong>: numero massimo di workstation client contemporanei.</li>
+            <li>Possono funzionare come postazioni operatore dedicate a schermo intero (kiosk), se il browser e il sistema operativo lo permettono.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Nota:</strong> I workstation client sono trattati nel capitolo 22.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t03-s04">
+    <h2>Sicurezza del motore web</h2>
+    <p class="claim">Il motore web rende la UI raggiungibile dalla rete. Usa HTTPS e autorizza solo le sorgenti che servono all'applicazione.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Certificato HTTPS</h4>
+          <ul>
+            <li>Seleziona il tuo <strong>certificato</strong> (<code>.der</code>) e la sua <strong>chiave privata</strong> (<code>.pem</code>).</li>
+            <li>Se li lasci vuoti, Optix crea un <strong>certificato autofirmato</strong> e il browser mostra un avviso.</li>
+            <li>Il certificato autofirmato usa la proprietà <strong>Hostname</strong>, oppure il nome della macchina se è vuota.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Sorgenti ammesse</h4>
+          <ul>
+            <li><strong>Sorgenti remote</strong>: separale con un punto e virgola. <code>*</code> sostituisce un sottodominio, un host o una porta, es. <code>https://store.example.com;*.example.com</code>.</li>
+            <li><strong>Sorgenti locali</strong>: i file locali che il motore web può caricare.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note ok">
+        <p><strong>Buono a sapersi:</strong> Se la connessione al Runtime si interrompe, la pagina web avvisa l'operatore e si ricollega da sola quando il Runtime torna disponibile.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t04" data-title="Main Window" data-kind="practice" data-objective="Main Window" data-sources="t1-legacy-m03 t1-containers">
+  <article class="slide" id="ch07-t04-s01">
+    <h2>Main Window</h2>
+    <p class="claim">La <strong>MainWindow</strong> definisce l'unica finestra che contiene tutti gli oggetti grafici dell'applicazione in esecuzione.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>X / Y</strong></td><td>Posizione orizzontale / verticale della finestra sul desktop.</td></tr>
+            <tr><td><strong>Width / Height</strong></td><td>Dimensioni della finestra in pixel. Imposta <strong>Auto</strong> per adattare la finestra agli oggetti che contiene.</td></tr>
+            <tr><td><strong>Full Screen</strong></td><td>Se attivo, la UI occupa tutto lo schermo e la barra del titolo è nascosta (X, Y, Width e Height sono ignorate). I sistemi Linux di Rockwell Automation sono sempre a schermo intero.</td></tr>
+            <tr><td><strong>Always on Top</strong></td><td>Mantiene la finestra dell'HMI sopra tutte le altre applicazioni.</td></tr>
+            <tr><td><strong>Caption</strong></td><td>Testo mostrato nella barra del titolo della finestra (se non è a schermo intero).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cols">
+        <div class="note">
+          <p><strong>Web Presentation Engine:</strong> Il motore basato su browser <strong>ignora</strong> <code>X</code>, <code>Y</code> e <code>Always on Top</code> — valgono solo per il motore nativo (desktop).</p>
+        </div>
+        <div class="note warn">
+          <p><strong>Importante:</strong> Un'applicazione FactoryTalk Optix è <strong>a finestra singola</strong>. Passare da una pagina all'altra cambia solo il contenuto della finestra (sostituendo i contenitori); <strong>non</strong> apre né chiude altre finestre.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t05" data-title="Screen" data-kind="practice" data-objective="Screen" data-sources="t1-legacy-m03 t1-timeline">
+  <article class="slide" id="ch07-t05-s01">
+    <h2>Screen</h2>
+    <p class="claim">Gli Screen sono le <strong>pagine</strong> caricate nell'applicazione in esecuzione. Il contenuto di ogni Screen si adatta al suo contenitore padre — di solito un <code>PanelLoader</code> o un <code>NavigationPanel</code>.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ul>
+          <li>Le dimensioni degli Screen si adattano automaticamente a quelle del contenitore padre.</li>
+          <li>Puoi personalizzare lo sfondo tramite lo <strong>StyleSheet</strong> (colore di sfondo e bordo).</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t06" data-title="Panel" data-kind="practice" data-objective="Panel" data-sources="t1-legacy-m03 t1-historical-pdf">
+  <article class="slide" id="ch07-t06-s01">
+    <h2>Panel</h2>
+    <p class="claim">Un <strong>Panel</strong> è un contenitore trasparente che raggruppa oggetti grafici (widget). I Panel non hanno uno sfondo visibile — servono solo per l'organizzazione e il comportamento:</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ul>
+          <li>Raggruppano elementi che condividono le stesse regole di <strong>visibilità</strong>, <strong>abilitazione</strong> o <strong>posizione</strong>.</li>
+          <li>Spostano o nascondono un intero gruppo di widget come un'unica unità.</li>
+          <li>Sono l'elemento base per componenti della UI modulari e riutilizzabili.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Crea un nuovo Panel:</strong> Fai clic destro sulla pagina e seleziona <strong>New &gt; Containers &gt; Panel</strong>.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t07" data-title="Navigazione" data-kind="practice" data-objective="Navigazione" data-sources="t1-legacy-m03 t1-timeline">
+  <article class="slide" id="ch07-t07-s01">
+    <h2>Navigazione</h2>
+    <p class="claim">In FT Optix ci sono due modi principali per navigare tra Screen e Panel:</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Panel Loader</h4>
+          <p>Un contenitore che mostra un Panel o uno Screen alla volta. Richiama il metodo <strong>"Change panel"</strong> per caricare un Panel diverso.</p>
+          <ul>
+            <li>Ideale per una logica di navigazione personalizzata, controllata da NetLogic o eventi.</li>
+            <li>Nessuna UI a schede integrata — crei tu il menu o la barra di navigazione.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Navigation Panel</h4>
+          <p>Organizza automaticamente i Panel figli in <strong>schede navigabili</strong>. Aggiungi i Panel con Drag &amp; Drop nell'IDE.</p>
+          <ul>
+            <li>Le schede compaiono automaticamente per ogni Panel figlio.</li>
+            <li>Le singole schede possono essere <strong>nascoste</strong> o <strong>disabilitate</strong> a runtime.</li>
+            <li>Ottimo per prototipi rapidi e interfacce a schede standard.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note ok">
+        <p><strong>Buono a sapersi:</strong> L'editor mostra un'anteprima del primo Screen di entrambi gli oggetti: vedi il progetto come appare all'avvio.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t08" data-title="Design responsive" data-kind="practice" data-objective="Design responsive" data-sources="t1-legacy-m03 t1-layout t1-responsive t1-sessions t1-timeline">
+  <article class="slide" id="ch07-t08-s01">
+    <h2>Allineamento e margini</h2>
+    <p class="claim">In FT Optix il comportamento responsive si ottiene con il <strong>posizionamento relativo</strong> o con la <strong>scalatura</strong>. Il concetto chiave è l'<strong>allineamento</strong>:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Allineamento</th><th>Comportamento</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Left / Right</strong></td><td>Ancora l'oggetto al bordo sinistro o destro del padre.</td></tr>
+            <tr><td><strong>Top / Bottom</strong></td><td>Ancora l'oggetto al bordo superiore o inferiore del padre.</td></tr>
+            <tr><td><strong>Center</strong></td><td>Mantiene l'oggetto centrato nel padre.</td></tr>
+            <tr><td><strong>Stretch</strong></td><td>Espande l'oggetto fino a riempire il padre, rispettando i margini.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>I <strong>margini</strong> definiscono la distanza tra il bordo di riferimento (punto di ancoraggio) e il contorno dell'oggetto.</p>
+      <div class="note warn">
+        <p><strong>Importante:</strong> Perché il comportamento responsive funzioni, devi impostare la proprietà <strong>Alignment</strong> sugli oggetti <strong>E</strong> su tutti i loro contenitori padre (Panel, NavigationPanel, Screen, ecc.). Un padre non allineato interrompe la catena.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t08-s02">
+    <h2>Un layout per ogni finestra</h2>
+    <p class="claim">Quando lo stretch non basta, prepara Screen diversi e carica quello giusto per la dimensione della finestra. Le larghezze in cui il layout cambia si chiamano <strong>breakpoint</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea un <strong>tipo di Screen</strong> per ogni layout. Tre sono un buon inizio: piccolo, medio e grande.</li>
+          <li>Crea un <strong>NetLogic</strong> che legge la larghezza della finestra e restituisce un valore in base ai breakpoint, es. <em>Small</em>, <em>Medium</em> o <em>Large</em>.</li>
+          <li>Aggiungi un <strong>Panel Loader</strong>. Con un <strong>Key-Value Converter</strong>, collega ogni valore al suo tipo di Screen.</li>
+          <li>A runtime il layout cambia quando la finestra supera un breakpoint.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Nella MainWindow collega <strong>Full Screen</strong> a <code>{Session}/IsWeb</code>. Nel browser la UI riempie la pagina, mentre quella nativa resta in finestra.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t08-s03">
+    <h2>Fattore di scala della UI</h2>
+    <p class="claim">Un solo parametro della sessione UI ingrandisce o riduce l'intera interfaccia a runtime.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ul>
+          <li>Il valore predefinito è <code>1</code>, cioè nessuna scalatura.</li>
+          <li>Ogni sessione ha il proprio valore: un pannello piccolo e un monitor grande possono usarne di diversi.</li>
+          <li>Il valore viene salvato e mantenuto per ogni dispositivo o indirizzo web.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Nota:</strong> Le sessioni UI sono trattate nel capitolo 17.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t09" data-title="Layout" data-kind="practice" data-objective="Layout" data-sources="t1-legacy-m03 t1-historical-pdf t1-containers t1-grid t1-scale t1-timeline">
+  <article class="slide" id="ch07-t09-s01">
+    <h2>Horizontal Layout</h2>
+    <p class="claim">I layout automatizzano il posizionamento degli oggetti figli in un contenitore. FT Optix offre quattro tipi di layout: Horizontal, Vertical, Grid e Scale.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Proprietà</h4>
+          <p>Dispone i figli <strong>fianco a fianco</strong> in una riga orizzontale.</p>
+          <ul>
+            <li><strong>Content alignment:</strong> Left, Center, Right</li>
+            <li><strong>Wrap:</strong> gli elementi in eccesso passano alla riga successiva</li>
+            <li><strong>Horizontal gap:</strong> spazio orizzontale tra gli elementi</li>
+            <li><strong>Vertical gap:</strong> spazio verticale tra gli elementi</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Wrap = True</h4>
+          <pre><code>┌───────────────────────────┐
+│ ┌───┐ ┌───┐ ┌───┐ ┌───┐   │
+│ │ 1 │ │ 2 │ │ 3 │ │ 4 │   │
+│ └───┘ └───┘ └───┘ └───┘   │
+│ ┌───┐ ┌───┐               │
+│ │ 5 │ │ 6 │               │
+│ └───┘ └───┘               │
+└───────────────────────────┘</code></pre>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t09-s02">
+    <h2>Vertical Layout</h2>
+    <p class="claim">Dispone i figli <strong>impilati</strong> in una colonna verticale.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Proprietà</h4>
+          <ul>
+            <li><strong>Content alignment:</strong> Top, Center, Bottom</li>
+            <li><strong>Wrap:</strong> gli elementi in eccesso passano alla colonna successiva</li>
+            <li><strong>Horizontal gap:</strong> spazio orizzontale tra gli elementi</li>
+            <li><strong>Vertical gap:</strong> spazio verticale tra gli elementi</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Wrap = True</h4>
+          <pre><code>┌───────────────────────────┐
+│ ┌───┐ ┌───┐               │
+│ │ 1 │ │ 4 │               │
+│ └───┘ └───┘               │
+│ ┌───┐ ┌───┐               │
+│ │ 2 │ │ 5 │               │
+│ └───┘ └───┘               │
+│ ┌───┐ ┌───┐               │
+│ │ 3 │ │ 6 │               │
+│ └───┘ └───┘               │
+└───────────────────────────┘</code></pre>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t09-s03">
+    <h2>Grid Layout</h2>
+    <p class="claim">Organizza i figli in una griglia <strong>righe × colonne</strong>. Le dimensioni si indicano in <strong>pixel fissi</strong> o in <strong>unità relative</strong> (<code>fr</code>).</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Colonne e righe</h4>
+          <ul>
+            <li>Colonne e righe si separano con il <strong>punto e virgola</strong>.</li>
+            <li>Esempio: <code>1fr;2fr;3fr</code> crea tre colonne, con la terza 3× la prima.</li>
+            <li>Puoi <strong>combinare unità fisse e relative</strong>: <code>100;2fr;1fr</code> → prima colonna di 100 px, il resto diviso in 2/3 e 1/3. Se allarghi la griglia, i 100 px restano fissi e le colonne <code>fr</code> si adattano.</li>
+            <li><code>auto</code> adatta una colonna o una riga al suo contenuto.</li>
+            <li>Se definisci <strong>solo le colonne</strong>, Studio definisce le righe da solo (e viceversa).</li>
+            <li>Modifica in modo visuale con il <strong>pulsante matita</strong> dell'IDE.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Spaziatura e celle</h4>
+          <ul>
+            <li><strong>Horizontal gap:</strong> spazio tra le colonne</li>
+            <li><strong>Vertical gap:</strong> spazio tra le righe</li>
+            <li><strong>Items Horizontal Alignment:</strong> allineamento del contenuto delle colonne</li>
+            <li><strong>Items Vertical Alignment:</strong> allineamento del contenuto delle righe</li>
+            <li><strong>Grid Layout Properties</strong>, aggiunte a un oggetto figlio: colonna e riga iniziali, e quante ne occupa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t09-s04">
+    <h2>Esempio di griglia 3×3</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols wide-first">
+        <div class="col">
+          <h4>Griglia</h4>
+          <pre><code>Columns: 1fr;2fr;3fr
+Rows:    1fr;1fr;1fr
+
+┌──────┬────────────┬──────────────────┐
+│ 1fr  │    2fr     │       3fr        │
+├──────┼────────────┼──────────────────┤
+│ 1fr  │    2fr     │       3fr        │
+├──────┼────────────┼──────────────────┤
+│ 1fr  │    2fr     │       3fr        │
+└──────┴────────────┴──────────────────┘</code></pre>
+        </div>
+        <div class="col">
+          <h4>Risultato</h4>
+          <ul>
+            <li>Colonna 1 = 1/6 della larghezza del Grid Layout</li>
+            <li>Colonna 2 = 1/3 della larghezza del Grid Layout</li>
+            <li>Colonna 3 = 1/2 della larghezza del Grid Layout</li>
+            <li>Ogni riga = 1/3 dell'altezza del Grid Layout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t09-s05">
+    <h2>Scale Layout</h2>
+    <p class="claim">Adatta il contenuto alla dimensione del contenitore in uno di due modi:</p>
+    <div class="slide-body roomy">
+      <div class="cols">
+        <div class="col">
+          <h4>Fit</h4>
+          <p>Mantiene le proporzioni — può mostrare bande vuote ai lati.</p>
+        </div>
+        <div class="col">
+          <h4>Stretch</h4>
+          <p>Ignora le proporzioni — riempie il contenitore ma può distorcere il contenuto.</p>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Buono a sapersi:</strong> <strong>Original width</strong> e <strong>Original height</strong> sono le dimensioni di riferimento per la scalatura. Attiva <strong>Font scaling</strong> per scalare il testo insieme agli altri oggetti.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t10" data-title="ScrollView" data-kind="practice" data-objective="ScrollView" data-sources="t1-legacy-m03 t1-historical-pdf t1-scroll t1-timeline">
+  <article class="slide" id="ch07-t10-s01">
+    <h2>ScrollView</h2>
+    <p class="claim">Lo <strong>ScrollView</strong> permette <strong>pan e zoom</strong> sul suo contenuto. Gli utenti possono fare zoom con <kbd>Ctrl</kbd> + rotella del mouse o con il gesto pinch multi-touch.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Enable Zoom</strong></td><td>Permette lo zoom con il pinch e con Ctrl+rotella.</td></tr>
+            <tr><td><strong>Min Zoom %</strong></td><td>Livello minimo di zoom (es. 50%).</td></tr>
+            <tr><td><strong>Max Zoom %</strong></td><td>Livello massimo di zoom (es. 400%).</td></tr>
+            <tr><td><strong>Scroll Axes</strong></td><td>Assi su cui si può scorrere: <code>X</code>, <code>Y</code> o <code>Both</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Buono a sapersi:</strong> Anche l'applicazione può spostare lo ScrollView: a passi, tramite la sua posizione, oppure direttamente fino a un oggetto figlio, con un metodo.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t10-s02">
+    <h2>Contenuto a capo in uno ScrollView</h2>
+    <p class="claim">Un Horizontal Layout con <code>Wrap = True</code> in uno ScrollView: gli oggetti riempiono la larghezza e la pagina scorre quando le righe superano l'altezza.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>ScrollView</h4>
+          <ul>
+            <li><strong>Horizontal alignment:</strong> <code>Stretch</code></li>
+            <li><strong>Vertical alignment:</strong> <code>Stretch</code></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Horizontal Layout</h4>
+          <ul>
+            <li><strong>Wrap:</strong> <code>True</code></li>
+            <li><strong>Horizontal alignment:</strong> <code>Stretch</code></li>
+            <li><strong>Vertical alignment:</strong> <code>Top</code></li>
+            <li><strong>Height:</strong> <code>Auto</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento — contenuto a capo in uno ScrollView:</strong> Quando inserisci un <strong>Horizontal Layout</strong> con <code>Wrap = True</code> in uno ScrollView, imposta la <strong>Height</strong> del layout su <code>Auto</code>, così cresce con le righe andate a capo. Se l'editor non accetta <code>Auto</code>, scrivi <code>-1</code> come valore di Height.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t11" data-title="ListView" data-kind="practice" data-objective="ListView" data-sources="t1-historical-pdf t1-listview t1-list-config t1-timeline">
+  <article class="slide" id="ch07-t11-s01">
+    <h2>ListView</h2>
+    <p class="claim">Contenitore speciale progettato per elencare il contenuto dell'elemento configurato in Model.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Liste o griglie personalizzate</h4>
+          <ul>
+            <li>Molto utile per creare liste o griglie personalizzate</li>
+            <li>Ogni tipo di oggetto è rappresentato da un contenitore grafico dedicato (<strong>ListViewRow</strong>)</li>
+            <li>Supporta le query</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Usa poca memoria</h4>
+          <ul>
+            <li>Le righe sono "virtualizzate": solo gli elementi visibili sono caricati in RAM</li>
+            <li>Quando un elemento esce dallo schermo, viene eliminato dalla memoria</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Più sorgenti</h4>
+          <ul>
+            <li>Model</li>
+            <li>Database</li>
+            <li>Allarmi</li>
+            <li>Recipe Schema</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t11-s02">
+    <h2>Configurazione di ListView</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li><strong>Configura la sorgente Model</strong>
+            <ul>
+              <li>Cartella <strong>Model</strong> per mostrare elementi del progetto</li>
+              <li><strong>Database</strong> per mostrare il contenuto delle tabelle</li>
+              <li><strong>LocalizedAlarms</strong> per mostrare la lista degli allarmi attivi</li>
+            </ul>
+          </li>
+          <li><strong>Configura la query</strong> (se serve)</li>
+          <li><strong>Crea un ListViewRow per ogni tipo di oggetto</strong>. Configura la proprietà <strong>Kind</strong> in base al contenuto di Model:
+            <ul>
+              <li>Tipo dell'oggetto per gli elementi del Model (<code>MyMotorType</code>, <code>ValveUDT</code>, ecc.)</li>
+              <li><code>Variable</code> per le righe di un database</li>
+              <li><code>AlarmCondition</code> per gli allarmi attivi</li>
+            </ul>
+          </li>
+          <li><strong>Aggiungi i TypeSelectors</strong> per ogni tipo di oggetto</li>
+          <li><strong>Configura un pulsante di aggiornamento</strong> (se serve). Solo quando i dati arrivano da un Database</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t11-s03">
+    <h2>ListViewRow</h2>
+    <p class="claim">Elemento base di una ListView. Serve per interagire con il contenuto mostrato in una ListView.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Configurazione</h4>
+          <ol>
+            <li>Indica il tipo di oggetto nella proprietà <strong>Kind</strong></li>
+            <li>Configura i controlli della UI per interagire con quel tipo di oggetto</li>
+            <li>Assegna il ListViewRow alla ListView (come visto prima)</li>
+          </ol>
+        </div>
+        <div class="col">
+          <h4>Buono a sapersi</h4>
+          <ul>
+            <li>Ogni ListViewRow si riferisce a un <strong>tipo di oggetto specifico</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t12" data-title="Dropdown Button" data-kind="practice" data-objective="Dropdown Button" data-sources="t1-legacy-m03 t1-dropdown">
+  <article class="slide" id="ch07-t12-s01">
+    <h2>Dropdown Button</h2>
+    <p class="claim">Un pulsante che, quando cliccato, mostra <strong>un altro contenitore</strong> — perfetto per menu a discesa, faceplate o pannelli contestuali.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Panel</strong></td><td>Il Panel o contenitore da mostrare al clic.</td></tr>
+            <tr><td><strong>Panel Alias Node</strong></td><td>Un alias che parametrizza il contenuto del menu a discesa.</td></tr>
+            <tr><td><strong>Direction</strong></td><td><code>Vertical</code> (si apre sotto/sopra) o <code>Horizontal</code> (si apre di lato).</td></tr>
+            <tr><td><strong>Animation</strong></td><td><code>None</code>, <code>Slide</code> o <code>Fade</code>.</td></tr>
+            <tr><td><strong>Close on Click Inside</strong></td><td>Chiude il menu a discesa quando l'utente clicca al suo interno.</td></tr>
+            <tr><td><strong>Close on Click Outside</strong></td><td>Chiude il menu a discesa quando l'utente clicca al di fuori.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t13" data-title="Accordion" data-kind="practice" data-objective="Accordion" data-sources="t1-legacy-m03 t1-historical-pdf t1-containers">
+  <article class="slide" id="ch07-t13-s01">
+    <h2>Accordion</h2>
+    <p class="claim">Un <strong>Accordion</strong> è un Dropdown Button configurabile con <strong>capacità di annidamento</strong>. Più sezioni possono espandersi e comprimersi, e gli Accordion figli possono essere annidati per creare menu espandibili a più livelli o strutture ad albero.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Struttura</h4>
+          <pre><code>Accordion1
+├── Header
+│   └── Label
+└── Content
+    └── VerticalLayout1
+        ├── Label1
+        ├── LED1
+        └── Button1</code></pre>
+        </div>
+        <div class="col">
+          <h4>Come funziona</h4>
+          <ul>
+            <li>Inserisci gli oggetti in <strong>Header</strong> (sempre visibile) e in <strong>Content</strong> (si espande e si comprime).</li>
+            <li>La proprietà <strong>Expanded</strong> indica se il contenuto è aperto.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t14" data-title="DialogBox" data-kind="practice" data-objective="DialogBox" data-sources="t1-legacy-m03 t1-dialog t1-movable">
+  <article class="slide" id="ch07-t14-s01">
+    <h2>DialogBox</h2>
+    <p class="claim">Le DialogBox offrono <strong>finestre popup</strong> per conferme, moduli o messaggi informativi.</p>
+    <div class="slide-body">
+      <div class="note warn">
+        <p><strong>Regole chiave:</strong></p>
+        <ul>
+          <li>Una DialogBox <strong>deve essere un Type</strong> (non un'istanza diretta). Aprila con il comando <strong>Open Dialog</strong>.</li>
+          <li>È <strong>modale</strong>: il resto dell'interfaccia è bloccato finché non la chiudi.</li>
+          <li>È <strong>trasparente per impostazione predefinita</strong> — aggiungi un colore di sfondo o un Panel per renderla visibile.</li>
+          <li><strong>NON</strong> apre una nuova finestra. Viene mostrata come contenitore al <strong>livello Z più alto</strong> della MainWindow.</li>
+          <li>Il metodo <strong>"Close"</strong> è esposto dalla DialogBox stessa — richiamalo per chiudere il popup.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Popup:</strong> Optix ha anche un oggetto <strong>Popup</strong>: una finestra che compare quando scatta un evento, es. per messaggi di errore o notifiche di stato.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t14-s02">
+    <h2>Proprietà MoveTarget</h2>
+    <p class="claim">Con la proprietà <strong>MoveTarget</strong> gli elementi possono essere spostati sullo schermo.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <thead><tr><th>Valore</th><th>Comportamento</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Self</strong></td><td>Trascinando l'oggetto si sposta l'oggetto stesso (con i suoi figli).</td></tr>
+            <tr><td><strong>Parent</strong></td><td>Se selezioni uno degli oggetti padre, trascinando il controllo si sposta l'intero padre con tutti i figli. Usalo su una barra del titolo per rendere trascinabile <strong>l'intera DialogBox</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t15" data-title="Controlli e grafica" data-kind="practice" data-objective="Controlli e grafica" data-sources="t1-controls t1-buttons t1-drawings t1-contents t1-timeline">
+  <article class="slide" id="ch07-t15-s01">
+    <h2>Controlli di base</h2>
+    <p class="claim">I controlli di base mostrano un valore all'operatore o gli permettono di cambiarlo. Scegli il controllo in base al tipo di valore:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Valore</th><th>Solo visualizzazione</th><th>Visualizzazione e modifica</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Testo</strong></td><td>Label</td><td>Text box, Editable label</td></tr>
+            <tr><td><strong>Numero</strong></td><td>Linear gauge, Circular gauge</td><td>Spin box, Linear gauge, Circular gauge</td></tr>
+            <tr><td><strong>Booleano</strong></td><td>LED</td><td>Switch, Checkbox</td></tr>
+            <tr><td><strong>Una scelta in un gruppo</strong></td><td>—</td><td>Option button</td></tr>
+            <tr><td><strong>Data e durata</strong></td><td>Date and time, Duration</td><td>Date and time, Duration</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Buono a sapersi:</strong> Per far modificare un gauge all'operatore, attiva la sua proprietà <strong>Editable</strong>. Lo Spin box mostra un avviso quando il valore è fuori intervallo. Con <strong>Text trimming</strong>, tre puntini sostituiscono la parte di testo che non ci sta.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t15-s02">
+    <h2>Pulsanti</h2>
+    <p class="claim">I pulsanti generano eventi che eseguono comandi e metodi. Ne esistono quattro tipi:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Pulsante</th><th>Comportamento</th><th>Usalo per</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Button</strong></td><td>Esegue l'azione al clic.</td><td>Aprire una DialogBox, riconoscere un allarme</td></tr>
+            <tr><td><strong>Momentary button</strong></td><td><strong>Active</strong> è vero finché il pulsante è premuto. Puoi impostare un tempo minimo e uno massimo.</td><td>Provare una lampada</td></tr>
+            <tr><td><strong>Toggle button</strong></td><td><strong>Active</strong> cambia a ogni clic e mantiene il suo stato, come un interruttore.</td><td>Attivare o disattivare una funzione</td></tr>
+            <tr><td><strong>Delayed button</strong></td><td>Esegue l'azione solo dopo una pressione prolungata. Il tempo si imposta in <strong>Delay</strong>.</td><td>Confermare un comando critico</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Con <strong>Image position</strong> puoi mettere un'immagine a sinistra, a destra, sopra o sotto il testo del pulsante. Gli eventi sono trattati nel capitolo 11.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t15-s03">
+    <h2>Immagini</h2>
+    <p class="claim">Scegli l'oggetto immagine in base a che cosa deve cambiare a runtime:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Oggetto</th><th>Che cosa fa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Image</strong></td><td>Mostra un'immagine PNG, JPG, BMP o SVG, es. un logo.</td></tr>
+            <tr><td><strong>Multistate image</strong></td><td>Mostra un'immagine diversa per ogni valore di <strong>State value</strong>. Se un valore non ha un'immagine, mostra il primo stato.</td></tr>
+            <tr><td><strong>Advanced SVG image</strong></td><td>Cambia singole parti di un SVG a runtime: colore, opacità, spessore e tratteggio delle linee. Ogni parte deve avere un <code>id</code> nel file SVG.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Fill mode:</strong> <strong>Fit</strong> mantiene le proporzioni, <strong>Stretch</strong> riempie l'area, <strong>Tile</strong> ripete l'immagine.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch07-t15-s04">
+    <h2>Pagine web, video e PDF</h2>
+    <p class="claim">Tre oggetti mostrano contenuti esterni nella UI:</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Web browser</h4>
+          <p>Mostra una pagina web o un file HTML locale. L'URL di una pagina web deve iniziare con <code>http://</code> o <code>https://</code>.</p>
+          <ul>
+            <li><strong>Custom Headers</strong>: es. per accedere a una telecamera IP.</li>
+            <li><strong>Incognito mode</strong>: solo con il motore nativo.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Video</h4>
+          <p>Mostra un video a runtime, es. per spiegare una procedura manuale. I formati supportati dipendono dal sistema operativo.</p>
+        </div>
+        <div class="col">
+          <h4>PDF Viewer</h4>
+          <p>Mostra un file PDF a runtime, es. il manuale della macchina. Il file può essere nel progetto o su un server remoto (http o https).</p>
+        </div>
+      </div>
+      <div class="note warn">
+        <p><strong>Nel motore web:</strong> Una pagina si apre nell'oggetto Web browser solo se il sito permette di essere incorporato. Se il sito usa un certificato autofirmato, aprilo prima in un'altra scheda dello stesso browser e accetta il certificato.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch07-t16" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m03">
+  <article class="slide" id="ch07-t16-s01">
+    <h2>🛠 Laboratorio pratico</h2>
+    <p class="claim"><strong>Crea un'HMI con 2-3 Screen e un Navigation Panel. Aggiungi un Web Presentation Engine e collegati dal browser. Prova a rendere la grafica responsive.</strong></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nel nodo <strong>UI</strong>, crea una <strong>MainWindow</strong> e impostala su <strong>Full Screen</strong>.</li>
+          <li>Aggiungi un <strong>NavigationPanel</strong> alla MainWindow.</li>
+          <li>Crea <strong>2-3 Screen</strong> (es. <em>Overview</em>, <em>Alarms</em>, <em>Settings</em>) e trascinali nel NavigationPanel.</li>
+          <li>Nello Screen <em>Overview</em>, usa un <strong>Grid Layout</strong> per disporre i widget in una griglia 2×2 con colonne e righe <code>1fr;1fr</code>.</li>
+          <li>Imposta l'<strong>Alignment</strong> del NavigationPanel e dei suoi figli su <strong>Stretch</strong>, così la UI si adatta a schermi di dimensioni diverse.</li>
+          <li>Aggiungi un <strong>Web Presentation Engine</strong> sotto il nodo UI. Imposta Protocol su <code>https</code>, IP su <code>0.0.0.0</code> e scegli una porta (es. <code>8443</code>).</li>
+          <li>Esegui il progetto e apri un browser su <code>https://localhost:8443</code> per verificare che il motore web funzioni. Accetta l'avviso sul certificato autofirmato.</li>
+          <li>Ridimensiona la finestra del browser e verifica che i layout si adattino.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

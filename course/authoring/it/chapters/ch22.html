@@ -1,0 +1,270 @@
+<section data-topic="ch22-t01" data-title="Emulator" data-kind="practice" data-objective="Emulator" data-sources="t1-legacy-m10 t1-historical-pdf t2-targets">
+  <article class="slide" id="ch22-t01-s01">
+    <h2>Avviare con l'Emulator</h2>
+    <p class="claim">L'Emulator esegue il progetto sul tuo PC, direttamente da Studio.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Seleziona <strong>Emulator</strong> accanto al pulsante <strong>Run</strong>, poi clicca <strong>Run</strong>.</li>
+          <li>La finestra Output mostra i token in uso.</li>
+          <li>I file sono in <code>%localappdata%\Rockwell Automation\FactoryTalk Optix\Emulator\</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch22-t02" data-title="Preparare il dispositivo" data-kind="practice" data-objective="Preparare il dispositivo" data-sources="t1-legacy-m10 t1-historical-pdf t2-runtime-tools t2-deploy">
+  <article class="slide" id="ch22-t02-s01">
+    <h2>Runtime Tools</h2>
+    <p class="claim">Il dispositivo ha bisogno dei Runtime Tools. Il loro <strong>Update Server</strong> riceve il progetto da Studio.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Dispositivo</th><th>Runtime Tools</th><th>Update Server</th></tr></thead>
+          <tbody>
+            <tr><td><strong>OptixPanel</strong></td><td>Già installati</td><td>Studio lo aggiorna quando serve</td></tr>
+            <tr><td><strong>iPC (Windows)</strong></td><td>Installali a mano</td><td>Lo aggiorni tu. Si avvia con Windows.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Versione:</strong> Studio deve avere la stessa versione dell'Update Server, o una più recente.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch22-t02-s02">
+    <h2>Controllare il dispositivo</h2>
+    <p class="claim">Prima di distribuire il progetto, controlla questi tre punti.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>La porta TCP <strong>49100</strong> è raggiungibile.</li>
+          <li>Hai un utente con password sul dispositivo.</li>
+          <li>Il dispositivo ha un entitlement. Senza, l'applicazione si ferma dopo 2 ore.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch22-t03" data-title="Distribuire su un dispositivo locale" data-kind="practice" data-objective="Distribuire su un dispositivo locale" data-sources="t1-legacy-m10 t1-historical-pdf t2-target-add t2-deploy t2-update-replace">
+  <article class="slide" id="ch22-t03-s01">
+    <h2>Aggiungere il dispositivo</h2>
+    <p class="claim">Apri il menu accanto a <strong>Run</strong> e aggiungi un dispositivo con <strong>(+)</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Impostazione</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Name</strong></td><td>Un nome a tua scelta</td></tr>
+            <tr><td><strong>IP Address</strong></td><td>Indirizzo del dispositivo</td></tr>
+            <tr><td><strong>Username</strong></td><td>OptixPanel: utente admin del System Manager. iPC: utente Windows con accesso alle cartelle.</td></tr>
+            <tr><td><strong>Destination Path</strong></td><td>Facoltativo, solo per Windows</td></tr>
+            <tr><td><strong>Arguments</strong></td><td>Lascialo vuoto: serve al supporto tecnico</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch22-t03-s02">
+    <h2>Distribuire e avviare</h2>
+    <p class="claim">Studio trasferisce il progetto, poi avvia l'applicazione sul dispositivo.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Scegli il dispositivo e clicca <strong>Select</strong>.</li>
+          <li>Clicca <strong>Run</strong> e inserisci la password.</li>
+          <li>Se lo stesso progetto è già sul dispositivo, scegli:
+            <ul>
+              <li><strong>Update:</strong> mantiene i file dell'applicazione.</li>
+              <li><strong>Replace:</strong> li sovrascrive, e non puoi recuperarli.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> Se distribuisci un'altra applicazione, quella sul dispositivo viene fermata e rimossa.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch22-t03-s03">
+    <h2>Avvio automatico</h2>
+    <p class="claim">Dopo la prima distribuzione, l'applicazione si avvia con il dispositivo.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>OptixPanel:</strong> l'applicazione si avvia con il pannello.</li>
+          <li><strong>iPC:</strong> si avvia con Windows, tramite un collegamento a <code>FTOptixRuntime.exe</code> in <code>shell:startup</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch22-t04" data-title="Distribuire su un dispositivo remoto" data-kind="practice" data-objective="Distribuire su un dispositivo remoto" data-sources="t1-legacy-m10 t1-historical-pdf t2-deploy">
+  <article class="slide" id="ch22-t04-s01">
+    <h2>FactoryTalk Remote Access</h2>
+    <p class="claim">Con <strong>FactoryTalk Remote Access (FTRA)</strong> distribuisci il progetto su un dispositivo remoto tramite una VPN.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Accedi a FactoryTalk Hub.</li>
+          <li>Scegli un dispositivo dal tuo dominio FTRA.</li>
+          <li>Clicca <strong>VPN</strong> per collegarti.</li>
+          <li>Clicca <strong>Run</strong>, come per un dispositivo locale.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Remote Desktop:</strong> Mostra lo schermo del dispositivo.</p>
+        <p><strong>Ti servono:</strong> Studio PRO e l'FTRA Runtime sul dispositivo.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch22-t05" data-title="Impostazioni di distribuzione" data-kind="practice" data-objective="Impostazioni di distribuzione" data-sources="t1-legacy-m10 t1-historical-pdf t2-target-add t2-packaging t2-optimize t2-links-optimize">
+  <article class="slide" id="ch22-t05-s01">
+    <h2>Download settings</h2>
+    <p class="claim">Quando aggiungi un dispositivo, i <strong>Download settings</strong> decidono cosa trasferisce Studio.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Impostazione</th><th>Cosa fa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Package project</strong></td><td>Cripta il progetto sul dispositivo. Non puoi copiarlo su un altro dispositivo e avviarlo lì.</td></tr>
+            <tr><td><strong>Transfer source project</strong></td><td>Copia anche il progetto sorgente, così puoi recuperarlo in seguito</td></tr>
+            <tr><td><strong>Transfer application files</strong></td><td>Copia database, retentività e utenti, e sovrascrive quelli sul dispositivo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch22-t05-s02">
+    <h2>Runtime optimization</h2>
+    <p class="claim">Seleziona il nodo radice del progetto: la sezione <strong>Runtime optimization</strong> ha due opzioni.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Tags:</strong> il Runtime carica i tag importati solo quando servono. L'applicazione si avvia prima e usa meno memoria.</li>
+          <li><strong>Dynamic Links:</strong> durante la distribuzione, i Dynamic Link diventano link statici.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Tags:</strong> Non usare questa opzione se il server OPC UA pubblica dei tag.</p>
+        <p><strong>Dynamic Links:</strong> Non usare questa opzione se un NetLogic modifica i link a runtime.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch22-t06" data-title="Recuperare il progetto dal dispositivo" data-kind="practice" data-objective="Recuperare il progetto dal dispositivo" data-sources="t1-historical-pdf t1-timeline t2-open-project t2-upload-retained">
+  <article class="slide" id="ch22-t06-s01">
+    <h2>Recuperare il progetto dal dispositivo</h2>
+    <p class="claim">Copia il progetto dal dispositivo al tuo PC, con i dati cambiati a runtime.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nella pagina iniziale, seleziona <strong>Open → Upload from device</strong>.</li>
+          <li>Scegli il dispositivo, clicca <strong>Connect</strong> e inserisci la password.</li>
+          <li>Scegli i file dell'applicazione da recuperare e la cartella di destinazione.</li>
+          <li>Nel retentivity storage, clicca <strong>Apply</strong> per mantenere i dati del dispositivo, come gli utenti creati a runtime, o <strong>Delete</strong> per scartarli.</li>
+        </ol>
+      </div>
+      <div class="note warn">
+        <p><strong>Durante l'operazione:</strong> L'applicazione sul dispositivo si chiude temporaneamente.</p>
+        <p><strong>Ti serve:</strong> Un progetto distribuito con <strong>Transfer source project</strong>.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch22-t07" data-title="Distribuire senza rete" data-kind="practice" data-objective="Distribuire senza rete" data-sources="t1-legacy-m10 t1-historical-pdf t2-export t2-import-app">
+  <article class="slide" id="ch22-t07-s01">
+    <h2>Distribuire senza rete</h2>
+    <p class="claim">Se Studio non raggiunge il dispositivo, esporta l'applicazione e copiala con una chiavetta USB.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Accanto a <strong>Save</strong>, seleziona <strong>Export → FactoryTalk Optix Application</strong>.</li>
+          <li>Scegli la piattaforma: Windows, Ubuntu o OptixPanel / Embedded Edge Compute.</li>
+          <li>Copia la cartella sul dispositivo e avviala:
+            <ul>
+              <li><strong>Windows:</strong> <code>FTOptixRuntime.exe</code></li>
+              <li><strong>Ubuntu:</strong> <code>./FTOptixRuntime</code></li>
+              <li><strong>OptixPanel:</strong> <strong>Load application from USB</strong> nella sua pagina web</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Nota:</strong> <strong>Export → Project to file</strong> è un'altra cosa. Crea un file da aprire in Studio.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch22-t08" data-title="Altri modi di esecuzione" data-kind="practice" data-objective="Altri modi di esecuzione" data-sources="t1-legacy-m10 t1-historical-pdf t2-runtime-service t2-web-engine t1-timeline">
+  <article class="slide" id="ch22-t08-s01">
+    <h2>Servizio Windows</h2>
+    <p class="claim">Quando installi i Runtime Tools, seleziona <strong>Run FactoryTalk Optix as a service</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>L'applicazione si avvia con Windows, senza il login di un utente.</li>
+          <li>Usalo per un gateway di dati, o quando la UI è solo nel browser.</li>
+          <li>Il progetto non può avere un NativePresentationEngine.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch22-t08-s02">
+    <h2>Workstation client</h2>
+    <p class="claim">L'operatore installa la UI dal browser e la apre come un'applicazione.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nel WebPresentationEngine, usa HTTPS e imposta <strong>Maximum number of workstation connections</strong>.</li>
+          <li>Sul PC client, apri la UI in un browser supportato e installala.</li>
+          <li>Avviala dal collegamento sul desktop.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch22-t09" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m10 t2-open-project t2-export t2-import-app">
+  <article class="slide" id="ch22-t09-s01">
+    <h2>Esercizio 1 — Avviare nell'Emulator</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Avvia il tuo progetto nell'Emulator.</li>
+          <li>Apri un browser e collegati alla Web UI (trovi l'URL nella finestra Output).</li>
+          <li>Verifica che il progetto funzioni correttamente dal browser.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch22-t09-s02">
+    <h2>Esercizio 2 — Distribuire su un dispositivo e recuperare il progetto</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Aggiungi un OptixPanel, o un PC con i Runtime Tools.</li>
+          <li>Seleziona <strong>Transfer source project</strong> e distribuisci il progetto.</li>
+          <li>Sul dispositivo, cambia un valore ritentivo.</li>
+          <li>Recupera il progetto con i file dell'applicazione.</li>
+          <li>Applica i dati ritentivi e controlla il valore in Studio.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch22-t09-s03">
+    <h2>Esercizio 3 — Esportare l'applicazione FT Optix</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Esporta l'applicazione per Windows in una cartella.</li>
+          <li>Copia la cartella su un altro PC.</li>
+          <li>Avvia <code>FTOptixRuntime.exe</code> e controlla che la UI funzioni.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

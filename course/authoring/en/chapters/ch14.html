@@ -1,0 +1,228 @@
+<section data-topic="ch14-t01" data-title="Trend" data-kind="practice" data-objective="Trend" data-sources="t1-legacy-m07 t1-historical-pdf t2-trend t2-trend-config t2-trend-zoom t1-timeline">
+  <article class="slide" id="ch14-t01-s01">
+    <h2>Real-time and historical</h2>
+    <p class="claim">A <strong>Trend</strong> shows how values change over time. Add it with <strong>New → Data controls → Trend</strong>.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h3>Real-time Trend</h3>
+          <ul>
+            <li>Displays live data in memory.</li>
+            <li>Data is purged on exit: it is not saved to any database.</li>
+            <li>Good for monitoring during a session.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Historical Trend</h3>
+          <ul>
+            <li>Displays data from a DataLogger.</li>
+            <li>Data persists in the DataStore.</li>
+            <li>Supports time-range browsing and zoom.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note ok">
+        <p><strong>Tip:</strong> For a complete monitoring setup, combine a Real-time Trend (live view) with a Historical Trend (review) on the same Screen.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch14-t01-s02">
+    <h2>Connect the pens</h2>
+    <p class="claim">Every line of a Trend is a <strong>pen</strong>. Its data source depends on what you want to show.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Data to show</th><th>Model of the Trend</th><th>Pen</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Live value of a variable</strong></td><td>Not needed</td><td>Link to the variable</td></tr>
+            <tr><td><strong>Data of a DataLogger</strong></td><td>The DataLogger</td><td>Link to <strong>Last value</strong></td></tr>
+            <tr><td><strong>Data of a database</strong></td><td>The database</td><td>Name of the column, without a link</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Quick way:</strong> Drag the DataLogger onto the Trend. Model and pens are configured automatically.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch14-t01-s03">
+    <h2>Trend modes</h2>
+    <p class="claim">The <strong>Trend mode</strong> decides what the operator can do on the chart.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Normal:</strong> navigate and zoom the chart.</li>
+          <li><strong>Trace:</strong> add time traces to mark significant data points.</li>
+          <li><strong>Range:</strong> select a time range to see its minimum, maximum, and average values.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Reset:</strong> Call <strong>Clear time traces</strong> and <strong>Clear time ranges</strong> from a button to remove them.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch14-t01-s04">
+    <h2>Navigate and zoom</h2>
+    <p class="claim">At runtime, the operator moves the chart with the mouse or with touch gestures.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Action</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Drag the chart</strong></td><td>Pans the X-axis, the Y-axis, or both</td></tr>
+            <tr><td><strong>Mouse wheel or pinch</strong></td><td>Zooms both axes</td></tr>
+            <tr><td><strong>Ctrl + wheel</strong></td><td>Zooms the X-axis only</td></tr>
+            <tr><td><strong>Alt + wheel</strong></td><td>Zooms the Y-axis only</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Modes:</strong> Dragging works in Normal mode. Zoom works in Normal and Range modes.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch14-t02" data-title="Pens and axes" data-kind="practice" data-objective="Pens and axes" data-sources="t1-legacy-m07 t2-trend-config t2-trend-timezones">
+  <article class="slide" id="ch14-t02-s01">
+    <h2>Pen properties</h2>
+    <p class="claim">Each pen has its own look, and you can show or hide it at runtime.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Title, Color, Thickness:</strong> how the pen looks.</li>
+          <li><strong>Enabled:</strong> shows or hides the pen. Link it to a Switch to change it at runtime.</li>
+          <li><strong>Thresholds:</strong> horizontal lines that mark a limit.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch14-t02-s02">
+    <h2>X and Y axes</h2>
+    <p class="claim">The X-axis shows the time, and the Y-axis shows the values.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Time window:</strong> how much time the X-axis shows.</li>
+          <li><strong>Follow:</strong> scrolls the X-axis as time passes.</li>
+          <li><strong>Automatic scaling:</strong> adapts the Y-axis to the values. Otherwise, set <strong>Minimum value</strong> and <strong>Maximum value</strong>.</li>
+          <li><strong>More Y-axes:</strong> right-click a pen and select <strong>New → YAxis</strong>, for pens with different scales.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Time zone:</strong> The X-axis shows UTC. Change it with <strong>Reference time zone</strong>. For local time, the DataLogger also needs <strong>Log local time</strong>.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch14-t03" data-title="XY chart" data-kind="practice" data-objective="XY chart" data-sources="t1-legacy-m07 t2-xy-chart t2-xy-array t2-xy-polygon">
+  <article class="slide" id="ch14-t03-s01">
+    <h2>Trend or XY chart?</h2>
+    <p class="claim">An <strong>XY chart</strong> shows how two variables relate to each other, for example pressure and temperature.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h3>Trend</h3>
+          <ul>
+            <li>The X-axis is time.</li>
+            <li>It shows how each value changes.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>XY chart</h3>
+          <ul>
+            <li>One variable on X and another on Y, sampled at the same instant.</li>
+            <li>It shows correlations: trends, outliers, and deviations.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Properties:</strong> <strong>Zoom</strong>, <strong>Center X</strong>, and <strong>Center Y</strong> set the visible area. <strong>Key visible</strong> shows the legend of the pens.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch14-t03-s02">
+    <h2>Pen types</h2>
+    <p class="claim">Add pens with the <strong>(+)</strong> icon of the <strong>Pens</strong> property. A new XY chart already has an Array line pen.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Pen</th><th>What it draws</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Scale line pen</strong></td><td>One point, from two variables (X and Y)</td></tr>
+            <tr><td><strong>Array line pen</strong></td><td>A line, from a two-dimensional array with one row (X, Y) for each point</td></tr>
+            <tr><td><strong>Polygon pen</strong></td><td>A closed shape, from the same type of array</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Editable:</strong> Set it to True in an Array line pen to change its points on the chart at runtime.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch14-t04" data-title="Other charts" data-kind="practice" data-objective="Other charts" data-sources="t1-timeline t2-sparkline t2-pie t2-histogram t2-data-controls">
+  <article class="slide" id="ch14-t04-s01">
+    <h2>Other charts</h2>
+    <p class="claim">You find these charts in the same menu: <strong>New → Data controls</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Sparkline:</strong> a small trend with one pen, for a compact view.</li>
+          <li><strong>Pie chart:</strong> shares of a total.</li>
+          <li><strong>Histogram chart:</strong> bars to compare values.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Model:</strong> Pie and Histogram charts read a database or the children of a node, like a Data grid.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch14-t05" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m07 t2-trend-config t2-trend-toggle t2-xy-chart">
+  <article class="slide" id="ch14-t05-s01">
+    <h2>Exercise 1 — Historical Trend</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>On a Screen, add a <strong>Trend</strong>: <strong>New → Data controls → Trend</strong>.</li>
+          <li>Drag the DataLogger of chapter 13 onto the Trend.</li>
+          <li>Check the pens: there should be one for each logged variable.</li>
+          <li>Configure the <strong>Time window</strong> (e.g., 5 minutes) and the pen colors.</li>
+          <li>Run the project, let the DataLogger collect samples, and verify the Trend displays historical curves.</li>
+          <li>Test zooming and panning on the time axis.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch14-t05-s02">
+    <h2>Exercise 2 — Show/Hide a Pen at Runtime</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>On the Trend Screen, add a <strong>Switch</strong> (or Checkbox).</li>
+          <li>Select one pen and add a Dynamic Link from its <strong>Enabled</strong> property to the Switch's <strong>Checked</strong> value.</li>
+          <li>Run the project and let the pens collect data.</li>
+          <li>Toggle the Switch: that pen appears/disappears while the others keep plotting.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch14-t05-s03">
+    <h2>Exercise 3 — XY Chart with a Scale Line Pen</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>On a Screen, right-click the container and add <strong>New → Data controls → XY chart</strong>.</li>
+          <li>Set <strong>Zoom</strong> to 2, then move/resize the chart so the Y-axis shows roughly -100 to 100.</li>
+          <li>Under the <strong>Pens</strong> property, delete the default <code>ArrayLinePen1</code> and add a <strong>Scale line pen</strong> with the (+) icon.</li>
+          <li>Link the pen's <strong>X</strong> property to <code>Variable1</code> and its <strong>Y</strong> property to <code>Variable2</code> (Model folder).</li>
+          <li>Add two SpinBoxes bound to <code>Variable1</code> and <code>Variable2</code>.</li>
+          <li>Run the Emulator, change the values, and observe the point/line move in the XY chart.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

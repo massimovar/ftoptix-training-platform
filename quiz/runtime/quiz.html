@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FT Optix Training — Quiz</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/quiz.css?v=3">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="header-top">
+        <div class="header-left">
+          <a href="index.html"><img class="header-logo" src="img/logo_FTOptix_white.svg" alt="FT Optix logo"></a>
+          <div>
+            <h1>Training Quiz</h1>
+            <p>Prague 2026</p>
+          </div>
+        </div>
+        <div class="header-right"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="theme-toggle">
+    <button data-theme-choice="light" aria-pressed="false">☀️</button>
+    <button data-theme-choice="auto" aria-pressed="true">Auto</button>
+    <button data-theme-choice="dark" aria-pressed="false">🌙</button>
+  </div>
+
+  <main class="container">
+    <!-- Player name prompt -->
+    <div id="namePrompt" class="name-prompt">
+      <div class="question-card">
+        <h2>Before you start…</h2>
+        <p class="hint name-prompt-hint">Enter your name so it appears on the leaderboard</p>
+        <input type="text" id="playerNameInput" class="input-name" placeholder="Your name" maxlength="50" autocomplete="off">
+        <button class="btn btn-primary btn-block-top" id="btnStartQuiz">Start Quiz</button>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-wrapper hidden" id="progressWrapper">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-text hidden" id="progressText">Question 1 / ?</div>
+
+    <!-- Quiz content -->
+    <div id="quizContainer" class="quiz-container hidden">
+      <div class="loading">Loading questions…</div>
+    </div>
+
+    <!-- Results (hidden until done) -->
+    <div id="resultsContainer" class="results-container hidden">
+      <div class="results-card">
+        <h2 id="resultsTitle">Quiz Complete!</h2>
+        <div class="score-circle" id="scoreCircle">
+          <span id="scoreValue">0%</span>
+        </div>
+        <p id="scoreDetail">0 / 0 correct</p>
+        <p id="scoreFeedback" class="score-feedback"></p>
+        <p id="submissionStatus" class="score-feedback" role="status" aria-live="polite"></p>
+        <div class="results-actions">
+          <button class="btn btn-primary" id="btnReview">Review Answers</button>
+          <a href="index.html" class="btn btn-secondary">Back to Menu</a>
+          <button class="btn btn-outline" id="btnRetry">Retry Quiz</button>
+        </div>
+      </div>
+      <!-- Review section -->
+      <div id="reviewContainer" class="review-container hidden"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>FT Optix Training — Prague 2026</p>
+  </footer>
+
+  <script src="js/quiz-engine.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<section data-topic="ch08-t01" data-title="Le basi dei Dynamic Link" data-kind="practice" data-objective="Le basi dei Dynamic Link" data-sources="t1-legacy-m04 t1-links t1-link-edit">
+  <article class="slide" id="ch08-t01-s01">
+    <h2>Tre modi per creare un Dynamic Link</h2>
+    <p class="claim">Un <strong>Dynamic Link</strong> è un collegamento tra due nodi dell'Information Model. Lega una variabile sorgente a una proprietà di destinazione, così i cambiamenti si propagano automaticamente a runtime.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li><strong>Selezione manuale</strong> — apri la finestra Dynamic Link su una proprietà e cerca la variabile desiderata.</li>
+          <li><strong>Trascinamento su una proprietà</strong> — trascina una variabile dal Model e rilasciala direttamente sulla proprietà di destinazione nel pannello Properties.</li>
+          <li><strong>Trascinamento su un oggetto grafico</strong> — trascina una variabile su un widget nell'editor. Studio sceglie da solo la <em>proprietà più adatta</em> con un'euristica (es. una variabile Boolean rilasciata su uno Switch si collega a <code>Checked</code>).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t01-s02">
+    <h2>Tipi di link</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Tipo</th><th>Esempio di sintassi</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Link assoluto</strong></td><td><code>ProjectName/<wbr>Model/<wbr>Variable1</code></td><td>Punta direttamente a una variabile con il suo percorso completo nell'Information Model. Il pannello Properties mostra solo il nome, <code>Variable1</code>.</td></tr>
+            <tr><td><strong>Link relativo allo stesso oggetto</strong></td><td><code>../Enabled</code></td><td>Fa riferimento a un'altra proprietà dello <em>stesso</em> oggetto grafico.</td></tr>
+            <tr><td><strong>Link relativo a un altro oggetto</strong></td><td><code>../../Switch1/<wbr>Checked</code></td><td>Fa riferimento a una proprietà di un oggetto <em>vicino o padre</em> con un percorso relativo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> I link relativi rendono <strong>riutilizzabili</strong> i tuoi widget. Quando copi un widget che usa percorsi relativi, i link funzionano anche nella nuova posizione, senza doverli rifare a mano.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t01-s03">
+    <h2>Direzione del link</h2>
+    <p class="claim">Il <strong>modo</strong> di un Dynamic Link ne stabilisce la direzione.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Modo</th><th>Direzione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Read</strong></td><td>Dal nodo sorgente alla proprietà.</td></tr>
+            <tr><td><strong>Write</strong></td><td>Dalla proprietà al nodo sorgente.</td></tr>
+            <tr><td><strong>Read/write</strong></td><td>In entrambe le direzioni. È il valore predefinito per i link creati in Studio.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Dove si cambia:</strong> nella finestra Dynamic Link apri la scheda <strong>Advanced</strong> e clicca l'icona con le frecce tra i blocchi.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t01-s04">
+    <h2>Finestra Dynamic Link</h2>
+    <p class="claim">Nella scheda <strong>Basic</strong> scegli la sorgente. Queste opzioni compaiono in base al nodo selezionato e alla proprietà:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Opzione</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Attribute</strong></td><td>L'attributo del nodo da usare, per esempio <code>Value</code>, <code>BrowseName</code> o <code>DisplayName</code>.</td></tr>
+            <tr><td><strong>Format</strong></td><td>Il formato del valore. Solo per le proprietà di testo.</td></tr>
+            <tr><td><strong>Array index</strong></td><td>Un singolo elemento di un array. Solo per le variabili array.</td></tr>
+            <tr><td><strong>Bit index</strong></td><td>Un singolo bit della variabile selezionata.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Il filtro <strong>Consistent Data Type</strong> disattiva le variabili di tipo non compatibile.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t02" data-title="Indicatori dei Dynamic Link" data-kind="practice" data-objective="Indicatori dei Dynamic Link" data-sources="t1-legacy-m04 t1-link-edit t1-timeline">
+  <article class="slide" id="ch08-t02-s01">
+    <h2>Indicatori dei Dynamic Link</h2>
+    <p class="claim">L'IDE mostra un indicatore accanto a ogni proprietà con un Dynamic Link. Gli stati sono tre:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Stato</th><th>Aspetto</th><th>Significato</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Valid</strong></td><td>Icona blu piena</td><td>La variabile di destinazione è <strong>raggiungibile</strong> nel modello attuale. Il link funzionerà a runtime.</td></tr>
+            <tr><td><strong>Unresolved</strong></td><td>Icona blu con punto esclamativo</td><td>La destinazione <strong>non è raggiungibile a DesignTime</strong> (es. dipende da un Alias che si risolve solo a runtime). Il link <em>può</em> comunque essere valido a runtime.</td></tr>
+            <tr><td><strong>Broken</strong></td><td>Icona rossa con punto esclamativo</td><td>La variabile di destinazione <strong>non esiste</strong>. Il link è quasi certamente interrotto e va corretto.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> L'indicatore <em>Unresolved</em> non è per forza un errore: i link basati su Alias sono molto comuni ed è normale che a DesignTime mostrino questo stato.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t03" data-title="Indicizzazione" data-kind="practice" data-objective="Indicizzazione" data-sources="t1-legacy-m04 t1-historical-pdf t1-link-edit">
+  <article class="slide" id="ch08-t03-s01">
+    <h2>Esempio</h2>
+    <p class="claim">Le variabili nel percorso di un Dynamic Link si possono <strong>indicizzare</strong> con il segnaposto <code>{0}</code>. A runtime il segnaposto viene sostituito dal valore di una variabile indice collegata, così passi da una sorgente dati all'altra.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Supponi di avere tre variabili: <code>Variable1</code>, <code>Variable2</code>, <code>Variable3</code>.</p>
+        <pre><code>Dynamic Link path:  Variable{0}
+Index {0}        :  Value of SpinBox1
+
+SpinBox = 1  →  Variable1
+SpinBox = 2  →  Variable2
+SpinBox = 3  →  Variable3</code></pre>
+        <p>Se ora imposti lo SpinBox su <strong>2</strong>, la label mostra il valore di <code>Variable2</code>; con <strong>3</strong> passa a <code>Variable3</code>, e così via.</p>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> L'indicizzazione è un modo potente per creare UI guidate dai dati: un solo widget può mostrare i dati di quante variabili vuoi, senza duplicazioni.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t03-s02">
+    <h2>Creare un link indicizzato</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea uno <strong>SpinBox</strong> e imposta <strong>Minimum value</strong> su 1 e <strong>Maximum value</strong> su 3.</li>
+          <li>Sulla proprietà <code>Text</code> della label, crea un Dynamic Link a <code>Variable1</code>.</li>
+          <li>Clicca l'icona a matita del link e sostituisci <code>1</code> con <code>{0}</code>: il percorso ora finisce con <code>Variable{0}</code>.</li>
+          <li>Apri la scheda <strong>Advanced</strong> del link e collega l'indice <strong>{0}</strong> alla proprietà <code>Value</code> dello SpinBox.</li>
+        </ol>
+      </div>
+      <div class="note warn">
+        <p><strong>⚠️ Limite del refactoring:</strong> Quando il percorso di un Dynamic Link usa l'indicizzazione (es. <code>Variable{0}</code>), FT Optix non può più aggiornare quel link in automatico. Se sposti o rinomini una variabile usata da un percorso indicizzato, l'IDE non lo aggiorna: devi correggerlo a mano. Tienilo presente quando riorganizzi il Model.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t04" data-title="Converter" data-kind="practice" data-objective="Converter" data-sources="t1-legacy-m04 t1-historical-pdf t1-converters t1-formatter">
+  <article class="slide" id="ch08-t04-s01">
+    <h2>Engineering Unit e Linear</h2>
+    <p class="claim">I Converter si configurano nella scheda <strong>Advanced</strong> della finestra Dynamic Link. Trasformano il valore tra la variabile sorgente e la proprietà di destinazione.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Engineering Unit Converter</h4>
+          <p>Esegue una <strong>conversione lineare</strong> definita da un intervallo Raw (lato PLC) e uno Scaled (lato HMI). Ideale per i segnali analogici da scalare.</p>
+          <pre><code>Raw:    0 – 4095  (PLC ADC counts)
+Scaled: 0 – 100   (HMI percentage)</code></pre>
+        </div>
+        <div class="col">
+          <h4>Linear Converter</h4>
+          <p>Applica la classica equazione <strong>y = mx + q</strong>. Indica la pendenza <code>m</code> e l'offset <code>q</code> per traslare o scalare qualsiasi valore numerico.</p>
+          <p>In Studio i due campi si chiamano <strong>Slope</strong> (<code>m</code>) e <strong>Intercept</strong> (<code>q</code>).</p>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t04-s02">
+    <h2>Key-Value Converter</h2>
+    <p class="claim">Associa valori discreti in ingresso a valori in uscita con una <strong>tabella di coppie chiave-valore</strong>. Utile per convertire codici numerici in testi o colori.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Apri la tabella con l'<strong>icona Configure</strong> accanto al converter, nell'editor Advanced.</p>
+      </div>
+      <div class="note ok">
+        <p><strong>Buono a sapersi:</strong> La tabella chiave-valore si può <strong>esportare in CSV</strong> e <strong>reimportare</strong> con uno script della Template Library: ottimo per gestire tabelle grandi.</p>
+      </div>
+      <div class="note warn">
+        <p><strong>Due insidie:</strong> (1) <strong>Gli intervalli non sono supportati</strong>: non puoi scrivere <code>0-3</code> come Key; ogni chiave deve essere un singolo valore. (2) La <strong>prima riga</strong> della tabella fa da <strong>"else" / caso predefinito</strong>: se il valore sorgente non corrisponde a nessuna chiave, si usa l'uscita della prima riga.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t04-s03">
+    <h2>String Formatter</h2>
+    <p class="claim">Modifica il formato con cui un valore viene mostrato. Supporta la formattazione di:</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ul>
+          <li><strong>Numeric</strong> — decimali, separatori delle migliaia</li>
+          <li><strong>Date/Time</strong> — formati predefiniti, es. <code>{0:g}</code> per data e ora brevi</li>
+          <li><strong>String</strong> — concatenazione, allineamento</li>
+          <li><strong>SQL Query</strong> — costruzione di query con parametri</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t04-s04">
+    <h2>Expression Evaluator e Conditional</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Expression Evaluator</h4>
+          <p>Esegue <strong>calcoli aritmetici e booleani</strong> con uno o più valori in ingresso. Scrivi espressioni come <code>{0} * 2 + {1}</code>, dove ogni segnaposto corrisponde a una variabile sorgente diversa.</p>
+          <p>I segnaposto possono essere <strong>numeri</strong> <code>{0}</code>, <code>{1}</code>… oppure <strong>nomi</strong> <code>{#name}</code>: con i nomi le espressioni lunghe si leggono meglio. Ogni segnaposto ha il suo campo Dynamic Link. Le parentesi tonde devono essere aperte e chiuse correttamente, altrimenti il converter non calcola.</p>
+        </div>
+        <div class="col">
+          <h4>Conditional Converter</h4>
+          <p>Restituisce uno di <strong>due valori</strong> in base a una condizione booleana. Per esempio: se <code>Alarm == true</code> scrive <em>rosso</em>, altrimenti scrive <em>verde</em>.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t05" data-title="Converter riutilizzabili" data-kind="practice" data-objective="Converter riutilizzabili" data-sources="t1-legacy-m04 t1-converters">
+  <article class="slide" id="ch08-t05-s01">
+    <h2>Converter riutilizzabili</h2>
+    <p class="claim">Quando la stessa conversione serve in più punti, puoi riutilizzare i converter invece di ricrearli ogni volta.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Metodo</th><th>Come funziona</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Copia / Incolla</strong></td><td>Apri il <em>Complex Dynamic Link</em> di una proprietà che ha già un converter. Copia il converter, poi incollalo sul Dynamic Link di un'altra proprietà.</td></tr>
+            <tr><td><strong>Converter come tipo</strong></td><td>Crea un oggetto Converter nel nodo <strong>Converters</strong> dell'albero del progetto. Da quel momento compare in automatico nel menu della configurazione <em>Advanced Dynamic Link</em> di ogni proprietà.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Nei progetti grandi è preferibile il "Converter come tipo": la logica di conversione resta in un solo punto, facile da mantenere e coerente in tutta l'applicazione.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t06" data-title="Show References" data-kind="practice" data-objective="Show References" data-sources="t1-legacy-m04 t1-references">
+  <article class="slide" id="ch08-t06-s01">
+    <h2>Show References</h2>
+    <p class="claim">La funzione <strong>Show References</strong> risponde alla domanda: <em>"Chi fa riferimento a questo oggetto?"</em></p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Fai clic destro su un nodo dell'albero del progetto e scegli <strong>Show References</strong> per vedere l'elenco di tutti gli oggetti che hanno un Dynamic Link o un riferimento a quel nodo.</p>
+        <ul>
+          <li>Si usa soprattutto per i <strong>Tag</strong>: trovi subito quali widget mostrano una certa variabile.</li>
+          <li>Funziona anche per <strong>DataStore</strong>, <strong>Script</strong>, <strong>Type</strong> e ogni altro nodo a cui si può fare riferimento.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Prima di rinominare o eliminare una variabile, usa Show References per verificare che nulla dipenda da essa: così non interrompi i link.</p>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> Gli oggetti usati in un NetLogic non vengono mostrati. Cercali nel codice.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t07" data-title="Trovare i link interrotti" data-kind="practice" data-objective="Trovare i link interrotti" data-sources="t1-timeline t1-find-broken">
+  <article class="slide" id="ch08-t07-s01">
+    <h2>Trovare i link interrotti</h2>
+    <p class="claim">Nella barra principale apri il menu degli strumenti e scegli <strong>Find broken dynamic links</strong>. Studio controlla tutto il progetto ed elenca i risultati per tipo:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Risultato</th><th>Icona</th><th>Significato</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Unresolved dynamic link</strong></td><td>Blu</td><td>La destinazione non è raggiungibile a design time. I link con un Alias o <code>{0}</code> possono comunque funzionare a runtime.</td></tr>
+            <tr><td><strong>Broken dynamic link</strong></td><td>Rossa</td><td>La destinazione non esiste più o è stata spostata.</td></tr>
+            <tr><td><strong>Invalid dynamic link</strong></td><td>Rossa</td><td>Il percorso del link non è valido.</td></tr>
+            <tr><td><strong>Broken node pointer</strong></td><td>Rossa</td><td>Una proprietà punta a un nodo che non esiste.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Seleziona un risultato per andare al punto del problema. Usa i pulsanti sopra l'elenco per filtrare per tipo.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t08" data-title="Dati strutturati" data-kind="practice" data-objective="Dati strutturati" data-sources="t1-timeline">
+  <article class="slide" id="ch08-t08-s01">
+    <h2>Dati strutturati</h2>
+    <p class="claim">Studio mostra e modifica le variabili con un <strong>tipo di dato strutturato</strong>, per esempio quelle importate da un PLC o da un OPC UA Server.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Elementi della struttura</h4>
+          <ul>
+            <li>Crea un Dynamic Link a un valore strutturato o a uno dei suoi elementi.</li>
+            <li>Modifica i valori degli elementi nel pannello Properties.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Un solo link tra strutture</h4>
+          <ul>
+            <li>Collega due variabili strutturate dello <strong>stesso tipo di dato</strong> con un solo Dynamic Link.</li>
+            <li>Funziona tra una variabile del Model e una variabile OPC UA o un tag strutturato (come gli UDT).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <table>
+          <thead><tr><th>Nel Model</th><th>Link al tag <code>Tank1</code></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Object</strong> <code>MyTankObject</code></td><td>Uno per ogni elemento: <code>ValveInStatus</code>, <code>ValveInCmd</code>, <code>Level</code>, <code>SetPoint</code>…</td></tr>
+            <tr><td><strong>Variabile strutturata</strong> <code>MyTankVariable</code></td><td>Uno solo, per tutta la struttura</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Vantaggio:</strong> Le variabili con valori strutturati sono <strong>più efficienti</strong> degli oggetti annidati.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t09" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m04 t1-historical-pdf">
+  <article class="slide" id="ch08-t09-s01">
+    <h2>Esercizio 1 — Dynamic Link indicizzato</h2>
+    <p class="claim">Mostra <code>Variable1</code> / <code>Variable2</code> / <code>Variable3</code> usando uno SpinBox per scegliere l'indice.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea tre variabili nel Model: <code>Variable1</code>, <code>Variable2</code>, <code>Variable3</code> (tipo <code>Int32</code>). Dai a ognuna un valore predefinito diverso.</li>
+          <li>In uno Screen, aggiungi una <strong>Label</strong> e uno <strong>SpinBox</strong>.</li>
+          <li>Imposta <strong>Minimum value</strong> dello SpinBox su <code>1</code> e <strong>Maximum value</strong> su <code>3</code>.</li>
+          <li>Sulla proprietà <code>Text</code> della Label, crea un Dynamic Link a <code>Variable1</code>. Poi clicca l'icona a matita e sostituisci <code>1</code> con <code>{0}</code>.</li>
+          <li>Nella scheda <strong>Advanced</strong> della finestra Dynamic Link, imposta l'indice <strong>{0}</strong>: seleziona il <code>Value</code> di <code>SpinBox1</code>.</li>
+          <li>Esegui il progetto. Cambia il valore dello SpinBox e verifica che la Label mostri il valore della variabile corrispondente.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t09-s02">
+    <h2>Esercizio 2 — Key-Value Converter (colore)</h2>
+    <p class="claim">Cambia il colore di sfondo di un rettangolo in base al valore di una variabile.</p>
+    <div class="slide-body">
+      <div class="cols wide-first">
+        <div class="col">
+          <ol>
+            <li>Crea una variabile <code>MachineState</code> (tipo <code>Int32</code>).</li>
+            <li>Aggiungi un <strong>Rectangle</strong> al tuo Screen.</li>
+            <li>Sulla proprietà <code>FillColor</code> del Rectangle, crea un Dynamic Link a <code>MachineState</code>.</li>
+            <li>Apri la scheda <strong>Advanced</strong> e aggiungi un <strong>Key-Value Converter</strong>.</li>
+            <li>Definisci le coppie della tabella.</li>
+            <li>Esegui il progetto e cambia <code>MachineState</code> per verificare che il rettangolo cambi colore.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <table>
+            <thead><tr><th>Key</th><th>Value (colore)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>Grigio (Idle)</td></tr>
+              <tr><td>1</td><td>Verde (Running)</td></tr>
+              <tr><td>2</td><td>Giallo (Warning)</td></tr>
+              <tr><td>3</td><td>Rosso (Fault)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t09-s03">
+    <h2>Esercizio 3 — Key-Value Converter (testo)</h2>
+    <p class="claim">Cambia il testo di una label in base alla stessa variabile <code>MachineState</code>.</p>
+    <div class="slide-body">
+      <div class="cols wide-first">
+        <div class="col">
+          <ol>
+            <li>Aggiungi una <strong>Label</strong> accanto al Rectangle dell'esercizio 2.</li>
+            <li>Sulla proprietà <code>Text</code> della Label, crea un Dynamic Link a <code>MachineState</code>.</li>
+            <li>Apri la scheda <strong>Advanced</strong> e aggiungi un <strong>Key-Value Converter</strong>.</li>
+            <li>Definisci le coppie della tabella.</li>
+            <li>Esegui e verifica che la label mostri il nome dello stato corretto.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <table>
+            <thead><tr><th>Key</th><th>Value (testo)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>Idle</td></tr>
+              <tr><td>1</td><td>Running</td></tr>
+              <tr><td>2</td><td>Warning</td></tr>
+              <tr><td>3</td><td>Fault</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t09-s04">
+    <h2>Esercizio 4 — Linear Converter (valore scalato)</h2>
+    <p class="claim">Mostra il valore scalato di un ingresso analogico del PLC.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea una variabile <code>RawAnalog</code> (tipo <code>Int32</code>) che rappresenta il conteggio ADC di un PLC (intervallo 0–4095).</li>
+          <li>Aggiungi una <strong>Label</strong> al tuo Screen.</li>
+          <li>Sulla proprietà <code>Text</code> della Label, crea un Dynamic Link a <code>RawAnalog</code>.</li>
+          <li>Apri la scheda <strong>Advanced</strong> e aggiungi un <strong>Linear Converter</strong>.</li>
+          <li>Imposta <strong>Slope</strong> (m) = <code>0.02442</code> e <strong>Intercept</strong> (q) = <code>0</code>, così 4095 diventa ≈ 100.</li>
+          <li>Esegui il progetto. Imposta <code>RawAnalog</code> su valori diversi e verifica che la Label mostri il risultato scalato (es. 2048 → ≈ 50).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

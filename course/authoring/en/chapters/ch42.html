@@ -1,0 +1,182 @@
+<section data-topic="ch42-t01" data-title="High Availability" data-kind="practice" data-objective="High Availability" data-sources="t1-timeline t1-release t3-ha t3-ha-install">
+  <article class="slide" id="ch42-t01-s01">
+    <h2>What it is</h2>
+    <p class="claim">With High Availability, the application is still available if a server fails.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Three servers, called <strong>nodes</strong>, form a cluster.</li>
+          <li>One node is active and runs the application. The other two are on standby.</li>
+          <li>If the active node fails, a standby node takes over: this is the <strong>failover</strong>.</li>
+          <li>Clients connect to the <strong>virtual IP</strong> of the cluster, never to the IP of a node.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Only the application:</strong> High Availability doesn't protect the controller, the I/O, or the network.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch42-t01-s02">
+    <h2>What happens in a failover</h2>
+    <p class="claim">The application stops for a short time and starts again on another node.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>The active node fails. The application and the data logging stop.</li>
+          <li>A standby node becomes active and starts the application.</li>
+          <li>Controllers and databases reconnect automatically.</li>
+          <li>Web clients reconnect and go back to the start window, with the starting user.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>When the node comes back:</strong> It synchronizes and becomes a standby node.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch42-t02" data-title="Prepare the cluster" data-kind="practice" data-objective="Prepare the cluster" data-sources="t1-timeline t1-release t3-ha-requirements t3-ha-install">
+  <article class="slide" id="ch42-t02-s01">
+    <h2>Requirements</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>What</th><th>Requirement</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nodes</strong></td><td>Three separate physical machines with Ubuntu 22 (64-bit), 8 GB of RAM (better 16), and 50 GB of disk</td></tr>
+            <tr><td><strong>Network</strong></td><td>A static IP for each node and a free one for the virtual IP, all in the same network, without routers</td></tr>
+            <tr><td><strong>Time</strong></td><td>The same NTP source: the clocks can differ by 1 second at most</td></tr>
+            <tr><td><strong>Workstation</strong></td><td>A Windows PC for the High Availability Manager, with SSH access to the nodes</td></tr>
+            <tr><td><strong>Entitlement</strong></td><td>A Base package and an Extended package: the cluster uses 3 extended tokens (chapter 1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch42-t02-s02">
+    <h2>Install the cluster</h2>
+    <p class="claim">Use the <strong>FactoryTalk Optix High Availability Manager</strong> on the Windows PC. It installs the cluster package on the three nodes.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li><strong>Nodes:</strong> enter the name, IP address, and user of each node, then click <strong>Validate nodes</strong>.</li>
+          <li><strong>Ports:</strong> check the ports for the web, OPC UA, and MQTT, then click <strong>Install</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch42-t02-s03">
+    <h2>Entitlements and uninstall</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Activate:</strong> after the installation, open <strong>Manage Entitlements</strong> in the High Availability Manager and enter the Base and Extended keys.</li>
+          <li><strong>One Base package:</strong> you need it for the cluster, not for each node.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Before you uninstall the cluster:</strong> Release the entitlements and back up your data. The uninstall deletes the databases of the cluster and the projects on it.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch42-t03" data-title="Deploy the project" data-kind="practice" data-objective="Deploy the project" data-sources="t1-timeline t1-release t3-ha-deploy t3-ha">
+  <article class="slide" id="ch42-t03-s01">
+    <h2>Configure the project</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Enable High Availability in the project.</li>
+          <li>Add a Web Presentation Engine. The Native Presentation Engine doesn't work on a cluster.</li>
+          <li>Use the same ports as the cluster for the web, OPC UA, and MQTT.</li>
+          <li>Add to a Retentivity storage everything that must survive a failover (chapter 19).</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Retentivity:</strong> You don't need to change the storages. With High Availability, they use the shared database of the cluster.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch42-t03-s02">
+    <h2>Deploy to the cluster</h2>
+    <p class="claim">Deploy to the cluster as you deploy to a device (chapter 22). Then open the virtual IP in a browser.</p>
+    <div class="slide-body">
+      <div class="note warn">
+        <p><strong>The application doesn't start:</strong> A large project can need more memory, even if Studio says that the deployment is complete. See the High Availability troubleshooting in the Installation Guide.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch42-t04" data-title="Data and certificates" data-kind="practice" data-objective="Data and certificates" data-sources="t1-release t3-ha t3-ha-deploy t3-ha-certs">
+  <article class="slide" id="ch42-t04-s01">
+    <h2>What survives a failover</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Data</th><th>After a failover</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Retentivity</strong></td><td>Available: the nodes share it</td></tr>
+            <tr><td><strong>External database</strong></td><td>Available: it is outside the cluster (chapter 12)</td></tr>
+            <tr><td><strong>Embedded database</strong></td><td>Not shared between the nodes</td></tr>
+            <tr><td><strong>Files saved by the application, such as reports</strong></td><td>Not shared between the nodes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Data logger:</strong> Use an external database for the data that you cannot lose. During the failover, nothing is logged.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch42-t04-s02">
+    <h2>One certificate for all nodes</h2>
+    <p class="claim">If you don't choose a certificate for the OPC UA server, each node creates its own. After a failover, the clients reject the new one.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Choose your certificate and its private key in the OPC UA server (chapter 29).</li>
+          <li>Add the certificates of the clients to the trusted folder of the project.</li>
+          <li>Deploy the project: all the nodes use the same certificates.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Web and MQTT:</strong> Use HTTPS and TLS.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch42-t05" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t3-ha t3-ha-deploy">
+  <article class="slide" id="ch42-t05-s01">
+    <h2>Exercise 1 — Failover Challenge</h2>
+    <p class="claim">Node 1 fails and Node 2 becomes active. What happens in each case, and what do you change?</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <ol>
+            <li>An operator changed a setpoint in the Model folder.</li>
+            <li>A Data logger writes to the embedded database.</li>
+            <li>The application saved a PDF report on the disk.</li>
+            <li>An operator is logged in from a browser.</li>
+            <li>An OPC UA client connects to the IP of Node 1.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <details>
+            <summary>Show Solution</summary>
+            <table class="compact">
+              <tbody>
+                <tr><td>Setpoint</td><td>It survives only if it is in a Retentivity storage</td></tr>
+                <tr><td>Data logger</td><td>Use an external database</td></tr>
+                <tr><td>PDF report</td><td>Copy it outside the cluster</td></tr>
+                <tr><td>Operator</td><td>Goes back to the start window and must log in again</td></tr>
+                <tr><td>OPC UA client</td><td>Connect it to the virtual IP and use one certificate for all nodes</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

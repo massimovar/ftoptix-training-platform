@@ -1,0 +1,287 @@
+<section data-topic="ch16-t01" data-title="Users &amp; Groups Overview" data-kind="practice" data-objective="Users &amp; Groups Overview" data-sources="t1-legacy-m09 t1-auth-modes t1-password-policies">
+  <article class="slide" id="ch16-t01-s01">
+    <h2>Authentication Mode</h2>
+    <p class="claim">Users and Groups define <strong>security levels</strong> for commands and UI objects. The security model is configured in <strong>Project Properties</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Mode</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Model only</strong></td><td>Users are defined inside the project (default). Portable and self-contained.</td></tr>
+            <tr><td><strong>Local only</strong></td><td>Uses the local IPC/PC user accounts. Users must exist on the target machine.</td></tr>
+            <tr><td><strong>Domain only</strong></td><td>Uses Active Directory or LDAP. Requires network connectivity to the authentication server.</td></tr>
+            <tr><td><strong>Domain and local</strong></td><td>Active Directory, LDAP and local machine users.</td></tr>
+            <tr><td><strong>OAuth 2.0</strong></td><td>Users log in on a web page of the authentication server (chapter 31).</td></tr>
+            <tr><td><strong>Any</strong></td><td>Users of any type.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t01-s02">
+    <h2>Project-level settings</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Default User Folder</strong></td><td>The folder where user objects are stored in the project tree.</td></tr>
+            <tr><td><strong>Password Policy</strong></td><td>Define maximum and minimum password age, password history and minimum password length. It applies to <strong>Model</strong> users only.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t01-s03">
+    <h2>Presentation Engine settings</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Login Window</strong></td><td>Applicable to <strong>Web</strong> presentations only — shows a login page before granting access.</td></tr>
+            <tr><td><strong>Starting User</strong></td><td>The user active at startup. Default is <code>"Anonymous"</code> — a built-in user that is <em>not</em> visible in the Users folder.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Note:</strong> The <code>Anonymous</code> user provides a baseline access level. All UI objects visible to Anonymous are visible to anyone before login.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t02" data-title="Create Users &amp; Groups" data-kind="practice" data-objective="Create Users &amp; Groups" data-sources="t1-legacy-m09">
+  <article class="slide" id="ch16-t02-s01">
+    <h2>Creating users</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the project tree, navigate to the <strong>Security &gt; Users</strong> folder.</li>
+          <li>Right-click → <strong>New → User</strong>.</li>
+          <li>Configure user properties:</li>
+        </ol>
+        <table class="compact">
+          <thead><tr><th>Property</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Password</strong></td><td>User's password (subject to the configured Password Policy).</td></tr>
+            <tr><td><strong>Locale</strong></td><td>A combination of Regional Settings, Language and Measurement System.</td></tr>
+            <tr><td><strong>Language</strong></td><td>Override the default language of the Locale for this user.</td></tr>
+            <tr><td><strong>Measurement System</strong></td><td>Override the default measurement system of the Locale for this user: International System, British imperial or US customary.</td></tr>
+            <tr><td><strong>Domain</strong></td><td>For domain authentication — the domain the user belongs to. Blank by default: it is filled in automatically after a successful login.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t02-s02">
+    <h2>Creating groups</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Navigate to the <strong>Security &gt; Groups</strong> folder.</li>
+          <li>Right-click → <strong>New → Group</strong>.</li>
+          <li>Name the group (e.g., <code>Operators</code>, <code>Admins</code>, <code>Maintenance</code>).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t03" data-title="Assign Users to Groups" data-kind="practice" data-objective="Assign Users to Groups" data-sources="t1-legacy-m09 t1-assign-users">
+  <article class="slide" id="ch16-t03-s01">
+    <h2>Two directions</h2>
+    <p class="claim">User-group associations are managed through the <strong>"Manage users and groups"</strong> wizard.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Assign users to a group:</strong> Select a group, then select the users that belong to it.</li>
+          <li><strong>Assign groups to a user:</strong> Select a user, then select the groups they belong to.</li>
+          <li><strong>Drag and drop:</strong> Drag a user onto a group, or a group onto a user. It works both in the wizard and in Project view.</li>
+        </ul>
+      </div>
+      <div class="note ok">
+        <p><strong>Tip:</strong> The wizard provides a bidirectional view — you can start from either side (user or group) depending on what's more convenient.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t04" data-title="Roles" data-kind="practice" data-objective="Roles" data-sources="t1-role-help t1-assign-users">
+  <article class="slide" id="ch16-t04-s01">
+    <h2>Roles</h2>
+    <p class="claim">Roles identify the responsibilities of users and groups.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Create:</strong> in <strong>Security &gt; Roles</strong>, right-click → <strong>New → Role</strong> (e.g., <code>Administrator</code>, <code>Operator</code>, <code>Guest</code>).</li>
+          <li><strong>Assign:</strong> in "Manage users and groups", to users, to groups, or to both.</li>
+          <li><strong>Use in the UI:</strong> link <strong>Visible</strong> or <strong>Enabled</strong> to <code>{Session} &gt; Session &gt; Roles &gt; &lt;RoleName&gt;</code>.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Group or role?</strong> A group says where a user belongs (e.g., <code>PackagingTeam1</code>), a role says what the user is responsible for.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t05" data-title="UI Security" data-kind="practice" data-objective="UI Security" data-sources="t1-legacy-m09 t1-ui-security">
+  <article class="slide" id="ch16-t05-s01">
+    <h2>How it works</h2>
+    <p class="claim">UI objects can be made <strong>Visible/Invisible</strong> or <strong>Enabled/Disabled</strong> based on the logged-in user's group membership.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Select a UI object (e.g., a Button).</li>
+          <li>On the <strong>Visible</strong> or <strong>Enabled</strong> property, create a Dynamic Link.</li>
+          <li>Link it to a Group node using the path: <code>{Session} &gt; Session &gt; Groups &gt; &lt;GroupName&gt;</code></li>
+        </ol>
+      </div>
+      <div class="note ok">
+        <p><strong>Several groups:</strong> To give access to more than one group or role, use an <strong>Expression Evaluator</strong> in the Dynamic Link.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t05-s02">
+    <h2>Example</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>Button2
+└── Enabled → Dynamic Link
+    └── Source: {Session} &gt; Session &gt; Groups &gt; Admins
+
+Result: Button2 is enabled ONLY when the logged-in user
+belongs to the "Admins" group.</code></pre>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> Visible/Enabled security is a <em>UI-level</em> control. It hides or disables objects in the presentation layer but does not prevent OPC UA-level access to the underlying data.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t06" data-title="Login at Runtime" data-kind="practice" data-objective="Login at Runtime" data-sources="t1-legacy-m09 t1-login-form">
+  <article class="slide" id="ch16-t06-s01">
+    <h2>Login at Runtime</h2>
+    <p class="claim">Three options to implement user login:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Option</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>LoginForm widget</strong></td><td>From the Template Library — place in a Panel or inside a Dropdown button for a compact login UI. Link its <strong>Users</strong> property to <strong>Security &gt; Users</strong>, otherwise the login does not work.</td></tr>
+            <tr><td><strong>Session Login method</strong></td><td>Call <code>{Session} &gt; Session &gt; Login</code> or <code>Change User</code> on any event handler, or call the Session object's <code>Login</code> method programmatically from a NetLogic script.</td></tr>
+            <tr><td><strong>Core Commands → Change User</strong></td><td>Use the built-in <strong>Change User</strong> command on any event handler (e.g., button click).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Recommended:</strong> The LoginForm widget from the Template Library is the quickest way to add login functionality — it includes username/password fields, validation, and error messages out of the box. After the login it shows the logout panel.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t07" data-title="Logout at Runtime" data-kind="practice" data-objective="Logout at Runtime" data-sources="t1-legacy-m09 t1-idle-session t1-idle-page">
+  <article class="slide" id="ch16-t07-s01">
+    <h2>Logout at Runtime</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Session Logout method</strong></td><td>Call <code>{Session} &gt; Session &gt; Logout</code> on any event handler, or <code>Session.Logout()</code> from a NetLogic script. The session returns to the <code>Anonymous</code> user.</td></tr>
+            <tr><td><strong>UI Session IdleTimeoutEvent</strong></td><td>Configure the UI Session object's <strong>IdleTimeoutEvent</strong> to automatically log out after a period of inactivity. Set <strong>Inactivity timeout duration</strong> and <strong>Inactivity timeout active</strong> = <code>True</code>, and assign the UI Session to <strong>Session</strong> in the Presentation Engine.</td></tr>
+            <tr><td><strong>"Idle Timeout" script</strong></td><td>From the Template Library — place it in <strong>MainWindow</strong>. Set <strong>Enabled</strong> and <strong>Duration</strong>, then associate the Logout command with <strong>OnTimeout</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Security best practice:</strong> Always configure an idle timeout for production systems. An unattended logged-in session is a security risk, especially for users with elevated privileges.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t08" data-title="User Editor at Runtime" data-kind="practice" data-objective="User Editor at Runtime" data-sources="t1-legacy-m09">
+  <article class="slide" id="ch16-t08-s01">
+    <h2>User Editor at Runtime</h2>
+    <p class="claim">The Template Library provides a <strong>"User Editor"</strong> widget (<code>UserEditorOverview</code>) that allows administrators to manage users and groups at runtime.</p>
+    <div class="slide-body">
+      <div class="col">
+        <h3>Setup</h3>
+        <ol>
+          <li>Drag &amp; drop the <strong>User Editor</strong> widget from the Template Library onto a Screen.</li>
+          <li>Link the <strong>Users</strong> folder to the widget's Users property.</li>
+          <li>Link the <strong>Groups</strong> folder to the widget's Groups property.</li>
+        </ol>
+        <p>The widget provides a full management interface: create users, change passwords, assign groups, and delete users — all at runtime.</p>
+      </div>
+      <div class="note ok">
+        <p><strong>Tip:</strong> Restrict access to the User Editor screen to the <code>Admins</code> group using UI Security (Visible or Enabled).</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t09" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m09 t1-login-form t1-idle-session t1-idle-page">
+  <article class="slide" id="ch16-t09-s01">
+    <h2>Exercise 1 — Create Users &amp; Groups</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Create two groups: <code>Operators</code> and <code>Admins</code>.</li>
+          <li>Create three users: <code>Operator1</code>, <code>Operator2</code>, <code>Admin1</code>.</li>
+          <li>Assign <code>Operator1</code> and <code>Operator2</code> to the <code>Operators</code> group.</li>
+          <li>Assign <code>Admin1</code> to both <code>Operators</code> and <code>Admins</code> groups.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t09-s02">
+    <h2>Exercise 2 — UI Security</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>On a Screen, add two buttons: <code>NormalButton</code> and <code>AdminButton</code>.</li>
+          <li>On <code>AdminButton</code>, create a Dynamic Link on the <strong>Enabled</strong> property.</li>
+          <li>Link it to: <code>{Session} &gt; Session &gt; Groups &gt; Admins</code>.</li>
+          <li>Optionally, link the <strong>Visible</strong> property of another object to the <code>Operators</code> group.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t09-s03">
+    <h2>Exercise 3 — Login Form</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>From the Template Library, drag a <strong>LoginForm</strong> widget onto a Screen (or into a Dropdown button).</li>
+          <li>Link its <strong>Users</strong> property to <strong>Security &gt; Users</strong>.</li>
+          <li>Run the project.</li>
+          <li>Log in as <code>Operator1</code> — verify <code>AdminButton</code> is disabled.</li>
+          <li>Log in as <code>Admin1</code> — verify <code>AdminButton</code> is enabled.</li>
+          <li>Try logging in with a wrong password to see the validation message.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t09-s04">
+    <h2>Exercise 4 — Idle Timeout and Automatic Logout</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Configure an <strong>Idle Timeout</strong> (e.g., 30 seconds) using the UI Session object or the Template Library script.</li>
+          <li>Associate the <strong>Logout</strong> command with <strong>IdleTimeoutEvent</strong> (UI Session) or <strong>OnTimeout</strong> (script).</li>
+          <li>If you use the UI Session, assign it to <strong>Session</strong> in the Presentation Engine.</li>
+          <li>Run the project and log in as <code>Admin1</code>.</li>
+          <li>Wait for the idle timeout — verify the session returns to the Anonymous user.</li>
+          <li>Confirm that the UI security updates accordingly (<code>AdminButton</code> disabled again).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

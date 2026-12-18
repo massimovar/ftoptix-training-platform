@@ -1,0 +1,268 @@
+<section data-topic="ch01-t01" data-title="Panoramica dell'architettura" data-kind="practice" data-objective="Panoramica dell'architettura" data-sources="t1-legacy-m00">
+  <article class="slide" id="ch01-t01-s01">
+    <h2>Panoramica dell'architettura</h2>
+    <p class="claim">FactoryTalk Optix è composto da tre elementi principali che lavorano insieme dalla progettazione alla produzione:</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>🖥 FactoryTalk Optix Studio</h4>
+          <p>L'<strong>ambiente di sviluppo integrato (IDE)</strong> usato per progettare e distribuire applicazioni HMI e IIoT. Disponibile sia <em>on-premise</em> (installato su un PC locale) sia <em>as a service</em> (istanza cloud compatibile con qualsiasi browser HTML5).</p>
+        </div>
+        <div class="col">
+          <h4>📦 FactoryTalk Optix Application</h4>
+          <p>L'<strong>applicazione compilata e portabile</strong> che unisce il codice del progetto e l'eseguibile del Runtime per il target (pannello HMI o iPC). È ciò che gira realmente sul dispositivo.</p>
+        </div>
+        <div class="col">
+          <h4>🔧 Runtime Tools</h4>
+          <p>Un insieme di strumenti installati sul dispositivo target:<br>
+          <strong>Update Server</strong> — consente di distribuire le applicazioni da Studio al target.<br>
+          <strong>License Manager</strong> — gestisce gli entitlement del Runtime sul dispositivo target.</p>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Concetto chiave</strong><br>
+      Tutte le applicazioni sono <em>cross-platform by design</em>. Lo sviluppatore non deve scegliere, e nemmeno conoscere, il target su cui verrà distribuita l'applicazione. Lo stesso progetto gira su iPC Windows, OptixPanel o dispositivi Linux.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch01-t02" data-title="Funzionalità principali" data-kind="practice" data-objective="Funzionalità principali" data-sources="t1-legacy-m00">
+  <article class="slide" id="ch01-t02-s01">
+    <h2>Funzionalità principali</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <thead><tr><th>Categoria</th><th>Funzionalità</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Progettazione</strong></td><td>Paradigma orientato agli oggetti, Software as a Service (WebIDE), Version Control (Git)</td></tr>
+            <tr><td><strong>Grafica e distribuzione</strong></td><td>Cross-platform, Universal UI, Audit trail</td></tr>
+            <tr><td><strong>Estendibilità</strong></td><td>OPC-UA nativo, librerie di template, scripting C# (.NET)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch01-t03" data-title="Versioni di Studio" data-kind="practice" data-objective="Versioni di Studio" data-sources="t1-legacy-m00">
+  <article class="slide" id="ch01-t03-s01">
+    <h2>Versioni di Studio</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="cols">
+        <div class="col">
+          <h4>Standard <span class="badge ok">GRATUITA</span></h4>
+          <ul>
+            <li>Installata sul PC locale</li>
+            <li>Progetti e distribuisci le applicazioni dal tuo PC</li>
+            <li>Nessun limite su pagine, tag, allarmi o altre funzionalità del Runtime</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>PRO <span class="badge">IN ABBONAMENTO</span></h4>
+          <ul>
+            <li>Tutte le funzionalità della Standard, più:</li>
+            <li><strong>Version Control System</strong> (Git su progetto e librerie) per la collaborazione tra più utenti</li>
+            <li>Progettazione delle applicazioni con lo <strong>Studio basato sul web</strong> (WebIDE)</li>
+            <li>Abbonamento annuale per utente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch01-t04" data-title="Modello a token del Runtime" data-kind="practice" data-objective="Modello a token del Runtime" data-sources="t1-legacy-m00 t1-timeline t1-feature-tokens">
+  <article class="slide" id="ch01-t04-s01">
+    <h2>Modello a token del Runtime</h2>
+    <p class="claim">Ogni <strong>funzionalità</strong> usata dal Runtime ha un costo misurato in <strong>token</strong>. La taglia della licenza definisce quanti token sono disponibili.</p>
+    <div class="slide-body">
+      <div class="cols wide-first">
+        <div class="col">
+          <h4>Token Base</h4>
+          <table>
+            <thead><tr><th>Taglia della licenza</th><th>Token (iPC)</th><th>OptixPanel Compact</th><th>OptixPanel Standard</th></tr></thead>
+            <tbody>
+              <tr><td>XS</td><td>5</td><td>—</td><td>—</td></tr>
+              <tr><td>S</td><td>8</td><td>8</td><td>—</td></tr>
+              <tr><td>M</td><td>11</td><td>11</td><td>11</td></tr>
+              <tr><td>L</td><td>15</td><td>—</td><td>15</td></tr>
+              <tr><td>XL</td><td>21</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col">
+          <h4>Token Extended</h4>
+          <p>Le funzionalità avanzate richiedono un <strong>pacchetto Extended</strong>, aggiunto alla licenza base: XXS&nbsp;=&nbsp;3 token, XS&nbsp;=&nbsp;5, S&nbsp;=&nbsp;10.</p>
+          <table class="compact">
+            <thead><tr><th>Funzionalità</th><th>Token</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Workstation Clients</td><td>1–5</td><td>1→1, 3→2, 5→3, 10→5</td></tr>
+              <tr><td>High Availability Cluster</td><td>3</td><td>Tre nodi</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="note ok">
+        <p><strong>Ricorda</strong><br>
+        Il numero di tag scambiati con il PLC <strong>non viene conteggiato</strong> dal license manager. La licenza si basa sulle funzionalità, non sui tag!</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch01-t04-s02">
+    <h2>Costo in token per funzionalità</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols">
+        <table class="compact">
+          <thead><tr><th>Funzionalità</th><th>Token</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Native UI</td><td>1</td><td></td></tr>
+            <tr><td>Web UI</td><td>1–7</td><td>Client: 1→1, 3→2, 5→3, 10→5, 20→7</td></tr>
+            <tr><td>Alarms</td><td>1</td><td>Retentivity ed event logging inclusi</td></tr>
+            <tr><td>Event Logger</td><td>1</td><td>Richiede almeno un Database</td></tr>
+            <tr><td>DataLogger</td><td>1</td><td>Richiede almeno un Database</td></tr>
+            <tr><td>Recipes</td><td>1</td><td></td></tr>
+            <tr><td>Report</td><td>1</td><td></td></tr>
+            <tr><td>Retentivity</td><td>1</td><td></td></tr>
+            <tr><td>Audit Signature</td><td>1</td><td></td></tr>
+            <tr><td>Active Directory</td><td>1</td><td></td></tr>
+          </tbody>
+        </table>
+        <table class="compact">
+          <thead><tr><th>Funzionalità</th><th>Token</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Comm Driver</td><td>1–2</td><td>1 stazione→1, più stazioni→2</td></tr>
+            <tr><td>Rockwell Hardware</td><td>−1</td><td>Sulle connessioni ai controller</td></tr>
+            <tr><td>Runtime Tag Upload</td><td>1</td><td>Siemens S7 e Beckhoff</td></tr>
+            <tr><td>Embedded DB</td><td>0–1</td><td>SQLite→0, InfluxDB→1</td></tr>
+            <tr><td>ODBC Database</td><td>1–3</td><td>1 DB→1, 3 DB→2, 5 DB→3</td></tr>
+            <tr><td>Store and Forward</td><td>1</td><td></td></tr>
+            <tr><td>OPC-UA Server</td><td>1–7</td><td>Stessa scala di Web UI</td></tr>
+            <tr><td>OPC-UA Client</td><td>1–2</td><td>Stessa scala di Comm Driver</td></tr>
+            <tr><td>MQTT Broker</td><td>1</td><td>Fino a 25 client</td></tr>
+            <tr><td>MQTT Client</td><td>1–2</td><td>Publisher→1, Subscriber→1, per ogni broker di terze parti</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Anche le dipendenze consumano token!</strong></p>
+        <ul>
+          <li><strong>Event Logger</strong> e <strong>DataLogger</strong> richiedono almeno un <em>Database</em> (SQLite +0, altri +1 o più) — possono condividere lo stesso DB.</li>
+          <li>Conta sempre separatamente le funzionalità dipendenti nel tuo budget di token.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch01-t04-s03">
+    <h2>Esempi di dimensionamento</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="cols">
+        <div class="col">
+          <h4>HMI piccola → Licenza S (8 token)</h4>
+          <table class="compact">
+            <tbody>
+              <tr><td>Native UI</td><td>1</td></tr>
+              <tr><td>Alarms</td><td>1</td></tr>
+              <tr><td>EventLogger</td><td>1</td></tr>
+              <tr><td>DataLogger</td><td>1</td></tr>
+              <tr><td>Embedded DB (condiviso)</td><td>0</td></tr>
+              <tr><td>Recipes</td><td>1</td></tr>
+              <tr><td>Comm Driver (1 stazione)</td><td>1</td></tr>
+            </tbody>
+            <tfoot><tr><td><strong>Totale</strong></td><td><strong>6</strong></td></tr></tfoot>
+          </table>
+        </div>
+        <div class="col">
+          <h4>HMI media → Licenza M (11 token)</h4>
+          <table class="compact">
+            <tbody>
+              <tr><td>Native UI</td><td>1</td></tr>
+              <tr><td>Web UI (3 client)</td><td>2</td></tr>
+              <tr><td>Alarms</td><td>1</td></tr>
+              <tr><td>EventLogger</td><td>1</td></tr>
+              <tr><td>DataLogger</td><td>1</td></tr>
+              <tr><td>Embedded DB (condiviso)</td><td>0</td></tr>
+              <tr><td>Retentivity</td><td>1</td></tr>
+              <tr><td>Recipes</td><td>1</td></tr>
+              <tr><td>Comm Driver (multi-stazione)</td><td>2</td></tr>
+            </tbody>
+            <tfoot><tr><td><strong>Totale</strong></td><td><strong>10</strong></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch01-t05" data-title="Pronti a iniziare" data-kind="practice" data-objective="Pronti a iniziare" data-sources="t1-legacy-m00">
+  <article class="slide" id="ch01-t05-s01">
+    <h2>Download e installazione</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Crea un <strong>account MyRockwell</strong></li>
+          <li>Scarica gratuitamente <strong>Optix Studio Standard</strong> da <code>compatibility.rockwellautomation.com</code></li>
+          <li>Optix Studio PRO è disponibile come <strong>prova di 90 giorni</strong> da <code>home.cloud.rockwellautomation.com</code></li>
+          <li>Installa <strong>FactoryTalk Logix Echo</strong> per simulare il PLC durante gli esercizi pratici</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch01-t06" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m00">
+  <article class="slide" id="ch01-t06-s01">
+    <h2>Esercizio 1 — Installa FT Optix Studio</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Crea un account <strong>MyRockwell</strong> su <code>home.cloud.rockwellautomation.com</code>.</li>
+          <li>Scarica e installa <strong>FT Optix Studio Standard</strong> (gratuito) dal portale di compatibilità.</li>
+          <li>Avvia Studio, crea un nuovo <strong>progetto vuoto</strong> ed esplora la struttura di cartelle predefinita.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch01-t06-s02">
+    <h2>Esercizio 2 — Sfida di dimensionamento dei token</h2>
+    <p class="claim">Un cliente ha bisogno di un progetto con i seguenti requisiti:</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <ul>
+            <li>Touch screen locale + Web UI per 5 tablet contemporanei</li>
+            <li>2 connessioni PLC (una a stazione singola, una multi-stazione)</li>
+            <li>Allarmi con storico completo</li>
+            <li>DataLogger per i trend di processo</li>
+            <li>Ricette</li>
+            <li>Retentivity</li>
+            <li>OPC-UA Server (massimo 3 client)</li>
+          </ul>
+          <p><strong>Calcola</strong> il costo totale in token e determina la taglia minima di licenza.</p>
+        </div>
+        <div class="col">
+          <details>
+            <summary>Mostra la soluzione</summary>
+            <table class="compact">
+              <tbody>
+                <tr><td>Native UI</td><td>1</td></tr>
+                <tr><td>Web UI (5 client)</td><td>3</td></tr>
+                <tr><td>Alarms</td><td>1</td></tr>
+                <tr><td>EventLogger</td><td>1</td></tr>
+                <tr><td>DataLogger</td><td>1</td></tr>
+                <tr><td>Embedded DB (condiviso)</td><td>0</td></tr>
+                <tr><td>Recipes</td><td>1</td></tr>
+                <tr><td>Retentivity</td><td>1</td></tr>
+                <tr><td>Comm Driver (1 stazione)</td><td>1</td></tr>
+                <tr><td>Comm Driver (multi-stazione)</td><td>2</td></tr>
+                <tr><td>OPC-UA Server (3 client)</td><td>2</td></tr>
+              </tbody>
+              <tfoot><tr><td><strong>Totale</strong></td><td><strong>14 → Licenza L (15 token)</strong></td></tr></tfoot>
+            </table>
+          </details>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

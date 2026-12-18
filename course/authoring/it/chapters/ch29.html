@@ -1,0 +1,210 @@
+<section data-topic="ch29-t01" data-title="Configurare il server" data-kind="practice" data-objective="Configurare il server" data-sources="t1-legacy-m14 t1-historical-pdf t2-ua-server t2-ua-server-config t2-ua-server-props t2-ua-firewall">
+  <article class="slide" id="ch29-t01-s01">
+    <h2>Server OPC UA</h2>
+    <p class="claim">Un <strong>server OPC UA</strong> rende i dati del tuo progetto disponibili ai client OPC UA.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Aggiungilo con <strong>OPC-UA → New → OPC UA server</strong>.</li>
+          <li>I client possono leggere e scrivere le variabili, ricevere gli eventi e chiamare i metodi.</li>
+          <li>Un progetto può avere un solo server.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t01-s02">
+    <h2>Proprietà del server</h2>
+    <p class="claim">Seleziona il server e imposta queste proprietà nel pannello <strong>Properties</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Endpoint URL</strong></td><td>Protocollo, hostname o indirizzo IP e porta. Predefinito: <code>opc.tcp://localhost:59100</code></td></tr>
+            <tr><td><strong>Maximum number of connections</strong></td><td>Client collegati nello stesso momento. Più client costano più token (capitolo 1).</td></tr>
+            <tr><td><strong>Maximum number of subscriptions per session</strong></td><td>Limite per ogni client</td></tr>
+            <tr><td><strong>Sampling interval</strong></td><td>Tempo minimo tra due letture delle variabili di campo</td></tr>
+            <tr><td><strong>Use node path in NodeIds</strong></td><td>Mostra il percorso del nodo nel suo ID</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Firewall:</strong> Su Windows, apri la porta dell'Endpoint URL.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch29-t02" data-title="Nodi da pubblicare" data-kind="practice" data-objective="Nodi da pubblicare" data-sources="t1-legacy-m14 t1-historical-pdf t2-ua-server t2-ua-server-config">
+  <article class="slide" id="ch29-t02-s01">
+    <h2>Nodi da pubblicare</h2>
+    <p class="claim">Di default, il server pubblica l'intero progetto. Aggiungi una <strong>configurazione</strong> per scegliere cosa vede ogni utente.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Accanto a <strong>Nodes to publish</strong>, clicca <strong>(+)</strong>.</li>
+          <li>Aggiungi i <strong>Nodes</strong>. Vengono pubblicati anche i loro figli.</li>
+          <li>Aggiungi almeno uno degli <strong>Users</strong>: un utente del progetto o Anonymous.</li>
+        </ol>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> I client possono scrivere nelle variabili pubblicate. Pubblica solo i nodi che servono.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch29-t03" data-title="Certificati del server" data-kind="practice" data-objective="Certificati del server" data-sources="t1-legacy-m14 t2-ua-server-certs t2-ua-cert-folders t2-ua-runtime-trust">
+  <article class="slide" id="ch29-t03-s01">
+    <h2>Certificato del server</h2>
+    <p class="claim">Se non scegli un certificato, il Runtime ne crea uno self-signed in <code>ApplicationFiles\PKI\Own\Certs</code>.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h3>Sviluppo</h3>
+          <ul>
+            <li>Usa il certificato self-signed del Runtime.</li>
+            <li>Non usarlo mai in produzione.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Produzione</h3>
+          <ul>
+            <li>Usa un certificato emesso da una Certificate Authority (CA).</li>
+            <li>Seleziona il file <code>.der</code> in <strong>Server certificate file</strong>.</li>
+            <li>Seleziona il file <code>.pem</code> in <strong>Server private key file</strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Security mode None:</strong> Il server usa comunque i certificati quando un client fa il login.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t03-s02">
+    <h2>Rendere attendibili i client</h2>
+    <p class="claim">Il server mette il certificato di un nuovo client in <code>ApplicationFiles\PKI\Rejected</code>. Spostalo in una cartella attendibile.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h3>Nel progetto</h3>
+          <ul>
+            <li>Cartella: <code>ProjectFiles\PKI\Trusted\Certs</code></li>
+            <li>Il certificato viene trasferito con l'applicazione.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Su un'applicazione in esecuzione</h3>
+          <ul>
+            <li>Cartella: <code>ApplicationFiles\PKI\Trusted\Certs</code></li>
+            <li>Funziona dopo pochi secondi, senza riavvio.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch29-t04" data-title="Architettura client-server" data-kind="practice" data-objective="Architettura client-server" data-sources="t1-historical-pdf t1-legacy-m17 t2-ua-client-config t2-ua-server-config t2-ua-cert-problems">
+  <article class="slide" id="ch29-t04-s01">
+    <h2>Cosa può usare il client</h2>
+    <p class="claim">Con OPC UA, un'applicazione Optix può essere il client di un'altra applicazione Optix. Più client possono usare lo stesso server.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>I client hanno accesso a:</p>
+        <ul>
+          <li>Variabili</li>
+          <li>Metodi</li>
+          <li>Allarmi e storico degli allarmi</li>
+          <li>DataLogger ed event logger</li>
+          <li>Ricette</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Token:</strong> Sia il server sia il client costano token (capitolo 1).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t04-s02">
+    <h2>Configurare il client</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nel progetto server, aggiungi l'OPC UA server e pubblica le cartelle che servono ai client.</li>
+          <li>Nel progetto client, aggiungi un OPC UA client con l'endpoint URL del server.</li>
+          <li>Imposta <strong>Events</strong> su <strong>All</strong> per ricevere allarmi ed eventi.</li>
+          <li>Nell'OPC UA tag importer, seleziona cartelle intere, come Model, Alarms, Loggers e DataStores, poi clicca <strong>Synchronize</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Usare gli oggetti importati:</strong> Funzionano come se facessero parte del progetto client. Per esempio, trascina un DataLogger su una Data grid, o collega l'AlarmsEventLogger a una Alarm History Grid.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t04-s03">
+    <h2>Problemi di connessione</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Problema</th><th>Cosa controllare</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Il client non si connette</strong></td><td>L'indirizzo e la porta dell'endpoint, e il firewall</td></tr>
+            <tr><td><strong>La connessione viene rifiutata</strong></td><td>Security mode e policy, certificati attendibili, utente e password</td></tr>
+            <tr><td><strong>Mancano alcuni nodi</strong></td><td><strong>Nodes to publish</strong> per quell'utente</td></tr>
+            <tr><td><strong>Una variabile ha lo stato "Bad"</strong></td><td>Il nodo esiste ancora sul server e la connessione funziona</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Suggerimento:</strong> Collegati con UaExpert per capire se il problema è nel client o nel server.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch29-t05" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m14 t1-historical-pdf t2-certificate-create t2-ua-server-certs t2-ua-runtime-trust">
+  <article class="slide" id="ch29-t05-s01">
+    <h2>Esercizio 1 — Server OPC UA</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Aggiungi un nodo <strong>OPC UA server</strong> al tuo progetto.</li>
+          <li>Configura l'endpoint URL e lascia l'impostazione predefinita di <strong>Nodes to publish</strong>.</li>
+          <li>Avvia il progetto nell'Emulator.</li>
+          <li>Apri <strong>UaExpert</strong> e collegati al tuo server OPC UA di FT Optix.</li>
+          <li>Sfoglia i nodi esposti e verifica di poter leggere e scrivere i valori delle variabili.</li>
+          <li>Chiama un metodo, come <strong>Log</strong> di un DataLogger.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t05-s02">
+    <h2>Esercizio 2 — Configurazione dei certificati OPC UA</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In Studio, crea un certificato e seleziona i suoi due file nel server.</li>
+          <li>Imposta <strong>Minimum message security mode</strong> a Signature and encryption e <strong>Minimum security policy</strong> a Basic256Sha256.</li>
+          <li>Avvia l'Emulator e collegati con UaExpert. Accetta il certificato del server: il server rifiuta quello di UaExpert.</li>
+          <li>Sposta il certificato rifiutato in <code>ProjectFiles\PKI\Trusted\Certs</code> nel progetto.</li>
+          <li>Avvia di nuovo l'Emulator, collegati e controlla che la connessione sia crittografata.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t05-s03">
+    <h2>Esercizio 3 — Architettura client-server</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Usa come server un progetto con allarmi, uno storico degli allarmi e un DataLogger. Aggiungi un OPC UA server e avvialo.</li>
+          <li>Crea un nuovo progetto per il client e aggiungi un OPC UA client con <strong>Events</strong> impostato su <strong>All</strong>.</li>
+          <li>Importa le cartelle Model, Alarms, Loggers e DataStores.</li>
+          <li>Mostra gli allarmi, lo storico degli allarmi e i dati del DataLogger.</li>
+          <li>Avvia il client e riconosci un allarme: cambia anche sul server.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

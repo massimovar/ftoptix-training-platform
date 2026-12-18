@@ -1,0 +1,287 @@
+<section data-topic="ch16-t01" data-title="Panoramica su utenti e gruppi" data-kind="practice" data-objective="Panoramica su utenti e gruppi" data-sources="t1-legacy-m09 t1-auth-modes t1-password-policies">
+  <article class="slide" id="ch16-t01-s01">
+    <h2>Authentication Mode</h2>
+    <p class="claim">Utenti e gruppi definiscono i <strong>livelli di sicurezza</strong> per comandi e oggetti della UI. Il modello di sicurezza si configura nelle <strong>Project Properties</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Modo</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Model only</strong></td><td>Gli utenti sono definiti dentro il progetto (predefinito). Portabile e autonomo.</td></tr>
+            <tr><td><strong>Local only</strong></td><td>Usa gli account utente locali dell'IPC/PC. Gli utenti devono esistere sulla macchina di destinazione.</td></tr>
+            <tr><td><strong>Domain only</strong></td><td>Usa Active Directory o LDAP. Richiede la connessione di rete al server di autenticazione.</td></tr>
+            <tr><td><strong>Domain and local</strong></td><td>Utenti Active Directory, LDAP e locali della macchina.</td></tr>
+            <tr><td><strong>OAuth 2.0</strong></td><td>Gli utenti fanno il login su una pagina web del server di autenticazione (capitolo 31).</td></tr>
+            <tr><td><strong>Any</strong></td><td>Utenti di qualsiasi tipo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t01-s02">
+    <h2>Impostazioni del progetto</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <thead><tr><th>Impostazione</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Default User Folder</strong></td><td>La cartella dell'albero di progetto in cui si trovano gli oggetti utente.</td></tr>
+            <tr><td><strong>Password Policy</strong></td><td>Definisce la durata massima e minima della password, lo storico delle password e la lunghezza minima. Vale solo per gli utenti <strong>Model</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t01-s03">
+    <h2>Impostazioni del Presentation Engine</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Impostazione</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Login Window</strong></td><td>Vale solo per le presentazioni <strong>Web</strong>: mostra una pagina di login prima di dare l'accesso.</td></tr>
+            <tr><td><strong>Starting User</strong></td><td>L'utente attivo all'avvio. Il valore predefinito è <code>"Anonymous"</code>, un utente integrato che <em>non</em> è visibile nella cartella Users.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Nota:</strong> L'utente <code>Anonymous</code> fornisce un livello di accesso di base. Tutti gli oggetti della UI visibili ad Anonymous sono visibili a chiunque prima del login.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t02" data-title="Creare utenti e gruppi" data-kind="practice" data-objective="Creare utenti e gruppi" data-sources="t1-legacy-m09">
+  <article class="slide" id="ch16-t02-s01">
+    <h2>Creare gli utenti</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nell'albero di progetto, vai alla cartella <strong>Security &gt; Users</strong>.</li>
+          <li>Tasto destro → <strong>New → User</strong>.</li>
+          <li>Configura le proprietà dell'utente:</li>
+        </ol>
+        <table class="compact">
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Password</strong></td><td>La password dell'utente (soggetta alla Password Policy configurata).</td></tr>
+            <tr><td><strong>Locale</strong></td><td>Una combinazione di Regional Settings, lingua e sistema di misura.</td></tr>
+            <tr><td><strong>Language</strong></td><td>Sostituisce, per questo utente, la lingua predefinita del Locale.</td></tr>
+            <tr><td><strong>Measurement System</strong></td><td>Sostituisce, per questo utente, il sistema di misura predefinito del Locale: International System, British imperial o US customary.</td></tr>
+            <tr><td><strong>Domain</strong></td><td>Per l'autenticazione di dominio: il dominio a cui appartiene l'utente. Vuoto in partenza, si compila da solo dopo un login riuscito.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t02-s02">
+    <h2>Creare i gruppi</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Vai alla cartella <strong>Security &gt; Groups</strong>.</li>
+          <li>Tasto destro → <strong>New → Group</strong>.</li>
+          <li>Dai un nome al gruppo (es. <code>Operators</code>, <code>Admins</code>, <code>Maintenance</code>).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t03" data-title="Assegnare gli utenti ai gruppi" data-kind="practice" data-objective="Assegnare gli utenti ai gruppi" data-sources="t1-legacy-m09 t1-assign-users">
+  <article class="slide" id="ch16-t03-s01">
+    <h2>Due direzioni</h2>
+    <p class="claim">Le associazioni tra utenti e gruppi si gestiscono con la procedura guidata <strong>"Manage users and groups"</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Assegnare utenti a un gruppo:</strong> Seleziona un gruppo, poi seleziona gli utenti che ne fanno parte.</li>
+          <li><strong>Assegnare gruppi a un utente:</strong> Seleziona un utente, poi seleziona i gruppi di cui fa parte.</li>
+          <li><strong>Trascinamento:</strong> Trascina un utente su un gruppo, o un gruppo su un utente. Funziona sia nella procedura guidata sia in Project view.</li>
+        </ul>
+      </div>
+      <div class="note ok">
+        <p><strong>Suggerimento:</strong> La procedura guidata offre una vista bidirezionale: puoi partire dall'utente o dal gruppo, come ti è più comodo.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t04" data-title="Ruoli" data-kind="practice" data-objective="Ruoli" data-sources="t1-role-help t1-assign-users">
+  <article class="slide" id="ch16-t04-s01">
+    <h2>Ruoli</h2>
+    <p class="claim">I ruoli identificano le responsabilità di utenti e gruppi.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Creare:</strong> in <strong>Security &gt; Roles</strong>, tasto destro → <strong>New → Role</strong> (es. <code>Administrator</code>, <code>Operator</code>, <code>Guest</code>).</li>
+          <li><strong>Assegnare:</strong> in "Manage users and groups", a utenti, a gruppi o a entrambi.</li>
+          <li><strong>Usare nella UI:</strong> collega <strong>Visible</strong> o <strong>Enabled</strong> a <code>{Session} &gt; Session &gt; Roles &gt; &lt;RoleName&gt;</code>.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Gruppo o ruolo?</strong> Un gruppo dice a che cosa appartiene un utente (es. <code>PackagingTeam1</code>), un ruolo dice di che cosa è responsabile.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t05" data-title="Sicurezza della UI" data-kind="practice" data-objective="Sicurezza della UI" data-sources="t1-legacy-m09 t1-ui-security">
+  <article class="slide" id="ch16-t05-s01">
+    <h2>Come funziona</h2>
+    <p class="claim">Gli oggetti della UI si possono rendere <strong>visibili/invisibili</strong> o <strong>abilitati/disabilitati</strong> in base ai gruppi dell'utente che ha fatto il login.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Seleziona un oggetto della UI (es. un Button).</li>
+          <li>Sulla proprietà <strong>Visible</strong> o <strong>Enabled</strong>, crea un Dynamic Link.</li>
+          <li>Collegalo al nodo di un Group con il percorso: <code>{Session} &gt; Session &gt; Groups &gt; &lt;GroupName&gt;</code></li>
+        </ol>
+      </div>
+      <div class="note ok">
+        <p><strong>Più gruppi:</strong> Per dare l'accesso a più gruppi o ruoli, usa un <strong>Expression Evaluator</strong> nel Dynamic Link.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t05-s02">
+    <h2>Esempio</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>Button2
+└── Enabled → Dynamic Link
+    └── Sorgente: {Session} &gt; Session &gt; Groups &gt; Admins
+
+Risultato: Button2 è abilitato SOLO quando l'utente
+che ha fatto il login appartiene al gruppo "Admins".</code></pre>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> La sicurezza con Visible/Enabled è un controllo <em>a livello di UI</em>. Nasconde o disabilita gli oggetti nella presentazione, ma non impedisce l'accesso ai dati sottostanti via OPC UA.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t06" data-title="Login a runtime" data-kind="practice" data-objective="Login a runtime" data-sources="t1-legacy-m09 t1-login-form">
+  <article class="slide" id="ch16-t06-s01">
+    <h2>Login a runtime</h2>
+    <p class="claim">Tre opzioni per realizzare il login dell'utente:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Opzione</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Widget LoginForm</strong></td><td>Dalla Template Library: mettilo in un Panel o dentro un Dropdown button, per un login compatto. Collega la sua proprietà <strong>Users</strong> a <strong>Security &gt; Users</strong>, altrimenti il login non funziona.</td></tr>
+            <tr><td><strong>Metodo Login della Session</strong></td><td>Richiama <code>{Session} &gt; Session &gt; Login</code> o <code>Change User</code> da qualsiasi evento, oppure il metodo <code>Login</code> dell'oggetto Session da uno script NetLogic.</td></tr>
+            <tr><td><strong>Core Commands → Change User</strong></td><td>Usa il comando integrato <strong>Change User</strong> in qualsiasi evento (es. il click su un pulsante).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Consigliato:</strong> Il widget LoginForm della Template Library è il modo più rapido per aggiungere il login: include già i campi per utente e password, la validazione e i messaggi di errore. Dopo il login mostra il pannello di logout.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t07" data-title="Logout a runtime" data-kind="practice" data-objective="Logout a runtime" data-sources="t1-legacy-m09 t1-idle-session t1-idle-page">
+  <article class="slide" id="ch16-t07-s01">
+    <h2>Logout a runtime</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Metodo</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Metodo Logout della Session</strong></td><td>Richiama <code>{Session} &gt; Session &gt; Logout</code> da qualsiasi evento, o <code>Session.Logout()</code> da uno script NetLogic. La sessione torna all'utente <code>Anonymous</code>.</td></tr>
+            <tr><td><strong>UI Session IdleTimeoutEvent</strong></td><td>Configura l'<strong>IdleTimeoutEvent</strong> dell'oggetto UI Session per il logout automatico dopo un periodo di inattività. Imposta <strong>Inactivity timeout duration</strong> e <strong>Inactivity timeout active</strong> = <code>True</code>, e assegna la UI Session a <strong>Session</strong> nel Presentation Engine.</td></tr>
+            <tr><td><strong>Script "Idle Timeout"</strong></td><td>Dalla Template Library: mettilo in <strong>MainWindow</strong>. Imposta <strong>Enabled</strong> e <strong>Duration</strong>, poi associa il comando Logout a <strong>OnTimeout</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Buona pratica di sicurezza:</strong> Configura sempre un idle timeout nei sistemi in produzione. Una sessione aperta e incustodita è un rischio per la sicurezza, soprattutto per gli utenti con privilegi elevati.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t08" data-title="User Editor a runtime" data-kind="practice" data-objective="User Editor a runtime" data-sources="t1-legacy-m09">
+  <article class="slide" id="ch16-t08-s01">
+    <h2>User Editor a runtime</h2>
+    <p class="claim">La Template Library offre il widget <strong>"User Editor"</strong> (<code>UserEditorOverview</code>), con cui gli amministratori gestiscono utenti e gruppi a runtime.</p>
+    <div class="slide-body">
+      <div class="col">
+        <h3>Configurazione</h3>
+        <ol>
+          <li>Trascina il widget <strong>User Editor</strong> dalla Template Library su una Screen.</li>
+          <li>Collega la cartella <strong>Users</strong> alla proprietà Users del widget.</li>
+          <li>Collega la cartella <strong>Groups</strong> alla proprietà Groups del widget.</li>
+        </ol>
+        <p>Il widget offre un'interfaccia di gestione completa: creare utenti, cambiare password, assegnare gruppi ed eliminare utenti, tutto a runtime.</p>
+      </div>
+      <div class="note ok">
+        <p><strong>Suggerimento:</strong> Limita l'accesso alla schermata dello User Editor al gruppo <code>Admins</code> con la sicurezza della UI (Visible o Enabled).</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch16-t09" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m09 t1-login-form t1-idle-session t1-idle-page">
+  <article class="slide" id="ch16-t09-s01">
+    <h2>Esercizio 1 — Creare utenti e gruppi</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Crea due gruppi: <code>Operators</code> e <code>Admins</code>.</li>
+          <li>Crea tre utenti: <code>Operator1</code>, <code>Operator2</code>, <code>Admin1</code>.</li>
+          <li>Assegna <code>Operator1</code> e <code>Operator2</code> al gruppo <code>Operators</code>.</li>
+          <li>Assegna <code>Admin1</code> ai gruppi <code>Operators</code> e <code>Admins</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t09-s02">
+    <h2>Esercizio 2 — Sicurezza della UI</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>In una Screen, aggiungi due pulsanti: <code>NormalButton</code> e <code>AdminButton</code>.</li>
+          <li>Su <code>AdminButton</code>, crea un Dynamic Link sulla proprietà <strong>Enabled</strong>.</li>
+          <li>Collegalo a: <code>{Session} &gt; Session &gt; Groups &gt; Admins</code>.</li>
+          <li>Se vuoi, collega la proprietà <strong>Visible</strong> di un altro oggetto al gruppo <code>Operators</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t09-s03">
+    <h2>Esercizio 3 — Login Form</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Dalla Template Library, trascina un widget <strong>LoginForm</strong> su una Screen (o dentro un Dropdown button).</li>
+          <li>Collega la sua proprietà <strong>Users</strong> a <strong>Security &gt; Users</strong>.</li>
+          <li>Avvia il progetto.</li>
+          <li>Fai il login come <code>Operator1</code>: verifica che <code>AdminButton</code> sia disabilitato.</li>
+          <li>Fai il login come <code>Admin1</code>: verifica che <code>AdminButton</code> sia abilitato.</li>
+          <li>Prova a fare il login con una password sbagliata, per vedere il messaggio di errore.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch16-t09-s04">
+    <h2>Esercizio 4 — Idle Timeout e logout automatico</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Configura un <strong>Idle Timeout</strong> (es. 30 secondi) con l'oggetto UI Session o con lo script della Template Library.</li>
+          <li>Associa il comando <strong>Logout</strong> a <strong>IdleTimeoutEvent</strong> (UI Session) o a <strong>OnTimeout</strong> (script).</li>
+          <li>Se usi la UI Session, assegnala a <strong>Session</strong> nel Presentation Engine.</li>
+          <li>Avvia il progetto e fai il login come <code>Admin1</code>.</li>
+          <li>Aspetta l'idle timeout: verifica che la sessione torni all'utente Anonymous.</li>
+          <li>Controlla che la sicurezza della UI si aggiorni di conseguenza (<code>AdminButton</code> di nuovo disabilitato).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

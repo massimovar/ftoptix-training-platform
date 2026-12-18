@@ -1,0 +1,293 @@
+{
+  "title": "Day 3 - NetLogic, REST APIs, OPC UA & MQTT",
+  "description": "C# NetLogic, REST API integration, OPC UA Server, MQTT pub/sub",
+  "questions": [
+    {
+      "type": "single-choice",
+      "question": "What is NetLogic in FactoryTalk Optix and what programming language does it use?",
+      "options": [
+        "JavaScript code for web clients",
+        "C# code compatible with .NET version",
+        "Python scripting engine",
+        "Ladder logic blocks",
+        "Visual Basic macros"
+      ],
+      "answer": 1,
+      "explanation": "NetLogic is an object containing C# code compatible with the .NET version used by the current Optix release."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which .NET version does FactoryTalk Optix 1.5.X and later support?",
+      "options": [
+        ".NET Framework 4.8",
+        ".NET 5.0",
+        ".NET 6.0 LTS",
+        ".NET 8.0 LTS",
+        ".NET Core 3.1"
+      ],
+      "answer": 3,
+      "explanation": "Optix 1.4.X supports .NET 6 (LTS), while Optix 1.5.X and later supports .NET 8 (LTS) released Nov 14, 2023."
+    },
+    {
+      "type": "multi-choice",
+      "question": "What are the two types of NetLogic available in FactoryTalk Optix?",
+      "options": [
+        "Runtime NetLogic executed at runtime",
+        "Design-time NetLogic executed in IDE",
+        "Compile-time NetLogic for build process",
+        "Debug-time NetLogic for testing",
+        "Cloud-time NetLogic for remote execution"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Two types: Runtime (executed at runtime) and Design-time (executed in IDE)."
+    },
+    {
+      "type": "single-choice",
+      "question": "What modifier must be used before a method in Design-time NetLogic to expose it outside the script?",
+      "options": [
+        "[PublicMethod]",
+        "[ExportMethod]",
+        "[ExposeMethod]",
+        "[VisibleMethod]",
+        "[SharedMethod]"
+      ],
+      "answer": 1,
+      "explanation": "The [ExportMethod] attribute must be used before every method that needs to be exposed. Methods must also be public and void."
+    },
+    {
+      "type": "single-choice",
+      "question": "When creating multiple elements under the same parent folder in Design-time NetLogic, what is the recommended best practice?",
+      "options": [
+        "Add each element directly to project immediately",
+        "Create container, add elements, then add container to project",
+        "Use async Task for parallel creation",
+        "Create elements in reverse order",
+        "Import from external XML file"
+      ],
+      "answer": 1,
+      "explanation": "Create the container first, add all elements to it, then add the container to the project. This avoids multiple calls to the Optix information model."
+    },
+    {
+      "type": "single-choice",
+      "question": "In Runtime NetLogic, what is the difference between using Owner and Project.Current for referencing nodes?",
+      "options": [
+        "Owner is faster than Project.Current",
+        "Owner uses relative paths (for UI), Project.Current uses absolute paths",
+        "Project.Current works only in design-time",
+        "Owner requires admin privileges",
+        "No difference, they are aliases"
+      ],
+      "answer": 1,
+      "explanation": "Owner uses relative paths and MUST be used for nodes inside UI (due to UI Sessions). Project.Current uses absolute paths and can reference nodes outside UI."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which Optix class should you use to execute code at regular time intervals in an asynchronous mode within Runtime NetLogic?",
+      "options": [
+        "System.Threading.Timer",
+        "async/await keywords",
+        "PeriodicTask class",
+        "BackgroundWorker",
+        "Task.Run method"
+      ],
+      "answer": 2,
+      "explanation": "Use PeriodicTask to execute code at regular intervals. DelayedTask for delayed execution, LongRunningTask for CPU-intensive operations. Default C# async methods cannot access project nodes due to concurrency issues."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the purpose of RemoteVariableSynchronizer in Runtime NetLogic?",
+      "options": [
+        "Sync variables between HMIs",
+        "Keep communication driver tags active when not linked to UI objects",
+        "Synchronize with cloud servers",
+        "Backup variables to database",
+        "Share variables with OPC-UA clients"
+      ],
+      "answer": 1,
+      "explanation": "RemoteVariableSynchronizer keeps variables (like Modbus registers) actively synchronized even when they are not linked to any UI object, ensuring continuous data updates."
+    },
+    {
+      "type": "single-choice",
+      "question": "When debugging Design-time NetLogic with Visual Studio Code, which process must you attach to?",
+      "options": [
+        "FTOptixRuntime",
+        "FTOptixStudio",
+        "FTOptixEmulator",
+        "dotnet.exe",
+        "csharp.exe"
+      ],
+      "answer": 1,
+      "explanation": "For Design-time NetLogic, attach to FTOptixStudio. For Runtime NetLogic, attach to FTOptixRuntime."
+    },
+    {
+      "type": "single-choice",
+      "question": "How should methods in NetLogic return output values to be used in FactoryTalk Optix events and commands?",
+      "options": [
+        "Use return statement with data type",
+        "Methods must be void with out modifier parameters",
+        "Return JSON string format",
+        "Use global static variables",
+        "Write to external file and read back"
+      ],
+      "answer": 1,
+      "explanation": "All NetLogic methods must be void. Use the out modifier in parameters to return values (e.g., public void Method(int a, int b, out int result))."
+    },
+    {
+      "type": "single-choice",
+      "question": "What type of object does the Cast operation return if the object cannot be converted to the specified type?",
+      "options": [
+        "Returns null value",
+        "Throws InvalidCastException",
+        "Returns empty object",
+        "Returns original object unchanged",
+        "Returns default value of type"
+      ],
+      "answer": 1,
+      "explanation": "Cast throws InvalidCastException if object cannot be assigned to specified type. Type parameter with generic methods returns null instead."
+    },
+    {
+      "type": "multi-choice",
+      "question": "Which FactoryTalk Optix classes can execute database queries on a DataStore? (Select all that apply)",
+      "options": [
+        "myStore.Query() method",
+        "myTable.Insert() method",
+        "myTable.Update() method",
+        "myTable.Delete() method",
+        "myTable.Select() method"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Use Store.Query() for SQL commands (SELECT, UPDATE, DELETE) with out parameters for header and resultSet. Use Table.Insert() for adding records with columns array and rawValues matrix."
+    },
+    {
+      "type": "single-choice",
+      "question": "What does REST stand for in REST APIs?",
+      "options": [
+        "Representational State Transfer",
+        "executeCommand()",
+        "sendRequest()",
+        "initializeObject()"
+      ],
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "type": "multi-choice",
+      "question": "Which HTTP methods correspond to CRUD operations in REST APIs? (Select the correct mappings)",
+      "options": [
+        "CREATE = POST",
+        "READ = GET",
+        "UPDATE = PUT",
+        "DELETE = DELETE",
+        "EXECUTE = RUN"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Standard REST/HTTP to CRUD mapping: POST=Create, GET=Read, PUT=Update, DELETE=Delete."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the default timeout value for the RESTApiClient script in FactoryTalk Optix?",
+      "options": [
+        "5 seconds",
+        "10 seconds",
+        "30 seconds",
+        "60 seconds",
+        "No timeout (infinite)"
+      ],
+      "answer": 1,
+      "explanation": "Default timeout for RESTApiClient is 10 seconds. Can be configured in the object properties."
+    },
+    {
+      "type": "single-choice",
+      "question": "In a REST API GET request, what parameter contains everything after the question mark in the URL?",
+      "options": [
+        "apiURL parameter",
+        "queryString parameter",
+        "bearerToken parameter",
+        "requestBody parameter",
+        "contentType parameter"
+      ],
+      "answer": 1,
+      "explanation": "The queryString parameter contains URL parameters after \"?\" (e.g., \"id=3&id=5&id=10\" from \"https://api.example.com/objects?id=3&id=5&id=10\")."
+    },
+    {
+      "type": "single-choice",
+      "question": "What content type should be specified when sending JSON data in a POST or PUT REST API request?",
+      "options": [
+        "application/json",
+        "executeCommand()",
+        "sendRequest()",
+        "initializeObject()"
+      ],
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the difference between an API Key and a Bearer Token in REST API authentication?",
+      "options": [
+        "No difference, they are the same",
+        "API Keys are for Application Authorization, Bearer Tokens are for User Authorization",
+        "API Keys are encrypted, Bearer Tokens are plain text",
+        "Bearer Tokens expire, API Keys do not",
+        "API Keys are longer than Bearer Tokens"
+      ],
+      "answer": 1,
+      "explanation": "API Keys provide Application-level authorization (which app is calling). Bearer Tokens provide User-level authorization (which user is authenticated)."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the default endpoint URL protocol and port for OPC-UA Server in FactoryTalk Optix?",
+      "options": [
+        "http://localhost:8080",
+        "opc.tcp://localhost:62541",
+        "opcua://localhost:4840",
+        "https://localhost:443",
+        "tcp://localhost:502"
+      ],
+      "answer": 1,
+      "explanation": "Default OPC-UA endpoint: opc.tcp://[IP/hostname]:62541. Protocol is \"opc.tcp\" and default port is 62541."
+    },
+    {
+      "type": "multi-choice",
+      "question": "Which security mode options are available for OPC-UA Server message security? (Select all that apply)",
+      "options": [
+        "None (no security)",
+        "Sign (digital signature only)",
+        "Sign and Encrypt (signature + encryption)",
+        "Biometric authentication",
+        "Quantum encryption"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Three security modes: None (no security), Sign (message signature for integrity), Sign+Encrypt (signature + encryption for confidentiality)."
+    },
+    {
+      "type": "single-choice",
+      "question": "BONUS: You have mastered Day 3! What is the best way to celebrate in Prague after completing NetLogic, REST, OPC-UA, and MQTT training?",
+      "options": [
+        "Write more NetLogic code immediately",
+        "Drink Czech beer at a local hospoda and debug nothing for 24 hours",
+        "Walk to the Old Town Square while your async Tasks execute in your dreams",
+        "Visit Zizkov TV Tower and forget what a PeriodicTask is",
+        "All of the above (work-life balance achieved!)"
+      ],
+      "answer": 4,
+      "explanation": "Congratulations! You have conquered Day 3 advanced topics! Time to enjoy Prague and let your brain rest before Day 4! Na zdravi!",
+      "bonus": true
+    }
+  ]
+}

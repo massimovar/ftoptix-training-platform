@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard — FT Optix Training Quiz</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/quiz.css?v=3">
+  <style>
+    .leaderboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--err);
+      color: #fff;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .live-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.3rem;
+    }
+    .tab-bar {
+      display: flex;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .tab-btn {
+      padding: 0.7rem 1.5rem;
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: var(--transition);
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-primary);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .leaderboard-table th,
+    .leaderboard-table td {
+      padding: 0.9rem 1.2rem;
+      text-align: left;
+    }
+    .leaderboard-table th {
+      background: var(--bg-tertiary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+    .leaderboard-table tr:not(:last-child) td {
+      border-bottom: 1px solid var(--border);
+    }
+    .leaderboard-table tr.new-entry {
+      animation: highlight 2s ease;
+    }
+    @keyframes highlight {
+      0% { background: var(--accent-light); }
+      100% { background: transparent; }
+    }
+    .rank-cell {
+      font-weight: 800;
+      width: 50px;
+      text-align: center;
+    }
+    .rank-1 { color: #ffd700; }
+    .rank-2 { color: #c0c0c0; }
+    .rank-3 { color: #cd7f32; }
+    .score-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    /* Text colors come from the shared .score-* rules in quiz.css */
+    .score-pass { background: rgba(52,199,89,0.15); }
+    .score-warn { background: rgba(255,149,0,0.15); }
+    .score-fail { background: rgba(255,59,48,0.15); }
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+    .empty-state p { font-size: 1.1rem; }
+    .trainer-actions {
+      margin-top: 2rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="header-top">
+        <div class="header-left">
+          <a href="index.html"><img class="header-logo" src="img/logo_FTOptix_white.svg" alt="FT Optix logo"></a>
+          <div>
+            <h1>Training Quiz</h1>
+            <p>Prague 2026</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="live-badge" id="connectionStatus" role="status" aria-live="polite">Connecting</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="theme-toggle">
+    <button data-theme-choice="light" aria-pressed="false">☀️</button>
+    <button data-theme-choice="auto" aria-pressed="true">Auto</button>
+    <button data-theme-choice="dark" aria-pressed="false">🌙</button>
+  </div>
+
+  <main class="container">
+    <div class="leaderboard-header">
+      <h2>Leaderboard</h2>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="statParticipants">0</div>
+        <div class="stat-label">Participants</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statQuizzes">0</div>
+        <div class="stat-label">Quizzes Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statAverage">—</div>
+        <div class="stat-label">Average Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statBest">—</div>
+        <div class="stat-label">Best Score</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-bar" id="tabBar">
+      <button class="tab-btn active" data-tab="all">All Days</button>
+      <button class="tab-btn" data-tab="1">Day 1</button>
+      <button class="tab-btn" data-tab="2">Day 2</button>
+      <button class="tab-btn" data-tab="3">Day 3</button>
+      <button class="tab-btn" data-tab="4">Day 4</button>
+    </div>
+
+    <!-- Table -->
+    <div id="tableContainer">
+      <div class="empty-state"><p>Waiting for participants…</p></div>
+    </div>
+
+    <!-- Trainer reset (localhost only) -->
+    <div class="trainer-actions hidden" id="trainerActions">
+      <button class="btn btn-outline admin-btn" id="btnReset">Reset All Scores</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>FT Optix Training — Prague 2026</p>
+  </footer>
+
+  <script>
+    // --- State ---
+    let scores = [];
+    let activeTab = 'all';
+
+    // --- Admin check (show reset only from localhost) ---
+    fetch('/api/is-admin').then(r => r.json()).then(d => {
+      if (d.admin) document.getElementById('trainerActions').classList.remove('hidden');
+    }).catch(() => {});
+
+    // --- DOM ---
+    const tableContainer = document.getElementById('tableContainer');
+    const tabBar = document.getElementById('tabBar');
+
+    // --- Tabs ---
+    tabBar.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('tab-btn')) return;
+      tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      activeTab = e.target.dataset.tab;
+      renderTable();
+    });
+
+    // --- Reset ---
+    document.getElementById('btnReset').addEventListener('click', async () => {
+      if (!confirm('Reset all scores? This cannot be undone.')) return;
+      await fetch('/api/scores', { method: 'DELETE' });
+    });
+
+    // --- SSE Connection ---
+    function connectSSE() {
+      const connectionStatus = document.getElementById('connectionStatus');
+      const evtSource = new EventSource('/api/scores/stream');
+      evtSource.onopen = () => { connectionStatus.textContent = 'Live'; };
+      evtSource.onmessage = (event) => {
+        const msg = JSON.parse(event.data);
+        if (msg.type === 'init') { scores = msg.data; renderAll(); }
+        else if (msg.type === 'new-score') { scores.push(msg.data); renderAll(msg.data.player); }
+        else if (msg.type === 'reset') { scores = []; renderAll(); }
+      };
+      evtSource.onerror = () => {
+        connectionStatus.textContent = 'Disconnected';
+        evtSource.close();
+        setTimeout(connectSSE, 3000);
+      };
+    }
+
+    // --- Render ---
+    function renderAll(highlightPlayer) {
+      renderStats();
+      renderTable(highlightPlayer);
+    }
+
+    function renderStats() {
+      const total = scores.length;
+      const percents = scores.map(s => s.percent);
+      document.getElementById('statParticipants').textContent = new Set(scores.map(s => s.player)).size;
+      document.getElementById('statQuizzes').textContent = total;
+      document.getElementById('statAverage').textContent = total ? Math.round(percents.reduce((a, p) => a + p, 0) / total) + '%' : '—';
+      document.getElementById('statBest').textContent = total ? Math.max(...percents) + '%' : '—';
+    }
+
+    function renderTable(highlightPlayer) {
+      const rows = scores
+        .filter(s => activeTab === 'all' || s.day === parseInt(activeTab))
+        // Sort by percent descending, then by timestamp ascending (first to finish wins tie)
+        .sort((a, b) => b.percent - a.percent || new Date(a.timestamp) - new Date(b.timestamp));
+
+      if (rows.length === 0) {
+        tableContainer.innerHTML = '<div class="empty-state"><p>No scores yet for this view.</p></div>';
+        return;
+      }
+
+      tableContainer.innerHTML = `<table class="leaderboard-table">
+        <thead><tr>
+          <th>#</th>
+          <th>Player</th>
+          <th>Day</th>
+          <th>Score</th>
+          <th>Time</th>
+        </tr></thead><tbody>` + rows.map((s, i) => {
+        const rank = i + 1;
+        const scoreClass = s.percent >= 80 ? 'score-pass' : s.percent >= 60 ? 'score-warn' : 'score-fail';
+        const isNew = highlightPlayer && s.player === highlightPlayer;
+        const time = new Date(s.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        return `<tr class="${isNew ? 'new-entry' : ''}">
+          <td class="rank-cell ${rank <= 3 ? `rank-${rank}` : ''}">${['🥇', '🥈', '🥉'][i] || rank}</td>
+          <td><strong>${escapeHtml(s.player)}</strong></td>
+          <td>Day ${s.day}</td>
+          <td><span class="score-badge ${scoreClass}">${s.percent}% (${s.score}/${s.total})</span></td>
+          <td style="color:var(--text-muted);font-size:0.85rem">${time}</td>
+        </tr>`;
+      }).join('') + '</tbody></table>';
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // --- Start ---
+    connectSSE();
+  </script>
+</body>
+</html>

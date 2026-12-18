@@ -1,0 +1,212 @@
+<section data-topic="ch23-t01" data-title="Oggetto System" data-kind="practice" data-objective="Oggetto System" data-sources="t1-system-vars t1-system-widgets t1-system-restart">
+  <article class="slide" id="ch23-t01-s01">
+    <h2>Oggetto System</h2>
+    <p class="claim">L'oggetto System mostra e modifica le impostazioni del dispositivo a runtime.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Creane uno per progetto: in Project view, tasto destro sulla cartella <strong>System</strong> e seleziona <strong>New → System</strong>.</li>
+          <li>Collega le sue variabili ai tuoi controlli con un Dynamic Link.</li>
+          <li>Per riavviare l'applicazione da un pulsante, aggiungi <strong>Core commands → Restart</strong> al suo evento <strong>MouseClick</strong>.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Dispositivi supportati:</strong> L'oggetto System funziona solo sui dispositivi OptixPanel e OptixEdge.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t01-s02">
+    <h2>Variabili di sistema</h2>
+    <p class="claim">Le variabili dell'oggetto System sono raggruppate per categoria.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Categoria</th><th>Variabili</th></tr></thead>
+          <tbody>
+            <tr><td><strong>DateTime</strong></td><td>Data, ora, fuso orario, server NTP</td></tr>
+            <tr><td><strong>Device</strong></td><td>CPU, memoria, spazio di archiviazione, firmware, nome host</td></tr>
+            <tr><td><strong>Display</strong></td><td>Luminosità, risoluzione, scala, orientamento</td></tr>
+            <tr><td><strong>Network interfaces</strong></td><td>DHCP, indirizzo IP, maschera, gateway, DNS</td></tr>
+            <tr><td><strong>WiFi</strong></td><td>Nome della rete, modalità di sicurezza, password</td></tr>
+            <tr><td><strong>Application</strong></td><td>Blink slow, Blink medium, Blink fast</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Riavvio:</strong> Alcune modifiche richiedono il riavvio del dispositivo, per esempio l'indirizzo IP e il fuso orario.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t01-s03">
+    <h2>Widget del dispositivo</h2>
+    <p class="claim">Per queste impostazioni ci sono widget già pronti.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Date and Time:</strong> data, ora, fuso orario e sincronizzazione con un server NTP.</li>
+          <li><strong>Device Settings:</strong> nome del dispositivo, informazioni sul prodotto e diagnostica (CPU, memoria, spazio di archiviazione).</li>
+          <li><strong>Network Settings:</strong> DHCP, indirizzo IP, maschera, gateway e DNS.</li>
+          <li><strong>Load Application:</strong> carica un'applicazione sul dispositivo da una chiavetta USB.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch23-t02" data-title="Metodo di diagnostica" data-kind="practice" data-objective="Metodo di diagnostica" data-sources="t1-legacy-m17">
+  <article class="slide" id="ch23-t02-s01">
+    <h2>Metodo di diagnostica</h2>
+    <p class="claim">Prima di aprire gli strumenti, chiediti:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li><strong>Cosa è cambiato?</strong> Un commit recente, un aggiornamento di Studio, una patch di Windows, un nuovo firmware del PLC?</li>
+          <li><strong>Qual è il caso più piccolo che lo riproduce?</strong> Riesci a ripetere il problema nell'emulatore o solo in produzione?</li>
+          <li><strong>Cosa vede l'utente e cosa dice il log?</strong> Sintomo e causa sono spesso diversi.</li>
+          <li><strong>Succede sempre o solo a volte?</strong> I problemi intermittenti di solito dipendono da thread, tempi o sistemi esterni.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Regola pratica:</strong> Molti "bug di FT Optix" si rivelano problemi di tag del PLC, di rete o di librerie nella versione sbagliata. Controlla sempre <em>prima</em> l'Output Panel.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch23-t03" data-title="Output Panel e log" data-kind="practice" data-objective="Output Panel e log" data-sources="t1-legacy-m17 t1-output-pane t1-system-log t1-logs-parser">
+  <article class="slide" id="ch23-t03-s01">
+    <h2>Output Panel</h2>
+    <p class="claim">L'<strong>Output Panel</strong> di Studio è la fonte principale dei log durante lo sviluppo. A runtime, gli stessi messaggi vanno nei file di log del Runtime.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Livello</th><th>Cosa mostra</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Error</strong></td><td>Operazioni fallite che l'utente o il sistema devono conoscere.</td></tr>
+            <tr><td><strong>Warning</strong></td><td>Anomalie recuperabili: query lenta, errore parziale di comunicazione, uso di un'alternativa.</td></tr>
+            <tr><td><strong>Info</strong></td><td>Eventi normali: connessioni aperte, allarmi scattati, ricette caricate.</td></tr>
+            <tr><td><strong>Verbose</strong></td><td>Due livelli, molto prolissi: solo quando cerchi un problema preciso.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Livelli Verbose:</strong> Abilita <strong>Advanced mode</strong>, poi mostra o nascondi ogni livello con i pulsanti dell'Output Panel. Un altro pulsante apre la cartella dei log.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t03-s02">
+    <h2>Posizione dei file di log</h2>
+    <p class="claim">La posizione dei log del Runtime dipende da dove gira l'applicazione.</p>
+    <div class="slide-body">
+      <div class="col">
+        <h3>Emulatore</h3>
+        <pre><code>%localappdata%\Rockwell Automation\FactoryTalk Optix\Emulator\Log\&lt;Project name&gt;</code></pre>
+        <h3>Dispositivo Windows</h3>
+        <pre><code>%localappdata%\Rockwell Automation\FactoryTalk Optix\Application\Log</code></pre>
+        <h3>Dispositivo Linux</h3>
+        <pre><code>/persistent/log/Rockwell_Automation/FactoryTalk_Optix</code></pre>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t03-s03">
+    <h2>Runtime Logs Parser</h2>
+    <p class="claim">Il <a href="https://asem-applicationsoftwareengineers.github.io/OptixRuntimeLogsParser/index.html" target="_blank" rel="noopener">Runtime Logs Parser</a> è una pagina web che legge i file di log del Runtime e mostra i risultati in schede.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Seleziona un file <code>*.log</code> e fai clic su <strong>Add File</strong>. Ripeti per ogni file.</li>
+          <li>Fai clic su <strong>Parse Logs</strong>.</li>
+          <li>Apri le schede: <strong>License</strong>, <strong>Warnings</strong>, <strong>Errors</strong> e <strong>UI Timing</strong> (tempo di caricamento delle pagine, solo con i log di debug della UI).</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Privacy:</strong> La pagina non invia i log a nessun server e non li conserva.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch23-t04" data-title="Errori di comunicazione" data-kind="practice" data-objective="Errori di comunicazione" data-sources="t1-ui-errors t1-station-status t1-operation-codes t1-legacy-m17">
+  <article class="slide" id="ch23-t04-s01">
+    <h2>Quando la comunicazione fallisce</h2>
+    <p class="claim">Un controllo che non riesce a leggere o scrivere il suo tag ha un <strong>bordo rosso</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Controlla la connessione al controllore.</li>
+          <li>Controlla che il tag esista nel controllore.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Station Connection Status:</strong> Questo widget delle Template Libraries mostra un LED verde quando la stazione è connessa, rosso quando non lo è. Collega la sua proprietà <strong>Station</strong> alla stazione del driver di comunicazione.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t04-s02">
+    <h2>Codici di operazione</h2>
+    <p class="claim">Ogni operazione di lettura o scrittura su un tag restituisce un codice che descrive il risultato.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <thead><tr><th>Codice</th><th>Significato</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Good</strong></td><td>L'operazione è riuscita.</td></tr>
+            <tr><td><strong>BadNoCommunication</strong></td><td>Timeout, per esempio della connessione.</td></tr>
+            <tr><td><strong>BadCommunicationError</strong></td><td>Il controllore ha restituito un errore.</td></tr>
+            <tr><td><strong>BadConfigurationError</strong></td><td>Configurazione del tag sbagliata, es. un indirizzo non valido.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t04-s03">
+    <h2>Sync State Changes</h2>
+    <p class="claim">Con il driver <strong>RA EtherNet/IP</strong> puoi vedere queste righe INFO nel log. <strong>Non sono errori</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>Sync State Changes: UPDATING
+Sync State Changes: SYNCHED</code></pre>
+        <ul>
+          <li><strong>UPDATING:</strong> il driver sta leggendo le modifiche fatte ai tag e ai programmi del controllore.</li>
+          <li><strong>SYNCHED:</strong> il driver è aggiornato.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Se si ripetono di continuo:</strong> Qualcosa sta modificando online il programma nel controllore. Controlla chi è online con il controllore.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch23-t05" data-title="Guida ai problemi comuni" data-kind="practice" data-objective="Guida ai problemi comuni" data-sources="t1-legacy-m17 t1-ui-errors t1-logs-parser">
+  <article class="slide" id="ch23-t05-s01">
+    <h2>Guida ai problemi comuni</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Sintomo</th><th>Causa probabile</th><th>Primo controllo</th></tr></thead>
+          <tbody>
+            <tr><td>Il Runtime parte e poi si chiude senza messaggi</td><td>Licenza mancante / progetto danneggiato</td><td>Cartella dei log, ultime righe prima della chiusura</td></tr>
+            <tr><td>I controlli hanno un bordo rosso</td><td>Controllore non connesso o tag mancante</td><td>Station Connection Status, poi il tag nel controllore</td></tr>
+            <tr><td>Schermata lenta ad aprirsi</td><td>Query grande di una DataGrid, troppi widget, converter pesante</td><td>UI Timing nel Runtime Logs Parser</td></tr>
+            <tr><td>"Sync State Changes" si ripete di continuo</td><td>Modifiche online al programma nel controllore</td><td>Chi è online con il controllore</td></tr>
+            <tr><td>Studio si blocca aprendo il progetto</td><td>YAML danneggiato, versione diversa di una libreria</td><td>Ripristina un backup precedente, controlla i riferimenti alle librerie</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch23-t06" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m17 t1-output-pane">
+  <article class="slide" id="ch23-t06-s01">
+    <h2>Esercizio 1 — Leggere l'Output Panel</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Apri uno dei tuoi progetti dei capitoli precedenti.</li>
+          <li>Nell'Output Panel, abilita <strong>Advanced mode</strong> e mostra i due livelli <strong>Verbose</strong>.</li>
+          <li>Avvia il progetto e ripeti le azioni tipiche di un utente.</li>
+          <li>Distingui i messaggi utili (<em>segnale</em>) da quelli inutili (<em>rumore</em>).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

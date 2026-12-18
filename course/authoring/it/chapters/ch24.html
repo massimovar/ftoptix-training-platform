@@ -1,0 +1,111 @@
+<section data-topic="ch24-t01" data-title="Animazioni di base con i Dynamic Link" data-kind="practice" data-objective="Animazioni di base con i Dynamic Link" data-sources="t1-legacy-m06 t1-historical-pdf t1-links">
+  <article class="slide" id="ch24-t01-s01">
+    <h2>Animazioni di base con i Dynamic Link</h2>
+    <p class="claim">Le animazioni danno un riscontro visivo cambiando nel tempo le proprietà della UI. Si configurano interamente nell'IDE, senza scrivere codice.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Le animazioni più semplici usano i Dynamic Link per collegare una proprietà della UI a una variabile:</p>
+        <ul>
+          <li><strong>Visibilità</strong> — mostra o nascondi un oggetto in base a una variabile Boolean.</li>
+          <li><strong>Abilitazione</strong> — abilita o disabilita l'interazione in base a una condizione.</li>
+          <li><strong>Ridimensionamento</strong> — cambia larghezza e altezza in base a un valore numerico.</li>
+          <li><strong>Colore</strong> — cambia il colore di riempimento o del testo in base a un intervallo di valori.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Ricorda:</strong> Sono gli stessi Dynamic Link del capitolo 8: semplicemente, quando la variabile sorgente cambia, producono un effetto simile a un'animazione.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch24-t02" data-title="Tipi di animazione" data-kind="practice" data-objective="Tipi di animazione" data-sources="t1-legacy-m06 t1-historical-pdf t1-animation t1-animation-properties">
+  <article class="slide" id="ch24-t02-s01">
+    <h2>Tipi di animazione</h2>
+    <p class="claim">Per effetti più elaborati, Optix offre oggetti di animazione dedicati:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Tipo di animazione</th><th>Si aggiunge da</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Number Animation</strong></td><td>Menu <strong>+</strong> dell'oggetto</td><td>L'animazione vera e propria: porta una proprietà numerica da un valore <strong>iniziale</strong> a uno <strong>finale</strong> in una certa <strong>Duration</strong>, con Interpolation, <strong>Loops</strong> (-1 = continuo) e <strong>Running</strong>.</td></tr>
+            <tr><td><strong>Sequential Animation</strong></td><td>Menu <strong>+</strong> dell'oggetto</td><td>Un <strong>contenitore di Number Animation</strong> che esegue i suoi figli uno dopo l'altro. Da solo non anima nulla.</td></tr>
+            <tr><td><strong>Parallel Animation</strong></td><td>Menu <strong>+</strong> dell'oggetto</td><td>Un <strong>contenitore di Number Animation</strong> che esegue i suoi figli contemporaneamente. Da solo non anima nulla.</td></tr>
+            <tr><td><strong>Value Change Animation</strong></td><td>Singolo nodo (clic destro → New)</td><td>Si aggiunge al nodo di una singola proprietà; parte ogni volta che il valore di quel nodo cambia. <em>(La vecchia documentazione la chiama “Animation of Behavior”: è il nome precedente.)</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch24-t02-s02">
+    <h2>Dove si aggiungono</h2>
+    <p class="claim">Le animazioni Number, Sequential e Parallel si aggiungono <strong>sull'oggetto</strong>, con il menu <strong>+</strong> (proprietà collegate) in alto nel pannello Properties.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <p>Una <strong>Value Change Animation</strong> si aggiunge al <strong>nodo di una singola proprietà</strong>: clic destro sulla proprietà (es. <code>LeftMargin</code>) → <strong>New → Value change animation</strong>.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch24-t02-s03">
+    <h2>Sequential e Parallel</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>Sequential Animation
+├── Number Animation (move X from 0 → 200 in 1s)
+├── Number Animation (fade opacity from 100 → 0 in 0.5s)
+└── Number Animation (move X from 200 → 0 in 1s)
+
+Parallel Animation
+├── Number Animation (scale width)
+└── Number Animation (scale height)</code></pre>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> Le animazioni sono <strong>solo un overlay</strong>: cambiano l'aspetto di una proprietà, ma <strong>non</strong> modificano il valore reale della variabile che c'è sotto. Il tag o la variabile resta invariato.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch24-t03" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m06 t1-historical-pdf t1-animation t1-animation-properties">
+  <article class="slide" id="ch24-t03-s01">
+    <h2>Esercizio 1 — Number Animation (movimento a tempo)</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In uno Screen, disegna un <strong>Rectangle</strong>.</li>
+          <li>Con il rettangolo selezionato, apri il menu <strong>+</strong> del pannello Properties e aggiungi una <strong>Number Animation</strong>.</li>
+          <li>Imposta <strong>From</strong> = <code>50</code>, <strong>To</strong> = <code>500</code>, <strong>Duration</strong> = <code>1000</code> ms.</li>
+          <li>Imposta il <strong>Target</strong> sul <code>LeftMargin</code> del rettangolo con un Dynamic Link.</li>
+          <li>Imposta <strong>Loops</strong> = <code>-1</code> (continuo) e <strong>Running</strong> = <code>true</code>.</li>
+          <li>Esegui il progetto: il rettangolo scorre da <code>50</code> a <code>500</code>, poi riparte da <code>50</code>, in continuo. Nota che il valore reale di <code>LeftMargin</code> <strong>non</strong> cambia: l'animazione è solo un overlay.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch24-t03-s02">
+    <h2>Esercizio 2 — Sequential e Parallel (contenitori di Number Animation)</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Sul rettangolo, aggiungi una <strong>Sequential Animation</strong> dal menu <strong>+</strong>; imposta <strong>Loops</strong> = <code>-1</code>, <strong>Running</strong> = <code>true</code>.</li>
+          <li>Al suo interno, aggiungi <strong>due Number Animation</strong>: una su <code>LeftMargin</code> 50→500, la successiva 500→50. Esegui: il rettangolo va a destra, <em>poi</em> torna indietro (una dopo l'altra).</li>
+          <li>Ripeti con una <strong>Parallel Animation</strong>, con due Number Animation su <code>LeftMargin</code> (50→500) e <code>TopMargin</code> (100→250). Esegui: avvengono <em>nello stesso momento</em> (movimento in diagonale).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch24-t03-s03">
+    <h2>Esercizio 3 — Value Change Animation (singolo nodo)</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Su un Panel, fai clic destro sulla proprietà <code>LeftMargin</code> → <strong>New → Value change animation</strong>.</li>
+          <li>Aggiungi un Toggle button che porta <code>LeftMargin</code> da un valore all'altro (es. <code>-300</code> nascosto e <code>0</code> visibile).</li>
+          <li>Esegui il progetto: ogni volta che il valore cambia, il pannello <strong>scorre in modo fluido</strong> fino alla nuova posizione invece di saltare (es. un menu laterale a scomparsa).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,116 @@
+<section data-topic="ch19-t01" data-title="Ritentività" data-kind="practice" data-objective="Ritentività" data-sources="t1-legacy-m16 t1-historical-pdf t1-retentivity-help t1-retentivity-upload t1-cheat-model">
+  <article class="slide" id="ch19-t01-s01">
+    <h2>Ritentività</h2>
+    <p class="claim">Un oggetto Retentivity Storage conserva una <strong>parte dell'albero del progetto, sia la struttura sia i valori</strong>: così le modifiche fatte a runtime (setpoint, ultimi stati noti, impostazioni) restano dopo il riavvio dell'applicazione o del sistema.</p>
+    <div class="slide-body">
+      <div class="col">
+        <h3>Cosa puoi conservare</h3>
+        <ul>
+          <li>Variabili</li>
+          <li>Utenti</li>
+          <li>Dizionari delle traduzioni</li>
+          <li>In pratica, <strong>qualsiasi nodo del progetto</strong> fuori dalla UI</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Non per la UI:</strong> Non applicare la ritentività agli oggetti della UI. Gli oggetti di sessione, come le variabili di sessione, non si possono conservare.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch19-t01-s02">
+    <h2>Oggetti predefiniti</h2>
+    <p class="claim">Ogni nuovo progetto contiene già due oggetti Retentivity Storage.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>SecurityRetentivityStorage</strong>: registra gli utenti e i gruppi di utenti del progetto.</li>
+          <li><strong>AlarmsRetentivityStorage</strong>: registra le informazioni sugli allarmi del progetto.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Altri storage:</strong> Puoi creare altri oggetti Retentivity Storage: tasto destro su <strong>Retentivity</strong> e seleziona <strong>New → Retentivity storage</strong>.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch19-t01-s03">
+    <h2>Proprietà</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nodes</strong></td><td>Uno o più nodi (o una cartella) da conservare.</td></tr>
+            <tr><td><strong>Write delay</strong></td><td>Ogni quanto salvare le modifiche (ms). Predefinito <code>0</code> = scrittura immediata, ma può affaticare il disco se conservi parti grandi o se i valori cambiano spesso. Un ritardo più lungo alleggerisce il disco, ma rischi di perdere i dati cambiati in quell'intervallo.</td></tr>
+            <tr><td><strong>Delta observer enabled</strong></td><td><code>True</code> (predefinito) = rileva e salva le modifiche future. <code>False</code> = applica solo le modifiche <em>già salvate</em> e non rileva le nuove: utile per impostare valori iniziali che non vanno sovrascritti in seguito.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> Gli oggetti Retentivity Storage devono controllare parti <strong>indipendenti</strong> dell'albero del progetto: i loro nodi <strong>non devono sovrapporsi</strong>.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch19-t01-s04">
+    <h2>Caso d'uso del Delta observer</h2>
+    <p class="claim">Usa il Delta observer per salvare una volta sola i valori di partenza di una macchina.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Al primo avvio della macchina, configura i parametri con il Delta observer <em>abilitato</em>: diventano i valori di partenza salvati.</li>
+          <li>Poi <em>disabilitalo</em>: le modifiche successive a runtime non vengono più salvate e la macchina riparte sempre da quei valori.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch19-t01-s05">
+    <h2>File del database e upload</h2>
+    <p class="claim">Il file <code>RetentivityStorage.db</code> si trova nella cartella <strong>ApplicationFiles</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Esempio di percorso:</p>
+        <pre><code>%localappdata%\Rockwell Automation\FactoryTalk Optix\Emulator\Projects\&lt;ProjectName&gt;\ApplicationFiles</code></pre>
+        <p>Puoi anche <strong>caricare la ritentività dal dispositivo</strong> (dove gira il Runtime) nell'IDE, con la funzione di <strong>upload</strong> dell'IDE. Dopo l'upload, passa il mouse sul Retentivity Storage in Project view e apri <strong>Apply retained data</strong>:</p>
+        <ul>
+          <li><strong>Apply:</strong> i dati conservati vengono uniti al progetto. Esempio: gli utenti creati a runtime compaiono accanto a quelli definiti a design time.</li>
+          <li><strong>Delete:</strong> i dati conservati vengono scartati.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch19-t02" data-title="Backup e ripristino" data-kind="practice" data-objective="Backup e ripristino" data-sources="t1-release t1-timeline t1-retentivity">
+  <article class="slide" id="ch19-t02-s01">
+    <h2>Backup e ripristino</h2>
+    <p class="claim">Il Retentivity Storage ha due metodi per salvare e recuperare i dati conservati.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Backup:</strong> salva i dati conservati attuali in un file di backup. Usa l'evento <strong>Backup Completed</strong> per sapere quando il backup è finito.</li>
+          <li><strong>Restore:</strong> ripristina i dati conservati da un backup esistente.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Riavvio:</strong> Dopo un Restore, riavvia l'applicazione per applicare i dati ripristinati.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch19-t03" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-historical-pdf t1-retentivity-help t1-release">
+  <article class="slide" id="ch19-t03-s01">
+    <h2>Esercizio 1 — Conservare la cartella Model</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea un progetto con un <strong>nome unico</strong>: la ritentività non funziona come previsto se più progetti hanno lo stesso nome.</li>
+          <li>Aggiungi una variabile <code>Setpoint</code> alla cartella Model e collegale uno SpinBox.</li>
+          <li>Tasto destro su <strong>Retentivity</strong> e seleziona <strong>New → Retentivity storage</strong>.</li>
+          <li>Nelle sue Properties, accanto a <strong>Nodes</strong>, fai clic su <strong>+</strong> e collega <code>Node1</code> alla cartella Model.</li>
+          <li>Avvia l'emulatore, cambia <code>Setpoint</code>, poi chiudi e riavvia: il valore è conservato.</li>
+          <li>Imposta <strong>Delta observer enabled</strong> su <code>False</code> e ripeti: la nuova modifica non viene conservata e ritorna l'ultimo valore salvato.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

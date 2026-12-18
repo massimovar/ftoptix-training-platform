@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FT Optix Training — Quiz</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/quiz.css?v=3">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="header-top">
+        <div class="header-left">
+          <img class="header-logo" src="img/logo_FTOptix_white.svg" alt="FT Optix logo">
+          <div>
+            <h1>Training Quiz</h1>
+            <p>Prague 2026</p>
+          </div>
+        </div>
+        <div class="header-right"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="theme-toggle">
+    <button data-theme-choice="light" aria-pressed="false">☀️</button>
+    <button data-theme-choice="auto" aria-pressed="true">Auto</button>
+    <button data-theme-choice="dark" aria-pressed="false">🌙</button>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Select a Quiz</h2>
+      <p class="subtitle">Choose a training day to start the assessment</p>
+      <a href="leaderboard.html" class="btn btn-outline leaderboard-link">View Leaderboard</a>
+    </section>
+
+    <div class="quiz-grid">
+      <a href="quiz.html?day=1" class="quiz-card">
+        <div class="card-day">Day 1</div>
+        <div class="card-title">Getting Started & UI Basics</div>
+        <div class="card-meta">Project setup, UI objects, layouts, events</div>
+      </a>
+      <a href="quiz.html?day=2" class="quiz-card">
+        <div class="card-day">Day 2</div>
+        <div class="card-title">Data Modeling & Communication</div>
+        <div class="card-meta">Information model, OPC UA client, Modbus, drivers</div>
+      </a>
+      <a href="quiz.html?day=3" class="quiz-card">
+        <div class="card-day">Day 3</div>
+        <div class="card-title">REST APIs, OPC UA Server & MQTT</div>
+        <div class="card-meta">REST endpoints, OPC UA server, MQTT publish/subscribe</div>
+      </a>
+      <a href="quiz.html?day=4" class="quiz-card">
+        <div class="card-day">Day 4</div>
+        <div class="card-title">NetLogic, Recipes & Deployment</div>
+        <div class="card-meta">C# NetLogic, recipe management, deployment targets</div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>FT Optix Training — Prague 2026</p>
+    <button class="btn btn-outline hidden admin-btn" id="btnShutdown" onclick="shutdownServer()">Stop Server</button>
+  </footer>
+
+  <script>
+    // --- Admin-only buttons (visible only from localhost) ---
+    fetch('/api/is-admin').then(r => r.json()).then(d => {
+      if (d.admin) document.getElementById('btnShutdown').classList.remove('hidden');
+    }).catch(() => {});
+
+    async function shutdownServer() {
+      if (!confirm('Stop the quiz server? All participants will be disconnected.')) return;
+      try {
+        await fetch('/api/shutdown', { method: 'POST' });
+        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#6f6f77;"><p>Server stopped. You can close this tab.</p></div>';
+      } catch (e) {
+        alert('Server may already be stopped.');
+      }
+    }
+  </script>
+</body>
+</html>

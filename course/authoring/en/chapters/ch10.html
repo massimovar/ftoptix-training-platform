@@ -1,0 +1,234 @@
+<section data-topic="ch10-t01" data-title="Template Library" data-kind="practice" data-objective="Template Library" data-sources="t1-legacy-m05 t1-historical-pdf t2-libraries t2-library-local">
+  <article class="slide" id="ch10-t01-s01">
+    <h2>Key facts</h2>
+    <p class="claim">The Template Library is the mechanism for <strong>sharing reusable components across projects</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Default libraries</strong></td><td>Built-in and read-only. You can create unlimited custom libraries.</td></tr>
+            <tr><td><strong>Structure</strong></td><td>Each library can have multiple subfolders.</td></tr>
+            <tr><td><strong>Content</strong></td><td>Any kind of component: types, widgets, converters, scripts, etc.</td></tr>
+            <tr><td><strong>Scope</strong></td><td>Shared across the projects on the same machine.</td></tr>
+            <tr><td><strong>Version control</strong></td><td>Libraries can be versioned with Git.</td></tr>
+            <tr><td><strong>Location</strong></td><td><code>%UserProfile%\Documents\Rockwell Automation\FactoryTalk Optix\Libraries</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Open it:</strong> Click <strong>Open template library</strong> in the toolbar. The <strong>Library</strong> window opens.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch10-t01-s02">
+    <h2>Default libraries</h2>
+    <p class="claim">Studio includes ready-made libraries. You can use their components, but you cannot change them.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Library</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GraphicElements</strong></td><td>Illustrations, e.g., LEDs, valves, tanks</td></tr>
+            <tr><td><strong>Miscellaneous objects</strong></td><td>Loggers, alarms, converters</td></tr>
+            <tr><td><strong>Scripts</strong></td><td>Ready-made NetLogic, e.g., notifications, counters, data transfer</td></tr>
+            <tr><td><strong>StyleSheets</strong></td><td>Ready-made themes</td></tr>
+            <tr><td><strong>Widgets</strong></td><td>E.g., login form, alarm grid, color picker</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch10-t01-s03">
+    <h2>Create a library</h2>
+    <p class="claim">Create your own libraries to reuse your components in every project.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>New library:</strong> creates a new local library.</li>
+          <li><strong>New remote library:</strong> pulls an existing library from a remote Git provider.</li>
+          <li><strong>New folder:</strong> creates a subfolder in the selected library.</li>
+        </ul>
+        <p>To use a custom library on another computer, copy its folder to the same location.</p>
+      </div>
+      <div class="note">
+        <p><strong>Version control:</strong> The library and its Git repository must have the same name. Use only letters, numbers, periods, dashes, and underscores.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch10-t01-s04">
+    <h2>Component details</h2>
+    <p class="claim">Select a component in a library to see its details.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Description:</strong> what the component is for and how to use it.</li>
+          <li><strong>Content:</strong> what the component contains.</li>
+          <li><strong>Info:</strong> the version and the dependency locations.
+            <ul>
+              <li><strong>Version:</strong> a local counter that goes up every time the component is updated in the library. It is not a Git version.</li>
+              <li><strong>Dependency locations:</strong> the paths of the additional components that a widget needs to work. They are outside the widget, and sometimes outside Optix.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Dependencies:</strong> They are required and are imported automatically with the component.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch10-t02" data-title="Add and import components" data-kind="practice" data-objective="Add and import components" data-sources="t1-historical-pdf t2-library-add t2-library-import t2-libraries">
+  <article class="slide" id="ch10-t02-s01">
+    <h2>Drag &amp; drop</h2>
+    <p class="claim">Drag and drop a component to copy it from the project to a library, or from a library to the project.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Add to the library:</strong> drag the component from the project to a custom library. You can write a description for it.</li>
+          <li><strong>Import into the project:</strong> drag the component from the library to the project. If it is a type, choose:
+            <ul>
+              <li><strong>Import as type:</strong> adds the type to the project.</li>
+              <li><strong>Import as instance:</strong> adds an instance of the type to the project.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Both directions:</strong> Additional dependencies or types are imported automatically.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch10-t02-s02">
+    <h2>Resolving conflicts</h2>
+    <p class="claim">If a type already exists in the destination, Studio asks you what to do.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Choice</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Skip</strong></td><td>Keeps the existing type.</td></tr>
+            <tr><td><strong>Replace</strong></td><td>Replaces the existing type with the new one.</td></tr>
+            <tr><td><strong>Rename</strong></td><td>Keeps both: the new type gets another name.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Many conflicts:</strong> <strong>Skip all</strong>, <strong>Replace all</strong>, and <strong>Rename all</strong> apply the choice to every type.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch10-t02-s03">
+    <h2>Preserve paths</h2>
+    <p class="claim">By default, the dependencies of a component go into the folder where you drop it. You can recreate them in their original folders.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the <strong>Library</strong> window, select <strong>Configure → Preserve paths on library elements</strong>.</li>
+          <li>Keep the option on both when you add the component to the library and when you import it into the project.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Example:</strong> <code>MotorWidget</code> depends on the <code>Motor</code> type in the <strong>Model</strong> folder. With this option, <code>Motor</code> goes into the <strong>Model</strong> folder of the new project too.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch10-t03" data-title="Library versions" data-kind="practice" data-objective="Library versions" data-sources="t1-legacy-m05 t1-historical-pdf t2-libraries t2-library-references">
+  <article class="slide" id="ch10-t03-s01">
+    <h2>Compatibility</h2>
+    <p class="claim">Libraries are only compatible with the <strong>same Optix version</strong> that was used to create them.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>You can <strong>upgrade</strong> a library to a newer version.</li>
+          <li>You <strong>cannot downgrade</strong> it.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>When you install a new Studio version:</strong> The default libraries are updated automatically. Update your custom libraries yourself if they use components that changed.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch10-t03-s02">
+    <h2>Manage library references</h2>
+    <p class="claim">Check which components of your project come from a library, and update them when the library has a newer version.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Filter</th><th>Components shown</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Updates</strong></td><td>Components that you can update</td></tr>
+            <tr><td><strong>Missings</strong></td><td>Components that are no longer in the library</td></tr>
+            <tr><td><strong>Ignores</strong></td><td>Components that you chose to ignore</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th>Action</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Replace</strong></td><td>Replaces a type with the one of the same name in the library (types only, not instances)</td></tr>
+            <tr><td><strong>Ignore</strong></td><td>Skips the next update: if you ignore version 2, version 3 still appears in <strong>Updates</strong></td></tr>
+            <tr><td><strong>Remove</strong></td><td>Removes the link between the component and the library</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Open it:</strong> Open the menu next to <strong>Open template library</strong> and select <strong>Manage library references</strong>.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch10-t04" data-title="Device Object Libraries" data-kind="practice" data-objective="Device Object Libraries" data-sources="t1-legacy-m02 t2-device-libraries t2-device-library-manual">
+  <article class="slide" id="ch10-t04-s01">
+    <h2>Available libraries</h2>
+    <p class="claim">Device Object Libraries are <strong>pre-built, tested, and documented packages</strong> from Rockwell Automation for RA intelligent devices (motor control, I/O, networking, sensors).</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Libraries:</strong> Power, IO, IO-Link, Safety, Network, Condition Monitoring, and Mettler Toledo.</li>
+          <li><strong>Content:</strong> ready-to-use HMI faceplates, Add-On Instructions (AOIs), and graphic symbols.</li>
+          <li><strong>Use:</strong> together with the PlantPAx Process or Machine Builder application code libraries.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Why use them:</strong> They reduce engineering time, and the HMI matches the device's real behavior and data structure.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch10-t04-s02">
+    <h2>Import workflow</h2>
+    <p class="claim">Install the library first, then import its components into your project.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Download the free library from the Rockwell Automation <strong>Product Compatibility and Download Center (PCDC)</strong>.</li>
+          <li>Run the <code>Setup.cmd</code> in the library root, or copy the contents of the <code>FactoryTalkOptixLibraries</code> folder into the <code>Libraries</code> folder of Optix.</li>
+          <li>Click <strong>Open template library</strong>, pick the library, choose a component, and drag it into any folder in the Project view.</li>
+          <li>If the <strong>Conflicting types detected</strong> dialog appears, choose <strong>Skip all</strong> on the first import, so you do not overwrite existing types. Choose <strong>Replace all</strong> to update the library.</li>
+          <li>Configure the graphic symbol's parameters, e.g., link <code>Ref_Tag</code> to the AOI tag of the controller with a Dynamic Link.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p>The same libraries include HMI faceplates for FactoryTalk View ME/SE, FactoryTalk Optix, and Studio 5000 View Designer. Use them with Studio 5000 Application Code Manager for best results.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch10-t05" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t2-library-add t2-library-import">
+  <article class="slide" id="ch10-t05-s01">
+    <h2>Exercise 1 — Share a Widget Between Projects</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Open the project with <code>MotorWidget</code> (chapter 9) and create a new library called <code>TrainingLibrary</code>.</li>
+          <li>Drag the <code>MotorWidget</code> type into the library and add a description.</li>
+          <li>Select it in the library and look at <strong>Content</strong> and <strong>Info</strong>.</li>
+          <li>In a new project, drag <code>MotorWidget</code> from the library into the <strong>UI</strong> folder and select <strong>Import as type</strong>.</li>
+          <li>Check that the <code>Motor</code> type was imported too.</li>
+          <li>Import <code>MotorWidget</code> again and choose how to resolve the conflict.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

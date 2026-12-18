@@ -1,0 +1,164 @@
+<section data-topic="ch21-t01" data-title="Ricette" data-kind="practice" data-objective="Ricette" data-sources="t1-historical-pdf t2-recipes t1-timeline">
+  <article class="slide" id="ch21-t01-s01">
+    <h2>Perché il nuovo modulo</h2>
+    <p class="claim">Il nuovo modulo Recipe elimina i limiti delle ricette legacy (capitolo 20).</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Nessun limite al numero di ingredienti</li>
+          <li>Un nome e una versione per ogni ricetta</li>
+          <li>Metadati, come lo stato o chi ha approvato la ricetta</li>
+          <li>Oggetti con le loro variabili e dati strutturati come le UDT: lo schema non è un elenco piatto di variabili</li>
+          <li>Più utenti possono modificare le ricette contemporaneamente</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch21-t02" data-title="Configurare uno schema di ricetta" data-kind="practice" data-objective="Configurare uno schema di ricetta" data-sources="t1-historical-pdf t2-recipe-schema t2-recipe-guidelines t2-recipes-code">
+  <article class="slide" id="ch21-t02-s01">
+    <h2>Creare lo schema</h2>
+    <p class="claim">Lo schema definisce il database e le variabili delle ricette.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Clicca con il destro su <strong>Recipes</strong> e seleziona <strong>New → Recipe schema</strong>.</li>
+          <li><strong>Store:</strong> seleziona un database Embedded o ODBC.</li>
+          <li><strong>Target node:</strong> seleziona il nodo che contiene le variabili, come <strong>Tags</strong> o un oggetto del Model.</li>
+          <li>Apri lo schema e scegli le variabili e gli oggetti in <strong>Select recipe items</strong>. <strong>Schema preview</strong> mostra il risultato.</li>
+          <li>Clicca <strong>Apply</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch21-t02-s02">
+    <h2>Metadati</h2>
+    <p class="claim">I metadati sono informazioni aggiuntive su una ricetta. Non vengono scritti nel PLC.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Nelle proprietà dello schema, clicca <strong>(+)</strong> accanto a <strong>Metadata Collection</strong>. Per esempio:</p>
+        <table>
+          <thead><tr><th>Nome</th><th>Tipo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Owner</strong></td><td>String</td></tr>
+            <tr><td><strong>Approver</strong></td><td>String</td></tr>
+            <tr><td><strong>Approved</strong></td><td>Boolean</td></tr>
+            <tr><td><strong>Deprecated</strong></td><td>Boolean</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch21-t03" data-title="Widget per le ricette" data-kind="practice" data-objective="Widget per le ricette" data-sources="t1-historical-pdf t2-recipe-editor t2-recipes-code">
+  <article class="slide" id="ch21-t03-s01">
+    <h2>Aggiungere il widget</h2>
+    <p class="claim">Il widget mostra l'elenco delle ricette e permette di modificarle. Non richiede alcun setup.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Trascina il Recipe editor dalla Template Library su uno Screen.</li>
+          <li>Nelle sue proprietà, imposta <strong>RecipeSchemaAlias</strong> sul tuo schema.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Import/Export:</strong> Per esportare e importare le ricette, usa lo script <strong>Import Export Recipes</strong> della Template Library.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch21-t03-s02">
+    <h2>Elenco delle ricette</h2>
+    <p class="claim">A runtime, il widget si apre sull'elenco delle ricette.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Pulsante</th><th>Cosa fa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Create new recipe</strong></td><td>Crea una ricetta con i valori predefiniti</td></tr>
+            <tr><td><strong>Create from target</strong></td><td>Crea una ricetta con i valori attuali dei tag</td></tr>
+            <tr><td><strong>Refactor</strong></td><td>Aggiorna il database dopo una modifica allo schema</td></tr>
+            <tr><td><strong>⋮ → Activate</strong></td><td>Scrive la ricetta nei tag e la segna come ricetta attiva</td></tr>
+            <tr><td><strong>⋮ → Edit, Rename, Duplicate, Delete</strong></td><td>Gestiscono la ricetta selezionata</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> Fai un backup del progetto prima di modificare uno schema.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch21-t03-s03">
+    <h2>Modificare una ricetta</h2>
+    <p class="claim">Lavori su una copia temporanea, l'<strong>Edit Model</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Pulsante</th><th>Cosa fa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Save</strong></td><td>Salva i valori nel database</td></tr>
+            <tr><td><strong>Apply</strong></td><td>Scrive i valori nei tag</td></tr>
+            <tr><td><strong>Read</strong></td><td>Legge i valori attuali dei tag</td></tr>
+            <tr><td><strong>Revert</strong></td><td>Torna ai valori salvati</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch21-t04" data-title="Personalizzare il widget" data-kind="practice" data-objective="Personalizzare il widget" data-sources="t1-historical-pdf t2-recipe-guidelines t2-recipes-code">
+  <article class="slide" id="ch21-t04-s01">
+    <h2>Dati strutturati</h2>
+    <p class="claim">Il widget mostra solo variabili semplici. Per una UDT, aggiungi una riga creata da te.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea un <strong>ListViewRow</strong> e imposta <strong>Kind</strong> sul tuo tipo di dato (capitolo 7).</li>
+          <li>In <strong>RecipeEdit</strong>, seleziona <strong>ParametersListView</strong>.</li>
+          <li>Aggiungi un <strong>TypeSelector</strong>: <strong>Template</strong> è la tua riga, <strong>Type</strong> è il tuo tipo di dato.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch21-t04-s02">
+    <h2>Mostrare i metadati</h2>
+    <p class="claim">Nell'elenco, i campi dei metadati sono figli della ricetta.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Mostrare un valore:</strong> aggiungi un LED a <strong>RecipeListTemplate</strong> e collega <strong>Active</strong> a <code>{RowItem}/Approved</code>.</li>
+          <li><strong>Modificare un valore:</strong> usa SetVariableValue, ToggleVariable o IncrementVariable.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch21-t05" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m08 t1-historical-pdf">
+  <article class="slide" id="ch21-t05-s01">
+    <h2>Esercizio 1 — Schema di ricetta</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Usa i tag del tuo PLC o variabili del Model.</li>
+          <li>Crea un <strong>Recipe schema</strong>: seleziona lo Store, il Target node e le variabili.</li>
+          <li>Aggiungi il Recipe editor a uno Screen e imposta <strong>RecipeSchemaAlias</strong>.</li>
+          <li>Avvia il progetto: crea una ricetta, cambia i valori, salvala e applicala.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch21-t05-s02">
+    <h2>Esercizio 2 — Riga personalizzata per una UDT</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Aggiungi una UDT allo schema.</li>
+          <li>Crea un ListViewRow per la UDT e aggiungi il TypeSelector.</li>
+          <li>Avvia il progetto e clicca <strong>Refactor</strong>.</li>
+          <li>Modifica una ricetta e controlla la nuova riga.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

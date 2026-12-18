@@ -1,0 +1,213 @@
+<section data-topic="ch18-t01" data-title="Locale" data-kind="practice" data-objective="Locale" data-sources="t1-legacy-m11 t1-historical-pdf t2-locales t2-session-locale t2-ui-session-ref">
+  <article class="slide" id="ch18-t01-s01">
+    <h2>Che cos'è un locale</h2>
+    <p class="claim">Un locale è un insieme di impostazioni dell'interfaccia utente basate sul paese.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Locale</th><th>en-US</th><th>it-IT</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Impostazioni regionali</strong></td><td>mm/dd/yyyy, 10.5</td><td>dd/mm/yyyy, 10,5</td></tr>
+            <tr><td><strong>Lingua</strong></td><td>Hello</td><td>Ciao</td></tr>
+            <tr><td><strong>Sistema di misura</strong></td><td>°F</td><td>°C</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Un locale per sessione:</strong> Due utenti, o un display locale e un client web, possono vedere lo stesso progetto in lingue diverse.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch18-t01-s02">
+    <h2>Locale iniziale</h2>
+    <p class="claim">Il locale di una nuova sessione può arrivare da tre punti.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Utente:</strong> il locale dell'utente, o dello <strong>Starting user</strong> del Presentation Engine.</li>
+          <li><strong>UI Session:</strong> il locale impostato sulla UI Session (capitolo 17).</li>
+          <li><strong>Progetto:</strong> se nessuno dei due ha un locale, il primo nella proprietà <strong>Locales</strong> del nodo del progetto.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Traduzione mancante:</strong> Optix usa i <strong>Translation fallback locales</strong> del nodo del progetto.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch18-t01-s03">
+    <h2>Cambiarlo a runtime</h2>
+    <p class="claim">Aggiungi a un pulsante il comando <strong>Variable commands → Set variable value</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>In <strong>VariableToModify</strong>, seleziona <strong>Aliases → {Session} → Session</strong> e una di queste variabili.</p>
+        <table>
+          <thead><tr><th>Variabile</th><th>Cosa cambia</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ActualLocaleId</strong></td><td>Impostazioni regionali, lingua e sistema di misura</td></tr>
+            <tr><td><strong>ActualLanguage</strong></td><td>Solo la lingua</td></tr>
+            <tr><td><strong>ActualMeasurementSystem</strong></td><td>Solo il sistema di misura</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch18-t02" data-title="Traduzioni" data-kind="practice" data-objective="Traduzioni" data-sources="t1-legacy-m11 t1-historical-pdf t2-translation-editor t2-translate-string t2-add-locale t2-translation-preview t2-translation-export t2-translation-import">
+  <article class="slide" id="ch18-t02-s01">
+    <h2>Editor delle traduzioni</h2>
+    <p class="claim">Nella cartella <strong>Translations</strong>, fai doppio clic sul <strong>LocalizationDictionary</strong>. Ha due viste.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Vista</th><th>Cosa mostra</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Translation Table</strong></td><td>Ogni chiave con la sua traduzione in ogni lingua</td></tr>
+            <tr><td><strong>Translation Key References</strong></td><td>Tutte le stringhe del progetto, e quali sono nella tabella</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch18-t02-s02">
+    <h2>Tradurre il progetto</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nella Translation Table, clicca <strong>Add locale</strong> e seleziona una lingua, come <code>it-IT</code>. Clicca <strong>Yes</strong> per aggiungerla anche al progetto.</li>
+          <li>Nelle Translation Key References, seleziona <strong>Synchronized</strong> per ogni stringa da tradurre. La sua chiave appare nella tabella.</li>
+          <li>Scrivi le traduzioni nella tabella.</li>
+          <li>Seleziona la lingua in alto nell'editor di uno Screen e controlla che i testi ci stiano.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Messaggi degli allarmi:</strong> Si traducono allo stesso modo.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch18-t02-s03">
+    <h2>Importare ed esportare</h2>
+    <p class="claim">Usa un file CSV per tradurre fuori da Studio.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Trascina <strong>Import Export Translations</strong> dalla Template Library (<strong>Scripts</strong>) alla cartella Translations.</li>
+          <li>Imposta <strong>CSVPath</strong> e il separatore.</li>
+          <li>Clicca con il destro sullo script e seleziona <strong>Execute ExportTranslations</strong>.</li>
+          <li>Traduci il file, poi seleziona <strong>Execute ImportTranslations</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Prima riga del file:</strong> <code>"Key","en-US","it-IT"</code></p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch18-t03" data-title="Sistema di misura" data-kind="practice" data-objective="Sistema di misura" data-sources="t1-legacy-m11 t1-historical-pdf t2-measurement t2-eu-modes t2-units-label t2-units-map t2-units-dictionary">
+  <article class="slide" id="ch18-t03-s01">
+    <h2>Unità e sistemi</h2>
+    <p class="claim">Imposta l'unità sulla variabile: a runtime, Optix converte il valore nel sistema di misura della sessione.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Sistema</th><th>Esempio</th></tr></thead>
+          <tbody>
+            <tr><td><strong>International System of Units</strong></td><td>°C, litro</td></tr>
+            <tr><td><strong>US Customary</strong></td><td>°F, quart (US)</td></tr>
+            <tr><td><strong>British Imperial</strong></td><td>quart (UK)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Impostare l'unità:</strong> Su un'Analog variable, clicca <strong>&lt;None&gt;</strong> accanto al valore e seleziona l'unità. Puoi impostarla anche su un tag.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch18-t03-s02">
+    <h2>Mostrare un valore localizzato</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nella cartella Model, crea un'Analog variable con la sua unità, come Temperature in °C.</li>
+          <li>Aggiungi un'Analog variable alla Label e collegala a quella del Model.</li>
+          <li>Nella scheda <strong>Advanced</strong> di questo collegamento, apri le impostazioni e seleziona <strong>EU Mode → Localize</strong>.</li>
+          <li>Collega il <strong>Text</strong> della Label alla sua Analog variable.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Mostrare anche l'unità:</strong> Usa uno String formatter <code>{0} {1}</code> e collega <code>{1}</code> a <strong>EngineeringUnits → DisplayName</strong> della variabile della Label.</p>
+        <p><strong>Altri EU mode:</strong> <strong>Default</strong> non converte nulla. <strong>Copy EU from source</strong> mantiene l'unità della sorgente.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch18-t03-s03">
+    <h2>Unità personalizzate</h2>
+    <p class="claim">Due strumenti cambiano le unità nel tuo progetto.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Strumento</th><th>Dove</th><th>A cosa serve</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Measurement systems map</strong></td><td>Nodo del progetto</td><td>Scegliere l'unità che ogni sistema mostra</td></tr>
+            <tr><td><strong>Engineering unit dictionary</strong></td><td>Model → <strong>New → All → Engineering unit</strong></td><td>Creare le tue unità, come bpm (1 Hz = 60 bpm)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch18-t04" data-title="Fusi orari" data-kind="practice" data-objective="Fusi orari" data-sources="t2-time-zones-help t2-time-alarms t2-time-session t2-time-trend">
+  <article class="slide" id="ch18-t04-s01">
+    <h2>Fusi orari</h2>
+    <p class="claim">Gli eventi sono registrati in UTC. Scegli tu quale ora mostrare.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Ora</th><th>Da dove arriva</th></tr></thead>
+          <tbody>
+            <tr><td><strong>UTC</strong></td><td>Ora standard, uguale ovunque</td></tr>
+            <tr><td><strong>Ora locale</strong></td><td>Il dispositivo che esegue l'applicazione</td></tr>
+            <tr><td><strong>Ora della sessione</strong></td><td>Il dispositivo del client</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Griglie degli allarmi:</strong> Mostrano l'ora locale. Per l'ora della sessione, usa un Expression evaluator <code>{0} + {1}</code> con <strong>Time</strong> dell'allarme e <strong>TimeZoneOffset</strong> della sessione.</p>
+        <p><strong>Trend:</strong> Usa <strong>Reference time zone</strong> (capitolo 14).</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch18-t05" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m11 t1-historical-pdf t2-translate-string t2-units-label">
+  <article class="slide" id="ch18-t05-s01">
+    <h2>Esercizio 1 — Interfaccia multilingua</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Aggiungi a uno Screen alcune etichette e pulsanti con testo.</li>
+          <li>Seleziona <strong>Synchronized</strong> per le loro stringhe.</li>
+          <li>Aggiungi una lingua, come <code>it-IT</code>, e scrivi le traduzioni.</li>
+          <li>Aggiungi due pulsanti che impostano <strong>ActualLanguage</strong> su <code>en-US</code> e <code>it-IT</code>.</li>
+          <li>Avvia il progetto e cambia la lingua.</li>
+          <li>Facoltativo: esporta le traduzioni, modifica il file e importalo.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch18-t05-s02">
+    <h2>Esercizio 2 — Cambio del sistema di misura</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nella cartella Model, crea un'Analog variable <strong>TankTemp</strong> in °C con valore 50.</li>
+          <li>Mostra il valore e la sua unità in una Label, con <strong>EU Mode → Localize</strong>.</li>
+          <li>Aggiungi due pulsanti che impostano <strong>ActualMeasurementSystem</strong> sul sistema internazionale e su quello americano.</li>
+          <li>Avvia il progetto: con il sistema americano leggi 122 °F.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

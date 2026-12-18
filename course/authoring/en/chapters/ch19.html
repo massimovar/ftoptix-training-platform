@@ -1,0 +1,116 @@
+<section data-topic="ch19-t01" data-title="Retentivity" data-kind="practice" data-objective="Retentivity" data-sources="t1-legacy-m16 t1-historical-pdf t1-retentivity-help t1-retentivity-upload t1-cheat-model">
+  <article class="slide" id="ch19-t01-s01">
+    <h2>Retentivity</h2>
+    <p class="claim">A Retentivity Storage object persists a <strong>portion of the project tree — both structure and values</strong> — so that runtime changes (setpoints, last known states, settings) survive an application restart or a system reboot.</p>
+    <div class="slide-body">
+      <div class="col">
+        <h3>What can be retained</h3>
+        <ul>
+          <li>Variables</li>
+          <li>Users</li>
+          <li>Translation dictionaries</li>
+          <li>In fact, <strong>any project node</strong> outside the UI</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Not for the UI:</strong> Do not apply retentivity to UI objects. Session objects, such as session variables, cannot be retained.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch19-t01-s02">
+    <h2>Default objects</h2>
+    <p class="claim">Every new project already contains two retentivity storage objects.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>SecurityRetentivityStorage</strong>: records project users and user groups.</li>
+          <li><strong>AlarmsRetentivityStorage</strong>: records information about the alarms of the project.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>More storages:</strong> You can create additional Retentivity Storage objects: right-click <strong>Retentivity</strong> and select <strong>New → Retentivity storage</strong>.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch19-t01-s03">
+    <h2>Properties</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Property</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nodes</strong></td><td>One or more nodes (or a folder) to retain.</td></tr>
+            <tr><td><strong>Write delay</strong></td><td>How often to save changes (ms). Default <code>0</code> = immediate write, but it can stress the disk if large portions are retained or values change often. A longer delay eases the disk but risks losing data changed within the delay interval.</td></tr>
+            <tr><td><strong>Delta observer enabled</strong></td><td><code>True</code> (default) = detect and persist future changes. <code>False</code> = apply/restore only the changes <em>already stored</em> and stop detecting new ones: useful to seed initial/default values that should not be overwritten later.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> Retentivity storage objects must monitor <strong>independent</strong> parts of the project tree: their node sets must <strong>not intersect</strong>.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch19-t01-s04">
+    <h2>Delta observer use case</h2>
+    <p class="claim">Use the Delta observer to save the starting values of a machine once.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>On first machine startup, configure your parameters with the Delta observer <em>enabled</em>, so they become the saved starting values.</li>
+          <li>Then <em>disable</em> it: later runtime changes are no longer persisted, and the machine always restarts from those defaults.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch19-t01-s05">
+    <h2>Database file and upload</h2>
+    <p class="claim">The <code>RetentivityStorage.db</code> file is stored in the <strong>ApplicationFiles</strong> folder.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Example of location:</p>
+        <pre><code>%localappdata%\Rockwell Automation\FactoryTalk Optix\Emulator\Projects\&lt;ProjectName&gt;\ApplicationFiles</code></pre>
+        <p>Retentivity can also be <strong>uploaded from the target device</strong> (where the runtime runs) back into the IDE using the IDE's <strong>upload</strong> feature. After the upload, hover over the retentivity storage in the Project view and open <strong>Apply retained data</strong>:</p>
+        <ul>
+          <li><strong>Apply:</strong> the retained data is merged into the project. Example: users created at runtime appear next to those defined at design time.</li>
+          <li><strong>Delete:</strong> the retained data is discarded.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch19-t02" data-title="Backup and Restore" data-kind="practice" data-objective="Backup and Restore" data-sources="t1-release t1-timeline t1-retentivity">
+  <article class="slide" id="ch19-t02-s01">
+    <h2>Backup and Restore</h2>
+    <p class="claim">The Retentivity Storage has two methods to save and recover retentive data.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Backup:</strong> saves the current retentive data to a backup file. Use the <strong>Backup Completed</strong> event to know when the backup is finished.</li>
+          <li><strong>Restore:</strong> restores the retentive data from an existing backup.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Restart:</strong> After a Restore, restart the application to apply the restored data.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch19-t03" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-historical-pdf t1-retentivity-help t1-release">
+  <article class="slide" id="ch19-t03-s01">
+    <h2>Exercise 1 — Retain the Model folder</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create a project with a <strong>unique name</strong>: retentivity does not work as expected when several projects have the same name.</li>
+          <li>Add a variable <code>Setpoint</code> to the Model folder and link a SpinBox to it.</li>
+          <li>Right-click <strong>Retentivity</strong> and select <strong>New → Retentivity storage</strong>.</li>
+          <li>In its Properties, next to <strong>Nodes</strong>, click <strong>+</strong> and link <code>Node1</code> to the Model folder.</li>
+          <li>Run the emulator, change <code>Setpoint</code>, then close and restart: the value is retained.</li>
+          <li>Set <strong>Delta observer enabled</strong> to <code>False</code> and repeat: the new change is not retained, and the last saved value comes back.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

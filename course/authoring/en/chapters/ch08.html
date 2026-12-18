@@ -1,0 +1,389 @@
+<section data-topic="ch08-t01" data-title="Dynamic Links Basics" data-kind="practice" data-objective="Dynamic Links Basics" data-sources="t1-legacy-m04 t1-links t1-link-edit">
+  <article class="slide" id="ch08-t01-s01">
+    <h2>Three ways to create a Dynamic Link</h2>
+    <p class="claim">A <strong>Dynamic Link</strong> is a connection between two nodes in the Information Model. It binds a source variable to a target property so that changes propagate automatically at runtime.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li><strong>Manual selection</strong> — open the Dynamic Link window on a property and browse to the desired variable.</li>
+          <li><strong>Drag &amp; drop onto a property</strong> — drag a variable from the Model and drop it directly onto the target property in the Properties panel.</li>
+          <li><strong>Drag &amp; drop onto a graphical object</strong> — drag a variable onto a widget on the canvas. Studio automatically picks the <em>most suitable property</em> using heuristics (e.g., a Boolean variable dropped on a Switch binds to <code>Checked</code>).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t01-s02">
+    <h2>Link types</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Type</th><th>Syntax example</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Absolute link</strong></td><td><code>ProjectName/<wbr>Model/<wbr>Variable1</code></td><td>Points directly to a variable by its full path in the Information Model. The Properties panel shows only its name, <code>Variable1</code>.</td></tr>
+            <tr><td><strong>Relative link to same object</strong></td><td><code>../Enabled</code></td><td>References another property of the <em>same</em> graphical object.</td></tr>
+            <tr><td><strong>Relative link to another object</strong></td><td><code>../../Switch1/<wbr>Checked</code></td><td>References a property of a <em>sibling or parent</em> object using a relative path.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Tip:</strong> Relative links make your widgets <strong>reusable</strong>. When you copy a widget that uses relative paths, the links still resolve correctly in the new location — no manual rewiring needed.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t01-s03">
+    <h2>Link direction</h2>
+    <p class="claim">The <strong>mode</strong> of a Dynamic Link sets its direction.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Mode</th><th>Direction</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Read</strong></td><td>From the source node to the property.</td></tr>
+            <tr><td><strong>Write</strong></td><td>From the property to the source node.</td></tr>
+            <tr><td><strong>Read/write</strong></td><td>In both directions. This is the default for the links created in Studio.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Where to change it:</strong> in the Dynamic Link window, open the <strong>Advanced</strong> tab and click the arrow icon between the blocks.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t01-s04">
+    <h2>Dynamic Link window</h2>
+    <p class="claim">In the <strong>Basic</strong> tab you select the source. These options appear according to the selected node and to the property:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Option</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Attribute</strong></td><td>The attribute of the node to use, for example <code>Value</code>, <code>BrowseName</code> or <code>DisplayName</code>.</td></tr>
+            <tr><td><strong>Format</strong></td><td>The format of the value. Only for text properties.</td></tr>
+            <tr><td><strong>Array index</strong></td><td>A single element of an array. Only for array variables.</td></tr>
+            <tr><td><strong>Bit index</strong></td><td>A single bit of the selected variable.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Tip:</strong> The <strong>Consistent Data Type</strong> filter disables the variables with an incompatible type.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t02" data-title="Dynamic Link Indicators" data-kind="practice" data-objective="Dynamic Link Indicators" data-sources="t1-legacy-m04 t1-link-edit t1-timeline">
+  <article class="slide" id="ch08-t02-s01">
+    <h2>Dynamic Link Indicators</h2>
+    <p class="claim">The IDE shows a visual indicator next to every dynamic-linked property. Three states exist:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>State</th><th>Appearance</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Valid</strong></td><td>Solid blue icon</td><td>The target variable is <strong>reachable</strong> in the current model. The link will work at runtime.</td></tr>
+            <tr><td><strong>Unresolved</strong></td><td>Blue icon with exclamation mark</td><td>The target is <strong>not reachable at DesignTime</strong> (e.g., it depends on an Alias that is only resolved at runtime). The link <em>can</em> still be valid at runtime.</td></tr>
+            <tr><td><strong>Broken</strong></td><td>Red icon with exclamation mark</td><td>The target variable <strong>does not exist</strong>. The link is most likely broken and should be fixed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> An <em>Unresolved</em> indicator is not necessarily an error — Alias-based links are very common and are expected to show this state at DesignTime.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t03" data-title="Indexing" data-kind="practice" data-objective="Indexing" data-sources="t1-legacy-m04 t1-historical-pdf t1-link-edit">
+  <article class="slide" id="ch08-t03-s01">
+    <h2>Example</h2>
+    <p class="claim">Variables in a Dynamic Link path can be <strong>indexed</strong> using the <code>{0}</code> placeholder. At runtime the placeholder is replaced with the actual value of a bound index variable, enabling dynamic switching between multiple data sources.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Suppose you have three variables: <code>Variable1</code>, <code>Variable2</code>, <code>Variable3</code>.</p>
+        <pre><code>Dynamic Link path:  Variable{0}
+Index {0}        :  Value of SpinBox1
+
+SpinBox = 1  →  Variable1
+SpinBox = 2  →  Variable2
+SpinBox = 3  →  Variable3</code></pre>
+        <p>Now changing the SpinBox to <strong>2</strong> makes the label display the value of <code>Variable2</code>; changing it to <strong>3</strong> switches to <code>Variable3</code>, and so on.</p>
+      </div>
+      <div class="note">
+        <p><strong>Tip:</strong> Indexing is a powerful way to build data-driven UIs — a single widget can display data from an arbitrary number of variables without duplication.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t03-s02">
+    <h2>Create an indexed link</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create a <strong>SpinBox</strong> and set its <strong>Minimum value</strong> to 1 and its <strong>Maximum value</strong> to 3.</li>
+          <li>On the target label's <code>Text</code> property, create a Dynamic Link pointing to <code>Variable1</code>.</li>
+          <li>Click the pencil icon of the link and replace <code>1</code> with <code>{0}</code>: the path now ends with <code>Variable{0}</code>.</li>
+          <li>Open the <strong>Advanced</strong> tab of the link and bind the <strong>{0}</strong> index to the SpinBox's <code>Value</code> property.</li>
+        </ol>
+      </div>
+      <div class="note warn">
+        <p><strong>⚠️ Refactoring limitation:</strong> Once a Dynamic Link path uses indexing (e.g. <code>Variable{0}</code>), FT Optix can no longer automatically refactor that link. If you move or rename a variable referenced by an indexed path, the IDE won't update it — you must fix it manually. Keep this in mind when reorganizing your Model.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t04" data-title="Converters" data-kind="practice" data-objective="Converters" data-sources="t1-legacy-m04 t1-historical-pdf t1-converters t1-formatter">
+  <article class="slide" id="ch08-t04-s01">
+    <h2>Engineering Unit and Linear</h2>
+    <p class="claim">Converters are configured via the <strong>Advanced</strong> tab of the Dynamic Link window. They transform the value between the source variable and the target property.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Engineering Unit Converter</h4>
+          <p>Performs a <strong>linear conversion</strong> defined by a Raw range (PLC side) and a Scaled range (HMI side). Ideal for analog signals that need unit scaling.</p>
+          <pre><code>Raw:    0 – 4095  (PLC ADC counts)
+Scaled: 0 – 100   (HMI percentage)</code></pre>
+        </div>
+        <div class="col">
+          <h4>Linear Converter</h4>
+          <p>Applies the classic equation <strong>y = mx + q</strong>. Specify the slope <code>m</code> and offset <code>q</code> to shift or scale any numeric value.</p>
+          <p>In Studio the two fields are called <strong>Slope</strong> (<code>m</code>) and <strong>Intercept</strong> (<code>q</code>).</p>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t04-s02">
+    <h2>Key-Value Converter</h2>
+    <p class="claim">Maps discrete input values to output values using a <strong>table of key-value pairs</strong>. Useful for converting numeric codes to display strings or colors.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Open the mapping table with the <strong>Configure icon</strong> next to the converter in the Advanced editor.</p>
+      </div>
+      <div class="note ok">
+        <p><strong>Good to know:</strong> The key-value table can be <strong>exported to CSV</strong> and <strong>imported back</strong> using a Template Library script — great for managing large mapping tables.</p>
+      </div>
+      <div class="note warn">
+        <p><strong>Two gotchas:</strong> (1) <strong>Ranges are not supported</strong> — you cannot enter <code>0-3</code> as a Key; every key must be a single discrete value. (2) The <strong>first row</strong> of the table acts as the <strong>"else" / default case</strong>: if the source value matches no key, the output of the first row is used.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t04-s03">
+    <h2>String Formatter</h2>
+    <p class="claim">Modifies the display format of a value. Supports formatting for:</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ul>
+          <li><strong>Numeric</strong> — decimal places, grouping separators</li>
+          <li><strong>Date/Time</strong> — predefined formats, e.g. <code>{0:g}</code> for the short date and time</li>
+          <li><strong>String</strong> — concatenation, padding</li>
+          <li><strong>SQL Query</strong> — parameterized query building</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t04-s04">
+    <h2>Expression Evaluator and Conditional</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Expression Evaluator</h4>
+          <p>Performs <strong>arithmetic and boolean calculations</strong> using one or more input values. Write expressions like <code>{0} * 2 + {1}</code> where each placeholder maps to a different source variable.</p>
+          <p>Placeholders can be either <strong>numbers</strong> <code>{0}</code>, <code>{1}</code>… or a <strong>named string</strong> <code>{#name}</code> — the named form makes long expressions easier to read. Each placeholder gets its own Dynamic Link field. Parentheses must be correctly opened/closed or the converter does not evaluate.</p>
+        </div>
+        <div class="col">
+          <h4>Conditional Converter</h4>
+          <p>Outputs one of <strong>two different values</strong> based on a boolean condition. For example: if <code>Alarm == true</code> write <em>red</em>, otherwise write <em>green</em>.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t05" data-title="Reusable Converters" data-kind="practice" data-objective="Reusable Converters" data-sources="t1-legacy-m04 t1-converters">
+  <article class="slide" id="ch08-t05-s01">
+    <h2>Reusable Converters</h2>
+    <p class="claim">When the same conversion logic is needed in multiple places, you can reuse converters instead of re-creating them each time.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Method</th><th>How it works</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Copy / Paste</strong></td><td>Open the <em>Complex Dynamic Link</em> on a property that already has a converter. Copy the converter, then paste it onto another property's Dynamic Link.</td></tr>
+            <tr><td><strong>Converter as a Type</strong></td><td>Create a Converter object inside the <strong>Converters</strong> node in the project tree. Once defined there, it is automatically listed in the <em>Advanced Dynamic Link</em> configuration dropdown for any property.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Tip:</strong> The "Converter as a Type" approach is preferred for large projects — it keeps conversion logic centralized, easy to maintain, and consistent across the entire application.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t06" data-title="Show References" data-kind="practice" data-objective="Show References" data-sources="t1-legacy-m04 t1-references">
+  <article class="slide" id="ch08-t06-s01">
+    <h2>Show References</h2>
+    <p class="claim">The <strong>Show References</strong> feature answers the question: <em>"Who refers to this object?"</em></p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Right-click any node in the project tree and select <strong>Show References</strong> to see a list of all objects that have a Dynamic Link or reference pointing to the selected node.</p>
+        <ul>
+          <li>Primarily used for <strong>Tags</strong> — quickly find which widgets display a given variable.</li>
+          <li>Also works for <strong>DataStores</strong>, <strong>Scripts</strong>, <strong>Types</strong>, and any other referenceable node.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Tip:</strong> Before renaming or deleting a variable, use Show References to verify nothing depends on it — this prevents breaking links.</p>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> Objects referenced in a NetLogic are not shown. Search for them in the code.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t07" data-title="Find Broken Dynamic Links" data-kind="practice" data-objective="Find Broken Dynamic Links" data-sources="t1-timeline t1-find-broken">
+  <article class="slide" id="ch08-t07-s01">
+    <h2>Find Broken Dynamic Links</h2>
+    <p class="claim">In the main toolbar, open the tools menu and select <strong>Find broken dynamic links</strong>. Studio checks the whole project and lists the results by kind:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Result</th><th>Icon</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Unresolved dynamic link</strong></td><td>Blue</td><td>The target is not reachable at design time. Links with an Alias or <code>{0}</code> can still work at runtime.</td></tr>
+            <tr><td><strong>Broken dynamic link</strong></td><td>Red</td><td>The target no longer exists or has been moved.</td></tr>
+            <tr><td><strong>Invalid dynamic link</strong></td><td>Red</td><td>The path of the link is not valid.</td></tr>
+            <tr><td><strong>Broken node pointer</strong></td><td>Red</td><td>A property points to a node that does not exist.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Tip:</strong> Select one of the results to navigate to the location of the issue. Use the buttons above the list to filter by kind.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t08" data-title="Structured Data" data-kind="practice" data-objective="Structured Data" data-sources="t1-timeline">
+  <article class="slide" id="ch08-t08-s01">
+    <h2>Structured Data</h2>
+    <p class="claim">Studio displays and edits the variables with a <strong>structured datatype</strong>, for example those imported from a PLC or an OPC UA Server.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Structured elements</h4>
+          <ul>
+            <li>Create a Dynamic Link to a structured value or to one of its elements.</li>
+            <li>Edit the values of the elements in the Properties panel.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Single link between structures</h4>
+          <ul>
+            <li>Connect two structured variables of the <strong>same datatype</strong> using a single Dynamic Link.</li>
+            <li>It works between a Model variable and an OPC UA variable or a structured tag (like UDTs).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <table>
+          <thead><tr><th>In the Model</th><th>Links to the tag <code>Tank1</code></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Object</strong> <code>MyTankObject</code></td><td>One for each element: <code>ValveInStatus</code>, <code>ValveInCmd</code>, <code>Level</code>, <code>SetPoint</code>…</td></tr>
+            <tr><td><strong>Structured variable</strong> <code>MyTankVariable</code></td><td>Only one, for the whole structure</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Advantage:</strong> Variables with structured values are <strong>more efficient</strong> compared to nested objects.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch08-t09" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m04 t1-historical-pdf">
+  <article class="slide" id="ch08-t09-s01">
+    <h2>Exercise 1 — Indexed Dynamic Link</h2>
+    <p class="claim">Display <code>Variable1</code> / <code>Variable2</code> / <code>Variable3</code> using a SpinBox as the index selector.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create three variables in the Model: <code>Variable1</code>, <code>Variable2</code>, <code>Variable3</code> (type <code>Int32</code>). Give each a different default value.</li>
+          <li>On a Screen, add a <strong>Label</strong> and a <strong>SpinBox</strong>.</li>
+          <li>Set the SpinBox <strong>Minimum value</strong> to <code>1</code> and <strong>Maximum value</strong> to <code>3</code>.</li>
+          <li>On the Label's <code>Text</code> property, create a Dynamic Link to <code>Variable1</code>. Then click the pencil icon and replace <code>1</code> with <code>{0}</code>.</li>
+          <li>In the <strong>Advanced</strong> tab of the Dynamic Link window, set the <strong>{0}</strong> index: select the <code>Value</code> of <code>SpinBox1</code>.</li>
+          <li>Run the project. Change the SpinBox value and verify the Label updates to show the matching variable's value.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t09-s02">
+    <h2>Exercise 2 — Key-Value Converter (Color)</h2>
+    <p class="claim">Change the background color of a rectangle based on a variable value.</p>
+    <div class="slide-body">
+      <div class="cols wide-first">
+        <div class="col">
+          <ol>
+            <li>Create a variable <code>MachineState</code> (type <code>Int32</code>).</li>
+            <li>Add a <strong>Rectangle</strong> to your Screen.</li>
+            <li>On the Rectangle's <code>FillColor</code> property, create a Dynamic Link to <code>MachineState</code>.</li>
+            <li>Open the <strong>Advanced</strong> tab and add a <strong>Key-Value Converter</strong>.</li>
+            <li>Define the mapping in the table.</li>
+            <li>Run the project and change <code>MachineState</code> to verify the rectangle changes color.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <table>
+            <thead><tr><th>Key</th><th>Value (Color)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>Gray (Idle)</td></tr>
+              <tr><td>1</td><td>Green (Running)</td></tr>
+              <tr><td>2</td><td>Yellow (Warning)</td></tr>
+              <tr><td>3</td><td>Red (Fault)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t09-s03">
+    <h2>Exercise 3 — Key-Value Converter (String)</h2>
+    <p class="claim">Change a label's text based on the same <code>MachineState</code> variable.</p>
+    <div class="slide-body">
+      <div class="cols wide-first">
+        <div class="col">
+          <ol>
+            <li>Add a <strong>Label</strong> next to the Rectangle from Exercise 2.</li>
+            <li>On the Label's <code>Text</code> property, create a Dynamic Link to <code>MachineState</code>.</li>
+            <li>Open the <strong>Advanced</strong> tab and add a <strong>Key-Value Converter</strong>.</li>
+            <li>Define the mapping in the table.</li>
+            <li>Run and verify the label displays the correct state name.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <table>
+            <thead><tr><th>Key</th><th>Value (String)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>Idle</td></tr>
+              <tr><td>1</td><td>Running</td></tr>
+              <tr><td>2</td><td>Warning</td></tr>
+              <tr><td>3</td><td>Fault</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch08-t09-s04">
+    <h2>Exercise 4 — Linear Converter (Scaled Value)</h2>
+    <p class="claim">Display a scaled value from a PLC analog input.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create a variable <code>RawAnalog</code> (type <code>Int32</code>) representing a PLC ADC count (range 0–4095).</li>
+          <li>Add a <strong>Label</strong> to your Screen.</li>
+          <li>On the Label's <code>Text</code> property, create a Dynamic Link to <code>RawAnalog</code>.</li>
+          <li>Open the <strong>Advanced</strong> tab and add a <strong>Linear Converter</strong>.</li>
+          <li>Set <strong>Slope</strong> (m) = <code>0.02442</code> and <strong>Intercept</strong> (q) = <code>0</code> so that 4095 maps to ≈ 100.</li>
+          <li>Run the project. Set <code>RawAnalog</code> to different values and verify the Label shows the scaled result (e.g., 2048 → ≈ 50).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

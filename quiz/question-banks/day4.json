@@ -1,0 +1,255 @@
+{
+  "title": "Day 4 — NetLogic, Recipes & Deployment",
+  "description": "C# NetLogic development, recipe management, alarms, deployment targets",
+  "questions": [
+    {
+      "type": "single-choice",
+      "question": "What programming language is used for NetLogics in FT Optix?",
+      "options": [
+        "Python",
+        "C#",
+        "JavaScript",
+        "Structured Text (IEC 61131-3)"
+      ],
+      "answer": 1,
+      "explanation": "NetLogics in FT Optix are written in C# (.NET), giving developers access to the full .NET ecosystem."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the difference between a DesignTime NetLogic and a Runtime NetLogic?",
+      "options": [
+        "DesignTime runs only in the IDE to modify the project; Runtime runs on the target device",
+        "DesignTime is for UI logic; Runtime is for data logic",
+        "There is no difference — they are the same",
+        "DesignTime is deprecated in favor of Runtime"
+      ],
+      "answer": 0,
+      "explanation": "DesignTime NetLogics execute in the IDE to automate project editing (code generation, bulk changes). Runtime NetLogics execute on the target during application runtime."
+    },
+    {
+      "type": "true-false",
+      "question": "A Runtime NetLogic can access and modify variables in the FT Optix information model.",
+      "answer": true,
+      "explanation": "Runtime NetLogics use the FT Optix API (LogicObject, IUAVariable, etc.) to read/write any node in the information model."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which base class must a Runtime NetLogic inherit from?",
+      "options": [
+        "System.Object",
+        "BaseNetLogic",
+        "RuntimeLogic",
+        "NetLogicBase"
+      ],
+      "answer": 1,
+      "explanation": "All Runtime NetLogics must inherit from BaseNetLogic, which provides access to project nodes, owner, and lifecycle methods."
+    },
+    {
+      "type": "multi-choice",
+      "question": "Which lifecycle methods are available in a Runtime NetLogic? (Select all that apply)",
+      "options": [
+        "Start()",
+        "Stop()",
+        "Update()",
+        "Initialize()"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Runtime NetLogics have Start() (called when the logic starts) and Stop() (called when it stops). Update() and Initialize() don't exist in the FT Optix NetLogic lifecycle."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is a Recipe in FT Optix?",
+      "options": [
+        "A cooking instruction file",
+        "A set of variable values (parameters) that can be saved, loaded, and applied to the process",
+        "A type of alarm",
+        "A communication protocol"
+      ],
+      "answer": 1,
+      "explanation": "Recipes in FT Optix store sets of process parameters (variable values) that can be saved to a store and loaded/applied to the running process."
+    },
+    {
+      "type": "true-false",
+      "question": "FT Optix recipes can be stored in an embedded SQLite database.",
+      "answer": true,
+      "explanation": "FT Optix supports multiple recipe storage backends including embedded SQLite, external SQL databases, and CSV files."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which deployment target is NOT supported by FT Optix Runtime?",
+      "options": [
+        "Windows x64",
+        "Linux x64",
+        "Linux ARM",
+        "macOS"
+      ],
+      "answer": 3,
+      "explanation": "FT Optix Runtime supports Windows x64, Linux x64, and Linux ARM. macOS is not a supported deployment target."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the purpose of the 'Emulator' in FT Optix?",
+      "options": [
+        "To emulate a PLC for testing without hardware",
+        "To run the project locally on the development PC for testing",
+        "To simulate network traffic",
+        "To convert projects to other HMI formats"
+      ],
+      "answer": 1,
+      "explanation": "The Emulator runs the FT Optix project locally on the development PC, allowing testing of the full application without deploying to target hardware."
+    },
+    {
+      "type": "multi-choice",
+      "question": "Which alarm severity levels are available in FT Optix? (Select all that apply)",
+      "options": [
+        "Info",
+        "Warning",
+        "Error",
+        "Critical",
+        "Fatal"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "FT Optix alarm severities include Info, Warning, Error, and Critical. 'Fatal' is not a standard severity level in FT Optix."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the purpose of the LogicObject.Owner property in a Runtime NetLogic?",
+      "options": [
+        "Returns the parent folder of the NetLogic file",
+        "Returns the node that owns the NetLogic instance in the information model",
+        "Returns the current logged-in user",
+        "Returns the main window object"
+      ],
+      "answer": 1,
+      "explanation": "Owner returns the node to which the NetLogic is attached in the information model tree, enabling relative path navigation."
+    },
+    {
+      "type": "multi-choice",
+      "question": "Which recipe operations are available in FT Optix? (Select all that apply)",
+      "options": [
+        "Store to Device (apply recipe to PLC)",
+        "Load from Device (read current values into recipe)",
+        "Save (store recipe to database)",
+        "Export to CSV",
+        "Compile recipe to binary"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "FT Optix supports Store to Device, Load from Device, Save to database, and Export to CSV. There is no binary compilation step."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which object type represents a recipe schema (the structure of recipe variables)?",
+      "options": [
+        "RecipeDefinition",
+        "RecipeSchema",
+        "RecipeType",
+        "RecipeTemplate"
+      ],
+      "answer": 2,
+      "explanation": "RecipeType defines the schema (structure) of a recipe — which variables it contains and their data types."
+    },
+    {
+      "type": "true-false",
+      "question": "In FT Optix, alarms can be configured to require acknowledgment before they clear.",
+      "answer": true,
+      "explanation": "Alarm objects can be configured with AcknowledgeRequired=true, meaning the alarm stays active until explicitly acknowledged by an operator."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the purpose of the FT Optix Update Server?",
+      "options": [
+        "To update the IDE to the latest version",
+        "To deploy and update runtime applications on target devices remotely",
+        "To synchronize Git repositories",
+        "To update PLC firmware"
+      ],
+      "answer": 1,
+      "explanation": "The Update Server (also called Transfer Tool) deploys and updates FT Optix runtime applications to target devices over the network."
+    },
+    {
+      "type": "multi-choice",
+      "question": "Which user authentication methods are supported in FT Optix? (Select all that apply)",
+      "options": [
+        "Internal user database",
+        "Active Directory / LDAP",
+        "SAML / OAuth",
+        "Biometric fingerprint",
+        "Certificate-based login"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "FT Optix supports internal user databases and Active Directory/LDAP for authentication. SAML/OAuth and biometric are not built-in."
+    },
+    {
+      "type": "single-choice",
+      "question": "What happens when you deploy a project to a Linux ARM target?",
+      "options": [
+        "The project is cross-compiled in the IDE and transferred as a binary package",
+        "The YAML files are transferred and interpreted by the Linux runtime",
+        "Only NetLogic DLLs are transferred",
+        "The project must be rewritten in Python"
+      ],
+      "answer": 0,
+      "explanation": "The IDE compiles the project for the target architecture and transfers the deployment package, which the runtime then executes."
+    },
+    {
+      "type": "true-false",
+      "question": "FT Optix supports running multiple runtime instances on the same device with different projects.",
+      "answer": true,
+      "explanation": "Multiple runtime instances can coexist on the same device, each running a different project on different ports."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the role of the Audit Trail in FT Optix?",
+      "options": [
+        "Logging system errors only",
+        "Recording all user actions and variable changes for compliance (21 CFR Part 11)",
+        "Tracking network traffic",
+        "Monitoring PLC cycle times"
+      ],
+      "answer": 1,
+      "explanation": "Audit Trail records user interactions and variable value changes, essential for 21 CFR Part 11 compliance in regulated industries."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which licensing model does FT Optix use?",
+      "options": [
+        "Perpetual license per device",
+        "Token-based subscription (entitlements)",
+        "Free open-source",
+        "Per-user annual license"
+      ],
+      "answer": 1,
+      "explanation": "FT Optix uses a token-based licensing model where features consume tokens from an entitlement pool managed via FactoryTalk Hub."
+    },
+    {
+      "type": "single-choice",
+      "question": "BONUS: You completed the entire 4-day FT Optix training! What is your graduation ceremony in Prague?",
+      "options": [
+        "Deploy a recipe to a PLC from the top of Prague Castle",
+        "Name your first Optix project after a Czech beer brand",
+        "Add the trainer on LinkedIn and send memes about YAML indentation",
+        "Return home and immediately refactor every project you ever built",
+        "All of the above (you are now an Optix master!)"
+      ],
+      "answer": 4,
+      "explanation": "You did it! 4 days of intensive training completed. You are now equipped to build amazing HMI applications. Go forth and create! Dekuji a na shledanou!",
+      "bonus": true
+    }
+  ]
+}

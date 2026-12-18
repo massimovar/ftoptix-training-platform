@@ -1,0 +1,290 @@
+<section data-topic="ch02-t01" data-title="Procedura guidata Nuovo progetto" data-kind="practice" data-objective="Procedura guidata Nuovo progetto" data-sources="t1-legacy-m01">
+  <article class="slide" id="ch02-t01-s01">
+    <h2>Procedura guidata Nuovo progetto</h2>
+    <p class="claim">Quando crei un nuovo progetto configuri le seguenti impostazioni:</p>
+    <div class="slide-body roomy">
+      <table>
+        <thead><tr><th>Impostazione</th><th>Descrizione</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>Il nome del progetto (usato come nome della cartella su disco)</td></tr>
+          <tr><td><strong>Location</strong></td><td>Percorso del file system in cui verrà creata la cartella del progetto</td></tr>
+          <tr><td><strong>Use version control (GIT)</strong></td><td>Abilita l'integrazione con Git per la collaborazione e la cronologia delle modifiche (richiede la licenza PRO)</td></tr>
+          <tr><td><strong>Encrypt secrets</strong></td><td>Cifra i dati sensibili con una chiave privata di FactoryTalk Hub</td></tr>
+          <tr><td><strong>Default screen resolution</strong></td><td>Imposta la risoluzione di progettazione iniziale delle schermate dell'interfaccia</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="slide" id="ch02-t01-s02">
+    <h2>Template di progetto</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>📋 Default <span class="badge ok">CONSIGLIATO</span></h4>
+          <p>Progetto preconfigurato con le cartelle più comuni e una schermata iniziale. La scelta migliore per la maggior parte dei progetti.</p>
+        </div>
+        <div class="col">
+          <h4>📱 OptixPanel</h4>
+          <p>Include widget e layout dedicati, ottimizzati per i dispositivi hardware OptixPanel.</p>
+        </div>
+        <div class="col">
+          <h4>📄 Blank</h4>
+          <p>Progetto vuoto, senza contenuti predefiniti. <strong>Solo in modalità avanzata</strong> — per sviluppatori esperti che vogliono il controllo completo.</p>
+        </div>
+      </div>
+      <div class="note ok">
+        <p><strong>Importante</strong><br>
+        La scelta del template <strong>NON</strong> limita le possibilità di distribuzione. Qualsiasi template può essere distribuito su qualsiasi target supportato (iPC, OptixPanel, dispositivo Linux).</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch02-t02" data-title="Panoramica dell'ambiente di sviluppo" data-kind="practice" data-objective="Panoramica dell'ambiente di sviluppo" data-sources="t1-legacy-m01">
+  <article class="slide" id="ch02-t02-s01">
+    <h2>Panoramica dell'ambiente di sviluppo</h2>
+    <p class="claim">L'IDE di FactoryTalk Optix Studio è organizzato in <strong>6 aree principali</strong>:</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>🧙 Wizards</h4>
+          <p>Procedure guidate che ti aiutano a impostare rapidamente le configurazioni più comuni (driver di comunicazione, allarmi, data logger, ecc.).</p>
+        </div>
+        <div class="col">
+          <h4>🔧 Main Toolbar</h4>
+          <p>Barra dei comandi centrale con strumenti di collaborazione, ricerca, opzioni di distribuzione e impostazioni del progetto.</p>
+        </div>
+        <div class="col">
+          <h4>📂 Project View Panel</h4>
+          <p>Vista ad albero di tutti i nodi del progetto — il modo principale per esplorare e gestire la struttura del tuo progetto.</p>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <h4>🗂 Types View Panel</h4>
+          <p>Catalogo di tutti i tipi nativi e personalizzati che possono essere istanziati nel progetto tramite drag &amp; drop.</p>
+        </div>
+        <div class="col">
+          <h4>⚙ Properties Panel</h4>
+          <p>Mostra e permette di modificare tutte le proprietà del nodo o dei nodi selezionati.</p>
+        </div>
+        <div class="col">
+          <h4>⚡ Events Panel</h4>
+          <p>Configura le azioni guidate da eventi (comandi e metodi) per l'oggetto selezionato.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch02-t03" data-title="Main Toolbar" data-kind="practice" data-objective="Main Toolbar" data-sources="t1-legacy-m01">
+  <article class="slide" id="ch02-t03-s01">
+    <h2>Main Toolbar</h2>
+    <p class="claim">La Main Toolbar offre un accesso rapido alle funzioni essenziali di Studio:</p>
+    <div class="slide-body roomy">
+      <table class="compact">
+        <thead><tr><th>Area</th><th>Funzioni</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Collaboration</strong></td><td>Save &amp; Commit, Push, Pull, History (controllo di versione basato su Git)</td></tr>
+          <tr><td><strong>Undo / Redo</strong></td><td>Annulla e ripristina standard per le modifiche al progetto</td></tr>
+          <tr><td><strong>Global Search</strong></td><td>Cerca nelle NetLogic, nell'albero del progetto e nei valori. Supporta le RegEx (sintassi POSIX) e trova e sostituisci</td></tr>
+          <tr><td><strong>Project Files</strong></td><td>Accesso rapido alla cartella ProjectFiles (immagini, font, documenti)</td></tr>
+          <tr><td><strong>Open template library</strong></td><td>Apre la finestra <strong>Library</strong>. Le librerie personalizzate sono salvate in <code>%UserProfile%\Documents\Rockwell Automation\FactoryTalk Optix\Libraries</code></td></tr>
+          <tr><td><strong>Open .NET Solution</strong></td><td>Apre la cartella NetSolution che contiene tutti gli script C# NetLogic</td></tr>
+          <tr><td><strong>Wizards</strong></td><td>Accesso a tutte le procedure guidate di configurazione</td></tr>
+          <tr><td><strong>Deploy</strong></td><td>Distribuisci sull'<strong>Emulator</strong> (test in locale) o <strong>trasferisci sul dispositivo</strong> target</td></tr>
+          <tr><td><strong>Studio Options</strong></td><td>Preferenze e impostazioni globali di Studio</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Global Search – Dettagli</summary>
+        <ul>
+          <li>Cerca nel <strong>codice NetLogic</strong>, nell'<strong>albero del progetto</strong> e nei <strong>valori delle proprietà</strong></li>
+          <li>Supporta le <strong>espressioni regolari</strong> con sintassi POSIX</li>
+          <li>Include la funzione <strong>Trova e sostituisci</strong> per le modifiche in blocco</li>
+        </ul>
+      </details>
+    </div>
+  </article>
+</section>
+<section data-topic="ch02-t04" data-title="Project View" data-kind="practice" data-objective="Project View" data-sources="t1-legacy-m01">
+  <article class="slide" id="ch02-t04-s01">
+    <h2>Project View</h2>
+    <p class="claim">La Project View mostra l'architettura ad albero del tuo progetto con tutte le cartelle e i nodi. È lo strumento principale di navigazione per gestire la struttura del progetto.</p>
+    <div class="slide-body roomy">
+      <div class="cols wide-first">
+        <div class="col">
+          <h3>Funzionalità</h3>
+          <ul>
+            <li><strong>Comandi contestuali</strong> — fai clic con il tasto destro su un nodo per vedere le azioni disponibili</li>
+            <li><strong>Selezioni multiple</strong> — seleziona più nodi per applicare operazioni in blocco</li>
+            <li><strong>Drag &amp; Drop</strong> — sposta i nodi tra le cartelle</li>
+            <li><strong>Copia / Incolla</strong> — duplica i nodi nella stessa cartella o in cartelle diverse</li>
+            <li><strong>Ricerca e filtro</strong> — individua rapidamente i nodi per nome</li>
+            <li><strong>Detach</strong> — sgancia il pannello per lavorare con più monitor</li>
+          </ul>
+        </div>
+        <div class="stack">
+          <div class="note warn">
+            <p><strong>Attenzione</strong><br>
+            <strong>Non</strong> spostare né rinominare le cartelle predefinite del progetto. Farlo può compromettere la struttura del progetto e causare comportamenti imprevisti.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch02-t05" data-title="Types View" data-kind="practice" data-objective="Types View" data-sources="t1-legacy-m01">
+  <article class="slide" id="ch02-t05-s01">
+    <h2>Types View</h2>
+    <p class="claim">La Types View è una raccolta di <strong>tipi nativi</strong> raggruppati per scopo, più un archivio per i tuoi <strong>tipi personalizzati</strong>.</p>
+    <div class="slide-body">
+      <div class="stack">
+        <h3>Gruppi di tipi nativi</h3>
+        <div class="cols">
+          <div class="col">
+            <h4>🎨 Basic User Control</h4>
+            <p>Tipi orientati all'interfaccia: pulsanti, etichette, caselle di testo, immagini, grafici e altri controlli visivi usati per costruire le schermate.</p>
+          </div>
+          <div class="col">
+            <h4>📦 Optix Types</h4>
+            <p>Oggetti non visivi usati nelle cartelle del progetto: variabili, cartelle, data logger, allarmi, driver di comunicazione, ecc.</p>
+          </div>
+          <div class="col">
+            <h4>🔗 Companion Specifications</h4>
+            <p>Companion specification OPC-UA standard di settore: <strong>PackML</strong>, <strong>DI</strong> (Devices Integration), <strong>Machinery</strong>, <strong>Weihenstephan</strong>, <strong>PADIM</strong>, <strong>TMC</strong> (Tobacco Machinery Communication).</p>
+          </div>
+        </div>
+      </div>
+      <p>Gli oggetti della Types View si aggiungono al progetto tramite <strong>drag &amp; drop</strong>. Anche i tipi personalizzati che crei compaiono qui e possono essere riutilizzati in tutto il progetto.</p>
+    </div>
+  </article>
+</section>
+<section data-topic="ch02-t06" data-title="Properties Panel" data-kind="practice" data-objective="Properties Panel" data-sources="t1-legacy-m01">
+  <article class="slide" id="ch02-t06-s01">
+    <h2>Properties Panel</h2>
+    <p class="claim">Il Properties Panel mostra tutte le proprietà del nodo selezionato — che sia un Project, una Resource o un Object.</p>
+    <div class="slide-body roomy">
+      <div class="cols wide-first">
+        <div class="stack">
+          <h3>Metodi di modifica</h3>
+          <table>
+            <thead><tr><th>Metodo</th><th>Descrizione</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Digitazione diretta</strong></td><td>Fai clic sul campo del valore e digita il nuovo valore</td></tr>
+              <tr><td><strong>Icona della matita</strong></td><td>Apre un editor esteso per i valori complessi</td></tr>
+              <tr><td><strong>Menu a discesa</strong></td><td>Scegli da un elenco predefinito di opzioni</td></tr>
+              <tr><td><strong>Icona DynamicLink</strong></td><td>Crea un collegamento dinamico a un'altra variabile o espressione</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="stack">
+          <div class="note">
+            <p><strong>Suggerimento</strong><br>
+            Puoi selezionare <strong>più nodi</strong> e modificare una proprietà in comune — la modifica viene applicata a tutti i nodi selezionati in una volta sola.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch02-t07" data-title="Events Panel" data-kind="practice" data-objective="Events Panel" data-sources="t1-legacy-m01">
+  <article class="slide" id="ch02-t07-s01">
+    <h2>Events Panel</h2>
+    <p class="claim">L'Events Panel ti permette di configurare <strong>Commands</strong> o <strong>Methods</strong> che vengono eseguiti quando l'oggetto selezionato genera un evento.</p>
+    <div class="slide-body roomy">
+      <div class="cols wide-first">
+        <div class="col">
+          <ul>
+            <li>Ogni tipo di oggetto espone <strong>eventi diversi</strong> (ad es. un Button ha <em>MouseClick</em>, un Timer ha <em>Triggered</em>)</li>
+            <li>I <strong>Commands</strong> sono azioni predefinite (ad es. Set variable value, Open dialog)</li>
+            <li>I <strong>Methods</strong> sono esposti dagli oggetti (ad es. Refresh di una Data grid) o scritti in C# in un NetLogic</li>
+          </ul>
+        </div>
+        <div class="stack">
+          <div class="note">
+            <p><strong>Concetto chiave</strong><br>
+            Oggetti diversi hanno a disposizione eventi diversi. Dopo aver selezionato un oggetto, controlla sempre l'Events Panel per vedere che cosa puoi configurare.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch02-t08" data-title="WebIDE" data-kind="practice" data-objective="WebIDE" data-sources="t1-legacy-m01">
+  <article class="slide" id="ch02-t08-s01">
+    <h2>WebIDE</h2>
+    <p class="claim">La WebIDE ti permette di progettare i progetti FactoryTalk Optix direttamente nel browser, senza installare Studio in locale.</p>
+    <div class="slide-body roomy">
+      <div class="cols">
+        <div class="col">
+          <h3>Per iniziare</h3>
+          <ol>
+            <li>Accedi a <strong>FactoryTalk Hub</strong></li>
+            <li>Fai clic sul riquadro <strong>FactoryTalk Optix</strong></li>
+            <li>Seleziona la <strong>versione della build</strong> desiderata</li>
+          </ol>
+        </div>
+        <div class="col">
+          <h3>Limitazioni note</h3>
+          <details>
+            <summary>Limitazioni della WebIDE</summary>
+            <ul>
+              <li>Nessuna <strong>modifica delle NetLogic</strong> (il codice C# va modificato nell'IDE desktop)</li>
+              <li>Nessuno <strong>strumento di disegno</strong> — linee, polilinee ed ellissi non sono disponibili</li>
+              <li>Nessuna <strong>modifica alle traduzioni</strong></li>
+              <li>Nessun <strong>font personalizzato</strong></li>
+            </ul>
+          </details>
+          <details>
+            <summary>Limitazioni dell'Emulator (WebIDE)</summary>
+            <ul>
+              <li>Nessuna <strong>animazione</strong></li>
+              <li>Nessun widget <strong>WebBrowser</strong></li>
+              <li>Nessun <strong>PDFViewer</strong></li>
+              <li>Nessun widget <strong>Video control</strong></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch02-t09" data-title="Help e AI" data-kind="practice" data-objective="Help e AI" data-sources="t1-help t1-ai-use">
+  <article class="slide" id="ch02-t09-s01">
+    <h2>Help e AI</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="cols">
+        <div class="col">
+          <h4>Help online</h4>
+          <p>Sempre aggiornato all'ultima versione di FactoryTalk Optix: <a href="https://www.rockwellautomation.com/en-us/docs/factorytalk-optix/current/contents-ditamap.html" target="_blank" rel="noopener">help online di FactoryTalk Optix</a>.</p>
+        </div>
+        <div class="col">
+          <h4>Help dell'IDE</h4>
+          <p>Raggiungibile dall'icona <strong>?</strong> della toolbar, oppure selezionando una proprietà di un nodo e premendo <strong>F1</strong>.</p>
+        </div>
+        <div class="col">
+          <h4>AI Assistant</h4>
+          <p>Ti aiuta nello sviluppo con suggerimenti utili. Per ora non modifica direttamente il progetto. <strong>Serve la licenza FactoryTalk Optix Studio PRO.</strong></p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch02-t10" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m01">
+  <article class="slide" id="ch02-t10-s01">
+    <h2>🛠 Esplora l'IDE</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li><strong>Crea un nuovo progetto</strong> con il template Default e una risoluzione adatta al tuo schermo</li>
+          <li>Esplora la <strong>Project View</strong> — espandi tutte le cartelle predefinite e osserva i nodi già presenti</li>
+          <li>Apri la <strong>Types View</strong> — sfoglia i gruppi Basic User Control, Optix Types e Companion Specifications</li>
+          <li>Seleziona un nodo qualsiasi e osserva il <strong>Properties Panel</strong> — prova a modificare una proprietà con ciascun metodo (digitazione diretta, icona della matita, menu a discesa)</li>
+          <li>Usa <strong>Global Search</strong> per trovare elementi per nome o per valore in tutto il progetto</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

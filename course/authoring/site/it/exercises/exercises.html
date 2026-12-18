@@ -1,0 +1,554 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Esercizi post-formazione | FT Optix Training</title><script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/report.css"/><link rel="stylesheet" href="../../assets/training.css"/><style>.dot-green{color:green}.dot-red{color:red}.dot-gray{color:gray}</style></head><body>
+<div class="page">
+<nav class="sidebar">
+  <div class="logo">FT <span>Optix</span> Training</div>
+  <a href="../index.html">← Home</a>
+  <a href="../../exercises/exercises.html" hreflang="en" lang="en">English</a>
+  <h2>Esercizi</h2>
+  <a href="#intro">Introduzione</a>
+  <a href="#ex1">Es. 1 – Dashboard</a>
+  <a href="#ex2">Es. 2 – Sistema di allarmi</a>
+  <a href="#ex3">Es. 3 – Gestione ricette</a>
+  <a href="#ex4">Es. 4 – Multilingua</a>
+  <a href="#ex5">Es. 5 – Gateway OPC-UA</a>
+  <a href="#ex6">Es. 6 – Logger REST</a>
+  <a href="#ex7">Es. 7 – Audit delle prestazioni</a>
+  <a href="#ex8">Es. 8 – Integrazione completa</a>
+  <a href="#tips">Suggerimenti e risorse</a>
+</nav>
+<main class="main">
+
+<div class="breadcrumb"><a href="../index.html">Home</a> <span>›</span> Esercizi post-formazione</div>
+<h1>Esercizi post-formazione <span class="badge mid">in autonomia</span></h1>
+<p class="lead">8 esercizi di integrazione per consolidare quanto appreso durante la settimana di formazione. Svolgili in autonomia: ogni esercizio combina competenze di più moduli e ti porta passo dopo passo verso un'applicazione pronta per la produzione.</p>
+
+<!-- ──────────────────── Introduction ─────────────────────────────────── -->
+<section id="intro">
+<h2>Come usare questa pagina</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>🎯 Obiettivo</h4>
+    <p>Questi esercizi sono <strong>più completi</strong> delle attività pratiche dei singoli moduli. Ognuno simula un compito reale che potresti affrontare in un progetto per un cliente e combina le competenze di 3–5 moduli.</p>
+  </div>
+  <div class="card">
+    <h4>⏱ Tempo</h4>
+    <p>Ogni esercizio richiede <strong>30–90 minuti</strong> a seconda della complessità. Svolgili in ordine: gli esercizi successivi si basano sui concetti (non sui file) di quelli precedenti.</p>
+  </div>
+</div>
+
+<h3>Legenda della difficoltà</h3>
+<table>
+  <thead><tr><th>Livello</th><th>Moduli coinvolti</th><th>Tempo previsto</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge base">base</span></td><td>2–3 moduli</td><td>30–45 min</td></tr>
+    <tr><td><span class="badge mid">intermedio</span></td><td>3–5 moduli</td><td>45–60 min</td></tr>
+    <tr><td><span class="badge adv">avanzato</span></td><td>5+ moduli</td><td>60–90 min</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Prerequisito:</strong> crea un NUOVO progetto per questi esercizi (chiamalo <code>PostTraining_YourName</code>). Usa il template <strong>Default</strong> con una risoluzione adatta al tuo dispositivo target.
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     EXERCISE 1 — Motor Dashboard
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="ex1">
+<h2>Esercizio 1 — Dashboard di stato dei motori <span class="badge base">base</span></h2>
+<p><strong>Moduli:</strong> M02 Driver di comunicazione · M03 UI · M04 Collegamenti dinamici · M05 OOP</p>
+
+<h3>Scenario</h3>
+<p>Devi realizzare una dashboard che mostri lo stato di <strong>4 motori identici</strong>. Ogni motore ha: Speed (INT), Temperature (REAL), Running (BOOL), Fault (BOOL).</p>
+
+<h3>Requisiti</h3>
+<ol>
+  <li><strong>Crea un MotorType</strong> nella cartella Model con 4 variabili: <code>Speed</code>, <code>Temperature</code>, <code>Running</code>, <code>Fault</code>.</li>
+  <li>Crea <strong>4 istanze</strong> di MotorType: <code>Motor1</code> … <code>Motor4</code>.</li>
+  <li><strong>Progetta un MotorWidget</strong> (tipo UI personalizzato) che mostri:
+    <ul>
+      <li>Un cerchio colorato: <span class="dot-green">●</span> verde = in marcia, <span class="dot-red">●</span> rosso = in guasto, <span class="dot-gray">●</span> grigio = fermo</li>
+      <li>La velocità come Label con unità di misura "RPM"</li>
+      <li>La temperatura come indicatore lineare (intervallo 0–120 °C)</li>
+    </ul>
+  </li>
+  <li>Usa un <strong>Alias</strong> nel MotorWidget, in modo da poterlo collegare a qualsiasi istanza di MotorType.</li>
+  <li>Posiziona 4 MotorWidget nella schermata principale con un <strong>layout a griglia 2×2</strong>, ognuno puntato a un motore diverso.</li>
+  <li>Aggiungi un <strong>NavigationPanel</strong> con almeno 2 schermate: "Dashboard" e "About".</li>
+</ol>
+
+<h3>Checklist di verifica</h3>
+<ul>
+  <li>☐ Impostando <code>Motor1.Running</code> a TRUE, il widget 1 diventa verde.</li>
+  <li>☐ Tutti e 4 i widget si aggiornano in modo indipendente.</li>
+  <li>☐ Modificando il tipo MotorWidget si aggiornano contemporaneamente tutte e 4 le istanze.</li>
+  <li>☐ Il layout si adatta quando ridimensioni la finestra.</li>
+</ul>
+
+<div class="callout ok">
+  <strong>Bonus:</strong> aggiungi una Label contatore "Totale in marcia" che mostri quanti motori sono attualmente accesi (usa un convertitore Expression: <code>{Motor1.Running} + {Motor2.Running} + …</code>).
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     EXERCISE 2 — Alarm System
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="ex2">
+<h2>Esercizio 2 — Sistema di allarmi completo <span class="badge base">base</span></h2>
+<p><strong>Moduli:</strong> M07 Dati · M08 Allarmi · M06 Eventi</p>
+
+<h3>Scenario</h3>
+<p>Implementa il ciclo di vita completo degli allarmi per i motori dell'Esercizio 1: dal rilevamento al riconoscimento, fino alla consultazione dello storico.</p>
+
+<h3>Requisiti</h3>
+<ol>
+  <li><strong>Crea un Digital Alarm</strong> sulla variabile <code>Fault</code> di ogni motore.</li>
+  <li><strong>Crea un Level Alarm</strong> su <code>Temperature</code>:
+    <ul>
+      <li>HighHigh = 100 °C (Severity 900)</li>
+      <li>High = 80 °C (Severity 600)</li>
+      <li>Low = 5 °C (Severity 300)</li>
+    </ul>
+  </li>
+  <li>Aggiungi un <strong>EventLogger</strong> collegato a uno store di tipo <strong>Embedded Database</strong>.</li>
+  <li>Posiziona un widget <strong>AlarmGrid</strong> in una nuova schermata "Alarms" che mostri gli allarmi attivi.</li>
+  <li>Aggiungi un pulsante <strong>Acknowledge</strong> che riconosca l'allarme selezionato.</li>
+  <li>Crea una seconda schermata "Alarm History" con un <strong>DataGrid</strong> che interroghi il database per recuperare gli allarmi passati (ultime 24 h).</li>
+</ol>
+
+<h3>Checklist di verifica</h3>
+<ul>
+  <li>☐ Impostando Temperature a 85 si attiva l'allarme High → che compare nella griglia.</li>
+  <li>☐ Quando l'allarme non è più attivo, Acknowledge e Confirm lo tolgono dalla griglia (resta nello storico).</li>
+  <li>☐ La schermata dello storico mostra i record con timestamp.</li>
+  <li>☐ Impostando Fault=TRUE si attiva l'allarme digitale con il nome del motore corretto.</li>
+</ul>
+
+<div class="callout ok">
+  <strong>Bonus:</strong> aggiungi un'animazione lampeggiante al MotorWidget quando il relativo allarme è attivo (usa un Timer e un evento per commutare l'opacità).
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     EXERCISE 3 — Recipe Manager
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="ex3">
+<h2>Esercizio 3 — Gestione ricette <span class="badge mid">intermedio</span></h2>
+<p><strong>Moduli:</strong> M08 Ricette · M07 Dati · M04 Collegamenti dinamici · M06 Eventi</p>
+
+<h3>Scenario</h3>
+<p>Realizza un sistema di ricette che permetta all'operatore di selezionare un "profilo di produzione" e di applicare i setpoint di velocità dei motori con un solo clic.</p>
+
+<h3>Requisiti</h3>
+<ol>
+  <li>Crea un <strong>Recipe Schema</strong> chiamato <code>MotorProfile</code> con i campi:
+    <ul>
+      <li><code>Motor1_Speed_SP</code> (INT)</li>
+      <li><code>Motor2_Speed_SP</code> (INT)</li>
+      <li><code>Motor3_Speed_SP</code> (INT)</li>
+      <li><code>Motor4_Speed_SP</code> (INT)</li>
+      <li><code>MaxTemperature</code> (REAL): la soglia di allarme da applicare</li>
+    </ul>
+  </li>
+  <li>Crea almeno <strong>3 istanze di ricetta</strong>: "SlowMix" (500/500/300/300, 70°C), "FastMix" (1200/1200/800/800, 95°C), "CleaningCycle" (100/100/1500/1500, 50°C).</li>
+  <li>Crea una schermata "Recipes" con:
+    <ul>
+      <li>Una <strong>ComboBox</strong> o un elenco per selezionare la ricetta</li>
+      <li>Un'anteprima che mostri i valori della ricetta</li>
+      <li>Un pulsante "Apply" che scriva i valori nelle variabili Motor del Model</li>
+    </ul>
+  </li>
+  <li>Al clic su "Apply", usa un <strong>Command (SetValue)</strong> o un NetLogic per scrivere ogni campo della ricetta nel setpoint del motore corrispondente.</li>
+  <li>Registra ogni applicazione di ricetta in un <strong>DataLogger</strong> con timestamp + nome della ricetta.</li>
+</ol>
+
+<h3>Checklist di verifica</h3>
+<ul>
+  <li>☐ Selezionando "FastMix" e premendo Apply, viene scritto 1200 in Motor1.Speed, 1200 in Motor2.Speed e così via.</li>
+  <li>☐ La tabella del DataLogger mostra una voce con timestamp per ogni azione Apply.</li>
+  <li>☐ La dashboard dei MotorWidget (Es. 1) riflette immediatamente le nuove velocità.</li>
+</ul>
+
+<div class="callout ok">
+  <strong>Bonus:</strong> consenti all'operatore di usare "Save Current", cioè di leggere le velocità attuali dei motori e creare a partire da esse una nuova istanza di ricetta.
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     EXERCISE 4 — Multi-language App
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="ex4">
+<h2>Esercizio 4 — Applicazione multilingua e multi-unità <span class="badge mid">intermedio</span></h2>
+<p><strong>Moduli:</strong> M11 Localizzazione · M03 UI · M09 Utenti · M12 Report</p>
+
+<h3>Scenario</h3>
+<p>Rendi il tuo progetto completamente localizzabile per due mercati: <strong>Italia (IT)</strong> e <strong>USA (US)</strong>. La UI cambia lingua E unità di misura in base al locale dell'utente che ha effettuato l'accesso.</p>
+
+<h3>Requisiti</h3>
+<ol>
+  <li>Abilita <strong>2 lingue (locale)</strong>: <code>it-IT</code> e <code>en-US</code>.</li>
+  <li>Aggiungi le <strong>traduzioni</strong> almeno per:
+    <ul>
+      <li>Le etichette di navigazione (Dashboard, Alarms, Recipes, Reports, About)</li>
+      <li>Le etichette del widget motore (Speed, Temperature, Running, Fault)</li>
+      <li>I testi dei pulsanti (Apply, Acknowledge, Generate Report)</li>
+    </ul>
+  </li>
+  <li>Configura il <strong>sistema di misura</strong>:
+    <ul>
+      <li>IT → SI (°C, RPM)</li>
+      <li>US → US (°F, RPM)</li>
+    </ul>
+  </li>
+  <li>Aggiungi alla barra degli strumenti un pulsante o una ComboBox per il <strong>cambio lingua</strong> che modifichi il locale della sessione.</li>
+  <li>Crea <strong>2 utenti</strong>: <code>Operator_IT</code> (locale predefinito it-IT) e <code>Operator_US</code> (locale predefinito en-US).</li>
+  <li>Genera un <strong>report PDF</strong> (semplice: tabella di stato dei motori + timestamp) e verifica che utilizzi la lingua del locale attivo.</li>
+</ol>
+
+<h3>Checklist di verifica</h3>
+<ul>
+  <li>☐ Accedendo come Operator_IT → la UI mostra le etichette in italiano + le temperature in °C.</li>
+  <li>☐ Accedendo come Operator_US → la UI mostra le etichette in inglese + le temperature in °F.</li>
+  <li>☐ Il pulsante di cambio lingua modifica la UI senza dover ripetere l'accesso.</li>
+  <li>☐ L'intestazione del report PDF riflette la lingua attiva.</li>
+</ul>
+
+<div class="callout ok">
+  <strong>Bonus:</strong> aggiungi un terzo locale (ad es. <code>de-DE</code>) e verifica che il fallback della traduzione funzioni per le stringhe non tradotte.
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     EXERCISE 5 — OPC-UA Gateway
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="ex5">
+<h2>Esercizio 5 — Gateway OPC-UA <span class="badge mid">intermedio</span></h2>
+<p><strong>Moduli:</strong> M14 OPC-UA · M02 Driver di comunicazione · M09 Utenti</p>
+
+<h3>Scenario</h3>
+<p>La tua applicazione Optix deve esporre i dati dei motori a un sistema SCADA tramite OPC-UA e, allo stesso tempo, acquisire dati da un server OPC-UA esterno (simulato con UAExpert o con un'altra istanza di Optix).</p>
+
+<h3>Requisiti</h3>
+<ol>
+  <li><strong>Configurazione dell'OPC-UA Server:</strong>
+    <ul>
+      <li>Configura l'OPC-UA Server integrato nel tuo progetto.</li>
+      <li>Aggiungi tutte e 4 le istanze Motor a <code>NodesToPublish</code>.</li>
+      <li>Imposta Security Mode su <strong>Sign &amp; Encrypt</strong>.</li>
+      <li>Genera un certificato server da Studio.</li>
+    </ul>
+  </li>
+  <li><strong>Configurazione dell'OPC-UA Client:</strong>
+    <ul>
+      <li>Aggiungi un driver OPC-UA Client.</li>
+      <li>Connettiti a un server OPC-UA pubblico di test (ad es. <code>opc.tcp://opcuademo.sterfive.com:26543</code>) o a una seconda istanza locale di Optix.</li>
+      <li>Importa almeno 3 tag e visualizzali in una schermata "Remote Data".</li>
+    </ul>
+  </li>
+  <li><strong>Scambio dei certificati:</strong>
+    <ul>
+      <li>Esporta il certificato del tuo server.</li>
+      <li>Importa il certificato del server remoto nel tuo archivio dei certificati attendibili.</li>
+      <li>Verifica che la connessione funzioni con la crittografia abilitata.</li>
+    </ul>
+  </li>
+  <li>Aggiungi una <strong>regola di sicurezza</strong>: solo gli utenti del gruppo "Engineers" possono accedere alla schermata Remote Data.</li>
+</ol>
+
+<h3>Checklist di verifica</h3>
+<ul>
+  <li>☐ UAExpert riesce a esplorare i tuoi nodi Motor e a leggerne i valori.</li>
+  <li>☐ La connessione al server remoto funziona e i tag si aggiornano in tempo reale.</li>
+  <li>☐ La schermata "Remote Data" è nascosta agli utenti che non appartengono al gruppo Engineers.</li>
+  <li>☐ Disabilitando i certificati su uno dei due lati viene mostrato un errore chiaro nell'Output Panel.</li>
+</ul>
+
+<div class="callout ok">
+  <strong>Bonus:</strong> aggiungi un allarme <strong>Rate of Change</strong> su uno dei tag remoti importati.
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     EXERCISE 6 — REST API Logger
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="ex6">
+<h2>Esercizio 6 — Data logger da API REST <span class="badge adv">avanzato</span></h2>
+<p><strong>Moduli:</strong> M15 NetLogic · M16 REST/MQTT · M07 Dati</p>
+
+<h3>Scenario</h3>
+<p>Realizza un NetLogic che recuperi periodicamente i dati da un'API REST pubblica e li registri nell'Embedded Database. Visualizza lo storico in un grafico Trend.</p>
+
+<h3>Requisiti</h3>
+<ol>
+  <li>Scegli un endpoint REST pubblico, ad esempio:
+    <ul>
+      <li><code>https://api.open-meteo.com/v1/forecast?latitude=45.46&amp;longitude=9.19&amp;current=temperature_2m</code> (meteo di Milano)</li>
+    </ul>
+  </li>
+  <li>Crea un <strong>Runtime NetLogic</strong> con un <strong>PeriodicTask</strong> (ogni 60 secondi):
+    <ul>
+      <li>Usa <code>HttpClient</code> per eseguire una GET sull'endpoint.</li>
+      <li>Analizza la risposta JSON per estrarre il valore della temperatura.</li>
+      <li>Scrivi il valore nella variabile del Model <code>ExternalTemperature</code>.</li>
+    </ul>
+  </li>
+  <li>Configura un <strong>DataLogger</strong> che campioni <code>ExternalTemperature</code> ogni 60 secondi.</li>
+  <li>Aggiungi un <strong>widget Trend</strong> in una schermata "Weather" che mostri l'andamento nel tempo della temperatura registrata.</li>
+  <li>Gestisci gli errori in modo controllato:
+    <ul>
+      <li>Se la chiamata all'API non va a buon fine, scrivi un avviso nell'Output Panel (<code>Log.Warning(...)</code>).</li>
+      <li>NON mandare in crash il NetLogic: usa try/catch.</li>
+    </ul>
+  </li>
+  <li>Esegui correttamente il <strong>Dispose</strong> di HttpClient e PeriodicTask nel metodo <code>Stop()</code>.</li>
+</ol>
+
+<h3>Checklist di verifica</h3>
+<ul>
+  <li>☐ <code>ExternalTemperature</code> si aggiorna ogni 60 secondi con un valore realistico.</li>
+  <li>☐ Il grafico Trend mostra i dati che si accumulano nel tempo.</li>
+  <li>☐ Scollegando la rete viene mostrato un avviso nell'Output Panel (non un crash).</li>
+  <li>☐ Arrestando e riavviando il progetto non si verificano perdite di risorse.</li>
+</ul>
+
+<h3>Struttura base del codice</h3>
+<pre><code>using System.Net.Http;
+using System.Text.Json;
+
+public class WeatherFetcher : BaseNetLogic
+{
+    private HttpClient _client;
+    private PeriodicTask _task;
+    private IUAVariable _tempVar;
+
+    public override void Start()
+    {
+        _client = new HttpClient();
+        _tempVar = Project.Current.GetVariable("Model/ExternalTemperature");
+        _task = new PeriodicTask(FetchWeather, 60000, LogicObject);
+        _task.Start();
+    }
+
+    private void FetchWeather()
+    {
+        try
+        {
+            var json = _client.GetStringAsync("https://api.open-meteo.com/v1/forecast?latitude=45.46&amp;longitude=9.19&amp;current=temperature_2m").Result;
+            using var doc = JsonDocument.Parse(json);
+            var temp = doc.RootElement.GetProperty("current").GetProperty("temperature_2m").GetDouble();
+            _tempVar.Value = (float)temp;
+        }
+        catch (Exception ex)
+        {
+            Log.Warning("WeatherFetcher", $"API call failed: {ex.Message}");
+        }
+    }
+
+    public override void Stop()
+    {
+        _task?.Dispose();
+        _client?.Dispose();
+    }
+}</code></pre>
+
+<div class="callout ok">
+  <strong>Bonus:</strong> pubblica la variabile <code>ExternalTemperature</code> tramite l'OPC-UA Server, in modo che altri sistemi possano utilizzarla.
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     EXERCISE 7 — Performance Audit
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="ex7">
+<h2>Esercizio 7 — Audit delle prestazioni <span class="badge adv">avanzato</span></h2>
+<p><strong>Moduli:</strong> M17 Risoluzione dei problemi · M18 Prestazioni · M10 Distribuzione</p>
+
+<h3>Scenario</h3>
+<p>Prima di distribuire il progetto a un cliente, devi verificarne le prestazioni e documentare i risultati. Questo esercizio simula una reale revisione pre-distribuzione.</p>
+
+<h3>Requisiti</h3>
+<ol>
+  <li><strong>Audit del numero di nodi:</strong>
+    <ul>
+      <li>Conta il numero totale di nodi del progetto (usa il NetLogic Project Diagnostic oppure contali manualmente nel Project view).</li>
+      <li>Individua eventuali strutture duplicate da sostituire con tipi.</li>
+      <li>Obiettivo: meno di 2000 nodi per questo piccolo progetto.</li>
+    </ul>
+  </li>
+  <li><strong>Verifica delle convenzioni di denominazione:</strong>
+    <ul>
+      <li>Verifica che tutte le variabili seguano uno schema di denominazione coerente (ad es. PascalCase, senza spazi).</li>
+      <li>Controlla che i nomi delle schermate siano descrittivi (non "Screen1", "Panel2").</li>
+    </ul>
+  </li>
+  <li><strong>Conservazione dei dati del DataLogger:</strong>
+    <ul>
+      <li>Calcola la crescita prevista del DB: quante righe al giorno produrrà il tuo DataLogger?</li>
+      <li>Aggiungi un criterio di conservazione (elimina i record più vecchi di 30 giorni) usando un NetLogic con PeriodicTask.</li>
+    </ul>
+  </li>
+  <li><strong>Verifica delle risorse dei NetLogic:</strong>
+    <ul>
+      <li>Rivedi tutti i NetLogic: a ogni allocazione in <code>Start()</code> corrisponde un rilascio in <code>Stop()</code>?</li>
+      <li>Sono presenti chiamate a <code>Thread.Sleep()</code>? (sostituiscile con PeriodicTask)</li>
+    </ul>
+  </li>
+  <li><strong>Distribuisci sull'Emulator</strong> e monitora l'Output Panel per 2 minuti:
+    <ul>
+      <li>Sono presenti avvisi o errori?</li>
+      <li>L'utilizzo della memoria rimane stabile (nessuna perdita di memoria)?</li>
+    </ul>
+  </li>
+  <li>Scrivi un breve <strong>riepilogo dei risultati</strong> (come file di testo in ProjectFiles) che elenchi i problemi rilevati e corretti.</li>
+</ol>
+
+<h3>Checklist di verifica</h3>
+<ul>
+  <li>☐ Numero di nodi documentato e sotto la soglia.</li>
+  <li>☐ Nessuna violazione residua delle convenzioni di denominazione.</li>
+  <li>☐ Il criterio di conservazione elimina automaticamente i record obsoleti.</li>
+  <li>☐ Tutti i NetLogic rilasciano correttamente le risorse.</li>
+  <li>☐ L'esecuzione di 2 minuti sull'Emulator non produce errori nell'Output Panel.</li>
+  <li>☐ Documento dei risultati creato.</li>
+</ul>
+
+<div class="callout ok">
+  <strong>Bonus:</strong> usa il <strong>Performance Analyzer</strong> (se disponibile nella tua versione) per misurare i tempi di caricamento delle schermate e individuare la più lenta.
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     EXERCISE 8 — Full Integration Project
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="ex8">
+<h2>Esercizio 8 — Integrazione completa: "Smart Factory Monitor" <span class="badge adv">avanzato</span></h2>
+<p><strong>Moduli:</strong> TUTTI: è l'esercizio conclusivo che mette insieme tutto ciò che hai imparato durante la settimana di formazione.</p>
+
+<h3>Scenario</h3>
+<p>Stai realizzando un'applicazione di monitoraggio completa per una piccola linea di produzione con 4 motori, sensori di temperatura e un flusso di dati da una stazione meteo remota. L'applicazione deve essere multiutente, multilingua e pronta per la produzione.</p>
+
+<h3>Architettura</h3>
+<div class="card-grid">
+  <div class="card">
+    <h4>Livello dati</h4>
+    <ul>
+      <li>4 motori (tipo + istanze)</li>
+      <li>Embedded DB per allarmi + registrazione dati</li>
+      <li>Feed REST per i dati esterni</li>
+      <li>Sistema di ricette per i profili</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Livello UI</h4>
+    <ul>
+      <li>Dashboard (4 widget motore)</li>
+      <li>Allarmi (attivi + storico)</li>
+      <li>Ricette (selezione + applicazione)</li>
+      <li>Trend (velocità dei motori + temperatura esterna)</li>
+      <li>Report (generazione PDF)</li>
+      <li>Impostazioni (lingua, gestione utenti)</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Requisiti completi</h3>
+<ol>
+  <li>Combina gli Esercizi 1–6 in un unico progetto coerente.</li>
+  <li>Aggiungi una <strong>schermata di login</strong> con almeno 3 utenti, Admin, Engineer e Operator, ciascuno con livelli di accesso diversi:
+    <ul>
+      <li><strong>Operator:</strong> può visualizzare la dashboard, riconoscere gli allarmi e applicare le ricette.</li>
+      <li><strong>Engineer:</strong> tutti i diritti di Operator + può visualizzare i dati remoti, modificare le ricette e generare report.</li>
+      <li><strong>Admin:</strong> tutti i diritti + gestione utenti.</li>
+    </ul>
+  </li>
+  <li>Implementa la <strong>ritentività</strong> sul nome dell'ultima ricetta applicata (deve persistere dopo un riavvio).</li>
+  <li>Aggiungi un <strong>report PDF</strong> che includa: tabella dello stato attuale dei motori + numero di allarmi attivi + ultima ricetta applicata + timestamp di generazione.</li>
+  <li>Configura il <strong>controllo di versione</strong>:
+    <ul>
+      <li>Inizializza Git sul progetto (Save &amp; Commit).</li>
+      <li>Esegui almeno 3 commit significativi durante lo sviluppo.</li>
+      <li>Esegui il push su un repository GitHub.</li>
+    </ul>
+  </li>
+  <li><strong>Distribuisci</strong> sull'Emulator con la crittografia abilitata.</li>
+  <li>Esegui l'<strong>audit delle prestazioni</strong> dell'Esercizio 7.</li>
+  <li>Documenta il progetto con un file <strong>README</strong> in ProjectFiles che ne descriva l'architettura.</li>
+</ol>
+
+<h3>Checklist di verifica</h3>
+<ul>
+  <li>☐ L'applicazione si avvia e mostra la schermata di login.</li>
+  <li>☐ Ogni ruolo utente vede solo le schermate e i pulsanti consentiti.</li>
+  <li>☐ La dashboard dei motori si aggiorna in tempo reale.</li>
+  <li>☐ Gli allarmi si attivano, vengono riconosciuti e restano nello storico.</li>
+  <li>☐ L'applicazione di una ricetta scrive i valori corretti nei motori.</li>
+  <li>☐ Il cambio lingua funziona (IT ↔ EN) senza ripetere il login.</li>
+  <li>☐ I dati meteo REST vengono registrati e visualizzati nel Trend.</li>
+  <li>☐ Il report PDF viene generato correttamente in entrambe le lingue.</li>
+  <li>☐ La cronologia Git mostra almeno 3 commit.</li>
+  <li>☐ L'Emulator resta in esecuzione per 5 minuti senza errori né avvisi.</li>
+  <li>☐ La distribuzione con crittografia funziona.</li>
+</ul>
+
+<div class="callout warn">
+  <strong>Modalità sfida:</strong> se finisci in anticipo, prova ad aggiungere MQTT: pubblica le velocità dei motori su un broker (ad es. <code>test.mosquitto.org</code>) e sottoscrivi un topic del progetto di un altro partecipante per visualizzare i dati dei suoi motori nella tua schermata "Remote Data".
+</div>
+</section>
+
+<!-- ──────────────────── Tips & Resources ─────────────────────────────── -->
+<section id="tips">
+<h2>Suggerimenti e risorse</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>🔍 Se sei bloccato</h4>
+    <ol>
+      <li>Controlla l'<strong>Output Panel</strong>: la maggior parte degli errori viene registrata lì.</li>
+      <li>Rileggi la pagina del modulo pertinente (indicata all'inizio di ogni esercizio).</li>
+      <li>Cerca nella <a href="https://www.rockwellautomation.com/en-us/support/documentation/product-help/factorytalk-optix.html" target="_blank" rel="noopener noreferrer">guida ufficiale</a>.</li>
+      <li>Consulta gli <a href="https://github.com/FactoryTalk-Optix" target="_blank" rel="noopener noreferrer">esempi su GitHub</a> per trovare codice di esempio funzionante.</li>
+      <li>Chiedi sul <a href="https://engage.rockwellautomation.com" target="_blank" rel="noopener noreferrer">forum Engage</a>.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h4>✅ Promemoria delle buone pratiche</h4>
+    <ul>
+      <li>Usa <strong>tipi + alias</strong>: non inserire mai percorsi fissi nei widget.</li>
+      <li>Esegui sempre il <strong>Dispose</strong> delle risorse in <code>Stop()</code>.</li>
+      <li>Esegui commit <strong>spesso</strong>: i commit piccoli sono più facili da annullare.</li>
+      <li>Segui la <strong>griglia da 8 pixel</strong> per gli elementi della UI.</li>
+      <li>Assegna nomi <strong>descrittivi</strong>: in futuro te ne sarai grato.</li>
+      <li>Esegui spesso i test con l'<strong>Emulator</strong>, non solo alla fine.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Server OPC-UA pubblici utili per i test</h3>
+<table>
+  <thead><tr><th>Server</th><th>Endpoint</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>Sterfive Demo</td><td><code>opc.tcp://opcuademo.sterfive.com:26543</code></td><td>Gratuito, nessuna autenticazione richiesta</td></tr>
+    <tr><td>Prosys Simulation</td><td><code>opc.tcp://your-pc:53530/OPCUA/SimulationServer</code></td><td>Installa Prosys OPC-UA Simulation Server in locale</td></tr>
+    <tr><td>Seconda istanza di Optix</td><td><code>opc.tcp://localhost:4840</code></td><td>Esegui un secondo progetto come OPC-UA Server</td></tr>
+  </tbody>
+</table>
+
+<h3>API REST utili per i test</h3>
+<table>
+  <thead><tr><th>API</th><th>URL</th><th>Restituisce</th></tr></thead>
+  <tbody>
+    <tr><td>Open-Meteo (meteo)</td><td><code>https://api.open-meteo.com/v1/forecast?latitude=45.46&amp;longitude=9.19&amp;current=temperature_2m</code></td><td>Temperatura in tempo reale</td></tr>
+    <tr><td>JSONPlaceholder</td><td><code>https://jsonplaceholder.typicode.com/todos/1</code></td><td>Elemento TODO fittizio (JSON semplice)</td></tr>
+    <tr><td>WorldTime</td><td><code>https://worldtimeapi.org/api/timezone/Europe/Rome</code></td><td>Ora corrente a Roma</td></tr>
+  </tbody>
+</table>
+</section>
+
+<div class="nav-footer">
+  <a href="../index.html">← Home</a>
+  <span></span>
+</div>
+</main></div>
+<div class="theme-toggle"><button data-theme-choice="light" aria-pressed="false">☀</button><button data-theme-choice="auto" aria-pressed="true">Auto</button><button data-theme-choice="dark" aria-pressed="false">☾</button></div>
+</body></html>

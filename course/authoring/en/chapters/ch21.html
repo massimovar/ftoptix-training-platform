@@ -1,0 +1,164 @@
+<section data-topic="ch21-t01" data-title="Recipes" data-kind="practice" data-objective="Recipes" data-sources="t1-historical-pdf t2-recipes t1-timeline">
+  <article class="slide" id="ch21-t01-s01">
+    <h2>Why the new module</h2>
+    <p class="claim">The new Recipe module removes the limits of legacy recipes (chapter 20).</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>No limit on the number of ingredients</li>
+          <li>A name and a version for each recipe</li>
+          <li>Metadata, such as the status or the approver</li>
+          <li>Objects with their variables, and structured data such as UDTs: the schema is not a flat list of variables</li>
+          <li>More users can edit recipes at the same time</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch21-t02" data-title="Configure a recipe schema" data-kind="practice" data-objective="Configure a recipe schema" data-sources="t1-historical-pdf t2-recipe-schema t2-recipe-guidelines t2-recipes-code">
+  <article class="slide" id="ch21-t02-s01">
+    <h2>Create the schema</h2>
+    <p class="claim">The recipe schema defines the database and the variables of the recipes.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Right-click <strong>Recipes</strong> and select <strong>New → Recipe schema</strong>.</li>
+          <li><strong>Store:</strong> select an Embedded or ODBC database.</li>
+          <li><strong>Target node:</strong> select the node that contains the variables, such as <strong>Tags</strong> or a Model object.</li>
+          <li>Open the schema and choose the variables and objects in <strong>Select recipe items</strong>. <strong>Schema preview</strong> shows the result.</li>
+          <li>Click <strong>Apply</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch21-t02-s02">
+    <h2>Metadata</h2>
+    <p class="claim">Metadata is extra information about a recipe. It is not written to the PLC.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>In the schema properties, click <strong>(+)</strong> next to <strong>Metadata Collection</strong>. For example:</p>
+        <table>
+          <thead><tr><th>Name</th><th>Type</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Owner</strong></td><td>String</td></tr>
+            <tr><td><strong>Approver</strong></td><td>String</td></tr>
+            <tr><td><strong>Approved</strong></td><td>Boolean</td></tr>
+            <tr><td><strong>Deprecated</strong></td><td>Boolean</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch21-t03" data-title="Recipe editor widget" data-kind="practice" data-objective="Recipe editor widget" data-sources="t1-historical-pdf t2-recipe-editor t2-recipes-code">
+  <article class="slide" id="ch21-t03-s01">
+    <h2>Add the widget</h2>
+    <p class="claim">The widget shows the list of the recipes and lets you edit them. It needs no setup.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Drag the Recipe editor from the Template Library onto a Screen.</li>
+          <li>In its properties, set <strong>RecipeSchemaAlias</strong> to your schema.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Import/Export:</strong> To export and import recipes, use the <strong>Import Export Recipes</strong> script of the Template Library.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch21-t03-s02">
+    <h2>Recipe list</h2>
+    <p class="claim">At runtime, the widget opens on the list of the recipes.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Create new recipe</strong></td><td>Creates a recipe with default values</td></tr>
+            <tr><td><strong>Create from target</strong></td><td>Creates a recipe with the current values of the tags</td></tr>
+            <tr><td><strong>Refactor</strong></td><td>Updates the database after you change the schema</td></tr>
+            <tr><td><strong>⋮ → Activate</strong></td><td>Writes the recipe to the tags and marks it as the active one</td></tr>
+            <tr><td><strong>⋮ → Edit, Rename, Duplicate, Delete</strong></td><td>Manage the selected recipe</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> Back up your project before you change a schema.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch21-t03-s03">
+    <h2>Edit a recipe</h2>
+    <p class="claim">You work on a temporary copy, the <strong>Edit Model</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Save</strong></td><td>Saves the values in the database</td></tr>
+            <tr><td><strong>Apply</strong></td><td>Writes the values to the tags</td></tr>
+            <tr><td><strong>Read</strong></td><td>Reads the current values of the tags</td></tr>
+            <tr><td><strong>Revert</strong></td><td>Goes back to the saved values</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch21-t04" data-title="Customize the widget" data-kind="practice" data-objective="Customize the widget" data-sources="t1-historical-pdf t2-recipe-guidelines t2-recipes-code">
+  <article class="slide" id="ch21-t04-s01">
+    <h2>Structured data</h2>
+    <p class="claim">The widget only shows simple variables. For a UDT, add a row of your own.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create a <strong>ListViewRow</strong> and set its <strong>Kind</strong> to your data type (chapter 7).</li>
+          <li>In <strong>RecipeEdit</strong>, select <strong>ParametersListView</strong>.</li>
+          <li>Add a <strong>TypeSelector</strong>: <strong>Template</strong> is your row, <strong>Type</strong> is your data type.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch21-t04-s02">
+    <h2>Show the metadata</h2>
+    <p class="claim">In the list, the metadata fields are children of the recipe.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Show a value:</strong> add an LED to <strong>RecipeListTemplate</strong> and link <strong>Active</strong> to <code>{RowItem}/Approved</code>.</li>
+          <li><strong>Change a value:</strong> use SetVariableValue, ToggleVariable, or IncrementVariable.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch21-t05" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m08 t1-historical-pdf">
+  <article class="slide" id="ch21-t05-s01">
+    <h2>Exercise 1 — Recipe Schema</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Use your PLC tags or Model variables.</li>
+          <li>Create a <strong>Recipe schema</strong>: select the Store, the Target node, and the variables.</li>
+          <li>Add the Recipe editor to a Screen and set <strong>RecipeSchemaAlias</strong>.</li>
+          <li>Run the project: create a recipe, change the values, save and apply it.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch21-t05-s02">
+    <h2>Exercise 2 — Custom Row for a UDT</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add a UDT to the schema.</li>
+          <li>Create a ListViewRow for it and add the TypeSelector.</li>
+          <li>Run the project and click <strong>Refactor</strong>.</li>
+          <li>Edit a recipe and check the new row.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

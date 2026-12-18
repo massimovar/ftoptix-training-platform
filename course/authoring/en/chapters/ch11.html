@@ -1,0 +1,195 @@
+<section data-topic="ch11-t01" data-title="Commands, Methods and Events" data-kind="practice" data-objective="Commands, Methods and Events" data-sources="t1-legacy-m06 t1-historical-pdf t1-events t1-methods">
+  <article class="slide" id="ch11-t01-s01">
+    <h2>Commands, Methods and Events</h2>
+    <p class="claim">In FT Optix, <strong>Events</strong> trigger <strong>Commands</strong> or <strong>Methods</strong>. This is the fundamental interaction model: something happens (event), and something responds (command/method).</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>User clicks button  →  MouseClick Event fires  →  Command executes (e.g., Open Dialog)</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>Key idea:</strong> Events are the <em>trigger</em>, Commands/Methods are the <em>action</em>. One event can trigger multiple commands, executed in sequence.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch11-t02" data-title="Event Types" data-kind="practice" data-objective="Event Types" data-sources="t1-legacy-m06 t1-historical-pdf t1-events">
+  <article class="slide" id="ch11-t02-s01">
+    <h2>Event Types</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Event Type</th><th>Description</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Native Event</strong></td><td>Fired by direct user interaction with UI objects.</td><td>MouseClick, MouseDown, MouseUp</td></tr>
+            <tr><td><strong>Changed Event</strong></td><td>Fired when a variable or property value changes.</td><td>A tag value updated by PLC triggers an action.</td></tr>
+            <tr><td><strong>Transitioned Event</strong></td><td>Fired when a value meets a condition (Equal to, Greater than, Less than…).</td><td>Variable becomes equal to <code>1</code> → triggers a command.</td></tr>
+            <tr><td><strong>Range Transitioned Event</strong></td><td>Fired when a value enters or leaves a defined numeric range.</td><td>Temperature exceeds 80 °C → show warning.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Tip:</strong> Use <strong>Changed Event</strong> when you care about <em>any</em> change. Use <strong>Transitioned Event</strong> when you only want to react to a <em>specific</em> state transition (e.g., 0 → 1, not 1 → 0).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t02-s02">
+    <h2>Predefined vs Custom events</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ul>
+          <li><strong>Predefined events</strong> ship with the object (e.g. a button/checkbox exposes MouseClick and similar; an image exposes MouseDown and MouseUp).</li>
+          <li><strong>Custom events</strong> are configured by you on a variable or property: <strong>Changed</strong>, <strong>Transitioned</strong> and <strong>Range Transitioned</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t02-s03">
+    <h2>Create a value event</h2>
+    <p class="claim">Right-click a variable or a property in the Properties pane and select <strong>New →</strong> the event you need, then add a method with the <strong>+</strong> icon:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Changed event</strong> — fires on any value change.</li>
+          <li><strong>Transitioned event</strong> — pick the <em>Transition</em> property and the target value (fixed or via dynamic link).</li>
+          <li><strong>Range transitioned event</strong> — set <em>Transition</em> to <code>In</code> or <code>Out</code>, Exclusive or Inclusive, and a <strong>From</strong>/<strong>To</strong> range (e.g. In 40–60 fires when the value enters the range).</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Note:</strong> Range Transitioned needs a <strong>numeric</strong> value, so it is not available on non-numeric properties (e.g. a string).</p>
+      </div>
+      <div class="note warn">
+        <p><strong>Gotcha:</strong> if you use a <strong>controller tag</strong> in a value event, the tag is <strong>always polled/updated at runtime</strong> even if its value is not shown anywhere on screen. Be mindful of the extra communication load.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch11-t03" data-title="Method Types" data-kind="practice" data-objective="Method Types" data-sources="t1-legacy-m06 t1-historical-pdf t1-methods">
+  <article class="slide" id="ch11-t03-s01">
+    <h2>Method Types</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Global Commands</h4>
+          <p>Built-in commands available across the entire project. They perform system-level operations.</p>
+          <ul>
+            <li>Change User</li>
+            <li>Open Dialog</li>
+            <li>Set Variable Value</li>
+            <li>Increment Value</li>
+            <li>Toggle</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Local Methods</h4>
+          <p>Methods that belong to a specific object and perform operations within that object's context.</p>
+          <ul>
+            <li>Log (of DataLogger) — trigger a manual log entry</li>
+            <li>Refresh (of DataGrid) — refresh the data display</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Note:</strong> Global Commands are found under <strong>Commands</strong>, grouped by category (e.g. <strong>Core Commands</strong>, <strong>UI Commands</strong>, <strong>Variable Commands</strong>), in the event handler configuration. Local Methods are accessible through the object tree by navigating to the specific object.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t03-s02">
+    <h2>Local vs Global methods</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Type</th><th>Scope</th><th>Defined by</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Local methods</strong></td><td>The single object/type that defines them.</td><td>Alarms, Loggers, Database and some graphic objects (e.g. <em>Acknowledge all</em> on an alarm).</td></tr>
+            <tr><td><strong>Global methods</strong></td><td>Available regardless of the project node.</td><td>Grouped under categories: <strong>Variable</strong>, <strong>Core</strong>, <strong>Alarm</strong>, <strong>UI</strong>, <strong>Recipe</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t03-s03">
+    <h2>Anatomy of a method</h2>
+    <p class="claim">A method attached to an event can expose:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Properties</strong> — configuration of the method itself.</li>
+          <li><strong>Input arguments</strong> — values passed in when the event occurs (e.g. the variable to modify, or a value to set). Fixed or dynamic.</li>
+          <li><strong>Output arguments</strong> — values returned by the method. Fixed or dynamic.</li>
+        </ul>
+        <p>A single event can run <strong>multiple methods</strong>; they execute in the order they are listed in the <strong>Events</strong> section of the Properties pane.</p>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> when an event has more than one method, they run <strong>synchronously, in sequence</strong>. If one method <strong>fails</strong> (throws/errors), the <strong>subsequent methods still run</strong>. Order matters — put prerequisite actions first and keep methods that can fail in mind.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch11-t04" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m06 t1-historical-pdf t1-events t1-methods t1-dialog t1-idle">
+  <article class="slide" id="ch11-t04-s01">
+    <h2>Exercise 1 — Button with Open Dialog</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create a new <strong>Dialog</strong> with a label and a Close button.</li>
+          <li>On a Screen, add a <strong>Button</strong>.</li>
+          <li>Add a <strong>MouseClick</strong> event handler on the button.</li>
+          <li>Configure the command: <strong>UI Commands → Open Dialog</strong>.</li>
+          <li>Select the dialog you created as the target.</li>
+          <li>Run the project — clicking the button should open the dialog.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t04-s02">
+    <h2>Exercise 2 — Transitioned Event</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create a variable <code>MySwitch</code> (Boolean, default <code>false</code>).</li>
+          <li>On a UI object, add a <strong>Transitioned Event</strong> on <code>MySwitch</code>.</li>
+          <li>Configure the transition: <strong>Transition</strong> = <code>Equal to</code>, <strong>Value</strong> = <code>true</code>.</li>
+          <li>As the command, use <strong>Set Variable Value</strong> or the <strong>Close</strong> method of a dialog.</li>
+          <li>Add a Toggle button to change <code>MySwitch</code> at runtime.</li>
+          <li>Verify the event fires only on the <code>false → true</code> transition, not on <code>true → false</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t04-s03">
+    <h2>Exercise 3 — ScreenSaver with Idle Timeout</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create a new <strong>Dialog</strong> called <code>ScreenSaver</code> with a distinctive design.</li>
+          <li>In the project tree, right-click the <strong>UI</strong> folder and add a <strong>UI Session</strong> object.</li>
+          <li>Set the <strong>Inactivity timeout duration</strong> (e.g., 10 seconds for testing) and <strong>Inactivity timeout active</strong> = <code>True</code>.</li>
+          <li>Configure the <strong>IdleTimeoutEvent</strong> on the UI Session: as the command, use <strong>Open Dialog</strong> to show the <code>ScreenSaver</code> dialog.</li>
+          <li>In the properties of the <strong>Presentation Engine</strong>, assign your UI Session to <strong>Session</strong>.</li>
+          <li>Run the project — after 10 seconds of no interaction, the screensaver should appear.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t04-s04">
+    <h2>Exercise 4 — Changed &amp; Range Transitioned Events (timestamp logger)</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create three Model variables: <code>Variable1</code> (numeric, driven by a SpinBox), <code>Variable2</code> and <code>Variable3</code> (each to hold a timestamp shown in a TextBox).</li>
+          <li>Right-click <code>Variable1</code> → <strong>New → Changed event</strong>. Add the <strong>Commands/Variable commands/Set variable value</strong> method with <em>VariableToModify</em> = <code>Variable2</code> and <em>Value</em> = the event handler's <code>EventArguments/Time</code>.</li>
+          <li>Right-click <code>Variable1</code> → <strong>New → Range transitioned event</strong>; set <strong>Transition = In (Inclusive)</strong>, <strong>From = 40</strong>, <strong>To = 60</strong>. Add the same <em>Set variable value</em> method writing <code>EventArguments/Time</code> into <code>Variable3</code>.</li>
+          <li>Run the emulator. Any value change updates <code>Variable2</code> from the Changed event; when the value enters the 40–60 range, the Range transitioned event also updates <code>Variable3</code> — observe the TextBoxes.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

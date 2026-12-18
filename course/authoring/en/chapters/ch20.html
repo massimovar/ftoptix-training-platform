@@ -1,0 +1,129 @@
+<section data-topic="ch20-t01" data-title="Legacy Recipes" data-kind="practice" data-objective="Legacy Recipes" data-sources="t1-legacy-m08 t1-historical-pdf t2-recipes t2-legacy-schema">
+  <article class="slide" id="ch20-t01-s01">
+    <h2>What a recipe is</h2>
+    <p class="claim">A recipe defines a group of values/setpoints stored in a database. Use it when the same machine runs with different parameter sets.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Phase</th><th>Where</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Configure</strong></td><td>Studio</td><td>Define the recipe schema: the DataStore and the tags to include</td></tr>
+            <tr><td><strong>Create</strong></td><td>Runtime</td><td>Create new recipes with specific values</td></tr>
+            <tr><td><strong>Read</strong></td><td>Runtime</td><td>Read the current tag values from the PLC into the recipe</td></tr>
+            <tr><td><strong>Store</strong></td><td>Runtime</td><td>Save the recipe values in the database</td></tr>
+            <tr><td><strong>Retrieve and apply</strong></td><td>Runtime</td><td>Load a stored recipe and transfer its values to the PLC</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch20-t01-s02">
+    <h2>Limits of legacy recipes</h2>
+    <p class="claim">The legacy module still works, but gets no new features. For a new project, use the new module (chapter 21).</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>The maximum number of ingredients depends on the database: about 2000 with the Embedded database</li>
+          <li>No recipe versions</li>
+          <li>No metadata, so changes are harder to track</li>
+          <li>Only simple variables, no structures</li>
+          <li>Only one editing session at a time</li>
+          <li>The widget needs a setup in Studio</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Existing projects:</strong> The number of tags is not the only reason to switch to the new module. Consider also recipe versions, metadata, and schemas that contain objects with their variables.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch20-t02" data-title="Configure a recipe schema" data-kind="practice" data-objective="Configure a recipe schema" data-sources="t1-legacy-m08 t1-historical-pdf t2-legacy-schema">
+  <article class="slide" id="ch20-t02-s01">
+    <h2>Configure a recipe schema</h2>
+    <p class="claim">The recipe schema defines which variables are part of a recipe and where the recipes are stored.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Right-click <strong>Recipes</strong> and select <strong>New → Legacy recipe schema</strong>.</li>
+          <li><strong>Store:</strong> select the DataStore where the recipes are saved.</li>
+          <li><strong>Target node:</strong> select the folder that contains the variables, such as <strong>Tags</strong>.</li>
+          <li>Open the schema and select the variables to include.</li>
+          <li>Click <strong>Apply</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Database:</strong> Each schema creates a table. The columns are the selected variables, and each row is a recipe.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch20-t03" data-title="Recipe editor widget" data-kind="practice" data-objective="Recipe editor widget" data-sources="t1-legacy-m08 t1-historical-pdf t2-legacy-setup t2-legacy-editor t2-legacy-runtime t2-legacy-export t2-demo-recipes">
+  <article class="slide" id="ch20-t03-s01">
+    <h2>Add the widget</h2>
+    <p class="claim">The <strong>Legacy Recipes Editor</strong> is a ready-made widget to manage the recipes at runtime.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Drag <strong>Legacy Recipes Editor</strong> from the Template Library onto a Screen.</li>
+          <li>In its properties, set <strong>RecipeSchema</strong> to your schema.</li>
+          <li>Right-click the widget and select <strong>Execute Setup</strong>. It creates a row for each variable of the schema.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch20-t03-s02">
+    <h2>Use the widget</h2>
+    <p class="claim">To create a recipe, enter a name in the list, edit the values, and click <strong>Save</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Button</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Save</strong></td><td>Saves the recipe values in the database</td></tr>
+            <tr><td><strong>Delete</strong></td><td>Removes the selected recipe from the database</td></tr>
+            <tr><td><strong>Load</strong></td><td>Reads the current tag values from the PLC into the editor</td></tr>
+            <tr><td><strong>Apply</strong></td><td>Writes the recipe values to the PLC tags</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Right column:</strong> Shows the values that are now in the PLC.</p>
+        <p><strong>Important:</strong> If the application stops, the values you have not saved are lost.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch20-t03-s03">
+    <h2>Legacy Recipe Controller</h2>
+    <p class="claim">It is a Runtime NetLogic. The widget already contains it, but you can also use it on its own, for example to export the recipes.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Drag <strong>Legacy Recipe Controller</strong> from the Template Library into your project.</li>
+          <li>Set <strong>RecipeSchema</strong>, <strong>CSVFile</strong> (the file path), and <strong>CSVSeparator</strong>.</li>
+          <li>Add two buttons that call the <strong>Export</strong> and <strong>Import</strong> methods.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Other methods:</strong> <code>SaveToDB</code>, <code>Delete</code>, <code>LoadFromPLC</code>, and <code>ApplyFromDB</code> do the same as the buttons of the widget.</p>
+        <p><strong>CSV file:</strong> To import it, it must have the same fields as the columns of the database table.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch20-t04" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m08 t2-legacy-setup t2-legacy-runtime">
+  <article class="slide" id="ch20-t04-s01">
+    <h2>Exercise 1 — Recipe Schema</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Make sure you have communication driver tags available, or use Model variables.</li>
+          <li>Create a <strong>Legacy recipe schema</strong>: select the Store, the Target node, and the variables.</li>
+          <li>Drag a <strong>Legacy Recipes Editor</strong> widget from the Template Library onto a Screen.</li>
+          <li>Select the recipe schema in the properties and run <strong>Execute Setup</strong>.</li>
+          <li>Run the project: create a recipe, modify the values, save, load, and apply.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

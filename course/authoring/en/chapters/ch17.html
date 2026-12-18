@@ -1,0 +1,150 @@
+<section data-topic="ch17-t01" data-title="UI Session" data-kind="practice" data-objective="UI Session" data-sources="t1-legacy-m16 t1-ui-session-ref t1-timeline">
+  <article class="slide" id="ch17-t01-s01">
+    <h2>UI Session</h2>
+    <p class="claim">A <strong>session</strong> is a runtime context in which a user performs read/write operations based on their permissions.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>It also exposes contextual information such as the user's groups and locale, so you can build dynamic interfaces driven by permissions, settings or user properties.</p>
+        <p>A session is <strong>automatically generated</strong> every time a client connects to a presentation engine. Each engine has its <strong>own independent session</strong>:</p>
+        <ul>
+          <li>A client on the <strong>WebPresentationEngine</strong> creates a session that is separate from the <strong>NativePresentationEngine</strong> session.</li>
+          <li>Two browsers connected to the same WebPresentationEngine each get their own session.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch17-t01-s02">
+    <h2>Create a UI Session</h2>
+    <p class="claim">A <strong>UI Session</strong> defines a custom runtime session for both Native and Web presentation engines and controls how the UI behaves for a connected client.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Right-click the <strong>UI</strong> folder in the Project view and select <strong>New → UI Session</strong>.</li>
+          <li>Assign it to an engine by setting the engine's <strong>Session</strong> property to the new UI Session (do this for NativePresentationEngine and/or WebPresentationEngine).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch17-t01-s03">
+    <h2>UI Session properties</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table class="compact">
+          <thead><tr><th>Property</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Inactivity timeout duration</strong></td><td>Idle time after which the <strong>IdleTimeoutEvent</strong> can fire.</td></tr>
+            <tr><td><strong>Inactivity timeout active</strong></td><td>Boolean that controls whether the <strong>IdleTimeoutEvent</strong> is triggered after the timeout. <code>True</code> = the event fires (so you can run a command, e.g. logout or navigate); <code>False</code> = no event.</td></tr>
+            <tr><td><strong>Locale</strong></td><td>Regional formats (date, time, numbers).</td></tr>
+            <tr><td><strong>Language</strong></td><td>Language for the user interface.</td></tr>
+            <tr><td><strong>Measurement system</strong></td><td>Unit system for consistent unit display.</td></tr>
+            <tr><td><strong>Style sheet</strong></td><td>Style sheet for the session (defaults to the presentation engine's).</td></tr>
+            <tr><td><strong>Scale factor</strong></td><td>Scales the UI and fonts. The default value is <code>1</code> (no scaling). The value is saved for each target device or web address.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Common misconception:</strong> <em>Inactivity timeout active</em> does <strong>not</strong> stop or close the session. A session ends only when the application is closed (NativePresentationEngine) or the browser tab is closed (WebPresentationEngine). What the property does is enable the <strong>IdleTimeoutEvent</strong>: add a command to it (e.g. logout, navigate to a home screen, show a screen saver) that runs when the idle time elapses.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch17-t01-s04">
+    <h2>Client information</h2>
+    <p class="claim">The UI Session also tells you which client is connected.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>IP Address:</strong> the IP address of the web client. Example: open a different screen for each client.</li>
+          <li><strong>IsWeb / IsNative:</strong> <code>True</code> when the session is web or native.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Reconnection:</strong> If a web client loses the connection to the Runtime, it alerts the operator and reconnects automatically when the connection is back.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch17-t02" data-title="Session Variables" data-kind="practice" data-objective="Session Variables" data-sources="t1-legacy-m16 t1-historical-pdf">
+  <article class="slide" id="ch17-t02-s01">
+    <h2>Create session variables</h2>
+    <p class="claim">Session variables are created in the <strong>UI Session Properties pane</strong>, with <strong>+ → Variable</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>They store <strong>user-specific data</strong> during runtime, providing isolated data per session so multiple users of the same application don't interfere with each other (independent inputs, filters and views).</p>
+        <p>To read/write a session variable from a widget, add a <strong>Dynamic Link</strong> and navigate to <code>Aliases &gt; {Session} &gt; Session &gt; UI Session &gt; UISession1</code> → your variable.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch17-t02-s02">
+    <h2>Variable Scopes</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <thead><tr><th>Scope</th><th>Context</th><th>Behaviour</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Model / CommDriver</strong></td><td>Project</td><td>Same value across all sessions and panels.</td></tr>
+            <tr><td><strong>Panel variables</strong></td><td>Panel</td><td>Differ between sessions; <strong>reset when switching panels</strong>.</td></tr>
+            <tr><td><strong>Session variables</strong></td><td>Session</td><td>Differ between sessions (user-specific); <strong>retained when switching panels</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch17-t02-s03">
+    <h2>Example</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Variable</th><th>Session1, Panel1</th><th>Session1, Panel2</th><th>Session2, Panel1</th><th>Session2, Panel2</th></tr></thead>
+          <tbody>
+            <tr><td><strong>var1</strong> = Model variable</td><td>11</td><td>11</td><td>11</td><td>11</td></tr>
+            <tr><td><strong>var2</strong> = Panel variable</td><td>2</td><td>1</td><td>3</td><td>4</td></tr>
+            <tr><td><strong>var3</strong> = Session variable</td><td>7</td><td>7</td><td>8</td><td>8</td></tr>
+          </tbody>
+        </table>
+        <h3>Examples of different UI Sessions</h3>
+        <ul>
+          <li>One Session active on the Native Presentation Engine, and another Session on the Web Presentation Engine.</li>
+          <li>Two browsers connected to the same Web Presentation Engine.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch17-t03" data-title="Web File Transfer" data-kind="practice" data-objective="Web File Transfer" data-sources="t1-release t1-timeline">
+  <article class="slide" id="ch17-t03-s01">
+    <h2>Web File Transfer</h2>
+    <p class="claim">The UI Session has two methods to move files between the Runtime and the web client.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Download:</strong> from the Runtime to the client device.</li>
+          <li><strong>Upload:</strong> from the client device to the Runtime.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Setup:</strong> Add a UI Session to the project and assign it to the <strong>Session</strong> property of the Web Presentation Engine. The two methods are on that UI Session.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch17-t04" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m16">
+  <article class="slide" id="ch17-t04-s01">
+    <h2>Exercise 1 — Session Variables across Sessions &amp; Panels</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Right-click the <strong>UI</strong> folder and add <strong>New → UI Session</strong> (<code>UISession1</code>). In its Properties pane, add a variable named <code>SessionVariable</code>.</li>
+          <li>Set the <strong>Session</strong> property of both <strong>NativePresentationEngine</strong> and <strong>WebPresentationEngine</strong> to <code>UISession1</code>.</li>
+          <li>Create two panels, <code>Screen1</code> and <code>Screen2</code>, with a <strong>NavigationPanel</strong> to switch between them. Add a <code>ModelVariable</code> to the Model folder and a <code>PanelVariable</code> to <code>Screen1</code>.</li>
+          <li>On <code>Screen1</code>, add three TextBoxes and dynamic-link their <strong>Text</strong> to the <code>ModelVariable</code>, the <code>SessionVariable</code> (via <code>Aliases &gt; {Session} &gt; Session &gt; UI Session &gt; UISession1</code>), and the <code>PanelVariable</code>.</li>
+          <li>Run the emulator and open multiple web instances, at the IP address and port of the WebPresentationEngine (e.g., <code>http://127.0.0.1:8080</code>).</li>
+          <li>Verify behaviour: the Model variable is identical everywhere; the Session variable differs per session but is kept when navigating panels; the Panel variable differs per session and resets on panel change.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

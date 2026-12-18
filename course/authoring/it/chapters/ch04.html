@@ -1,0 +1,58 @@
+<section data-topic="ch04-t01" data-title="Compatibilità e backup del progetto" data-kind="practice" data-objective="Compatibilità e backup del progetto" data-sources="t1-projects t1-backup t1-release">
+  <article class="slide" id="ch04-t01-s01">
+    <h2>Compatibilità e backup del progetto</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Upgrade</h4>
+          <ul>
+            <li>I progetti creati con una versione precedente di Studio possono essere aperti con versioni successive</li>
+            <li>Studio aggiorna automaticamente il progetto e tutti i suoi moduli alla versione corrente</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Downgrade</h4>
+          <ul>
+            <li>I progetti creati con versioni più recenti di Studio non possono essere aperti con versioni precedenti</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <h4>Backup</h4>
+        <p><code>%localappdata%\Rockwell Automation\FactoryTalk Optix\FTOptixStudio\Backups\</code></p>
+        <div class="cols">
+          <div class="stack">
+            <p><strong>Automatic</strong><br>contengono gli ultimi tre backup, eseguiti al salvataggio del progetto</p>
+          </div>
+          <div class="stack">
+            <p><strong>Upgrade</strong><br>eseguito quando si aggiorna il progetto per renderlo compatibile con una versione più recente</p>
+          </div>
+          <div class="stack">
+            <p><strong>Recovery</strong><br>eseguito quando viene aperto un progetto corrotto e si tenta la riparazione</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch04-t02" data-title="Struttura del progetto" data-kind="practice" data-objective="Struttura del progetto" data-sources="t1-source-format">
+  <article class="slide" id="ch04-t02-s01">
+    <h2>Struttura del progetto</h2>
+    <p class="claim">Contenuto della cartella di progetto</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <tbody>
+            <tr><td><strong>File .optix</strong></td><td>informazioni sugli elementi del progetto</td></tr>
+            <tr><td><strong>File .optix.design</strong></td><td>informazioni sugli elementi accessori richiesti solo in fase di progettazione.</td></tr>
+            <tr><td><strong>Cartella Nodes</strong></td><td>contiene un file YAML per ogni nodo che ne descrive il relativo information model</td></tr>
+            <tr><td><strong>Cartella ProjectFiles</strong></td><td>contiene tutti i file usati nel progetto, inclusi immagini, font e documenti.</td></tr>
+            <tr><td><strong>Sottocartella NetSolution</strong></td><td>contiene tutti i file usati per creare script C# personalizzati</td></tr>
+            <tr><td><strong>Sottocartella PKI</strong></td><td>cartella Public Key Infrastructure, usata per gestire i certificati di sicurezza per OPC-UA</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>

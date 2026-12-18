@@ -1,0 +1,195 @@
+<section data-topic="ch11-t01" data-title="Comandi, metodi ed eventi" data-kind="practice" data-objective="Comandi, metodi ed eventi" data-sources="t1-legacy-m06 t1-historical-pdf t1-events t1-methods">
+  <article class="slide" id="ch11-t01-s01">
+    <h2>Comandi, metodi ed eventi</h2>
+    <p class="claim">In FT Optix gli <strong>eventi</strong> attivano <strong>comandi</strong> o <strong>metodi</strong>. È il modello di interazione fondamentale: succede qualcosa (evento) e qualcosa risponde (comando/metodo).</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>User clicks button  →  MouseClick Event fires  →  Command executes (e.g., Open Dialog)</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>Idea chiave:</strong> Gli eventi sono l'<em>innesco</em>, comandi e metodi sono l'<em>azione</em>. Un evento può attivare più comandi, eseguiti in sequenza.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch11-t02" data-title="Tipi di evento" data-kind="practice" data-objective="Tipi di evento" data-sources="t1-legacy-m06 t1-historical-pdf t1-events">
+  <article class="slide" id="ch11-t02-s01">
+    <h2>Tipi di evento</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Tipo di evento</th><th>Descrizione</th><th>Esempio</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Native Event</strong></td><td>Scatta quando l'utente interagisce direttamente con gli oggetti della UI.</td><td>MouseClick, MouseDown, MouseUp</td></tr>
+            <tr><td><strong>Changed Event</strong></td><td>Scatta quando cambia il valore di una variabile o di una proprietà.</td><td>Il valore di un tag aggiornato dal PLC attiva un'azione.</td></tr>
+            <tr><td><strong>Transitioned Event</strong></td><td>Scatta quando un valore soddisfa una condizione (Equal to, Greater than, Less than…).</td><td>La variabile diventa uguale a <code>1</code> → attiva un comando.</td></tr>
+            <tr><td><strong>Range Transitioned Event</strong></td><td>Scatta quando un valore entra o esce da un intervallo numerico definito.</td><td>La temperatura supera 80 °C → mostra un avviso.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Usa <strong>Changed Event</strong> quando ti interessa <em>qualsiasi</em> cambiamento. Usa <strong>Transitioned Event</strong> quando vuoi reagire solo a una transizione di stato <em>specifica</em> (es. 0 → 1, non 1 → 0).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t02-s02">
+    <h2>Eventi predefiniti e personalizzati</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ul>
+          <li>Gli <strong>eventi predefiniti</strong> sono già nell'oggetto (es. un Button o un Checkbox espone MouseClick e simili; un'Image espone MouseDown e MouseUp).</li>
+          <li>Gli <strong>eventi personalizzati</strong> li configuri tu su una variabile o una proprietà: <strong>Changed</strong>, <strong>Transitioned</strong> e <strong>Range Transitioned</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t02-s03">
+    <h2>Creare un evento su un valore</h2>
+    <p class="claim">Fai clic destro su una variabile o una proprietà nel pannello Properties e scegli <strong>New →</strong> l'evento che ti serve, poi aggiungi un metodo con l'icona <strong>+</strong>:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Changed event</strong> — scatta a ogni cambio di valore.</li>
+          <li><strong>Transitioned event</strong> — scegli la proprietà <em>Transition</em> e il valore di riferimento (fisso o con un Dynamic Link).</li>
+          <li><strong>Range transitioned event</strong> — imposta <em>Transition</em> su <code>In</code> o <code>Out</code>, Exclusive o Inclusive, e un intervallo <strong>From</strong>/<strong>To</strong> (es. In 40–60 scatta quando il valore entra nell'intervallo).</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Nota:</strong> Range Transitioned richiede un valore <strong>numerico</strong>, quindi non è disponibile sulle proprietà non numeriche (es. una stringa).</p>
+      </div>
+      <div class="note warn">
+        <p><strong>Attenzione:</strong> se usi un <strong>tag del controllore</strong> in un evento su un valore, a runtime il tag viene <strong>sempre letto e aggiornato</strong>, anche se il suo valore non compare in nessuno schermo. Tieni conto del carico di comunicazione in più.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch11-t03" data-title="Tipi di metodo" data-kind="practice" data-objective="Tipi di metodo" data-sources="t1-legacy-m06 t1-historical-pdf t1-methods">
+  <article class="slide" id="ch11-t03-s01">
+    <h2>Tipi di metodo</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Global Commands</h4>
+          <p>Comandi già inclusi, disponibili in tutto il progetto. Eseguono operazioni a livello di sistema.</p>
+          <ul>
+            <li>Change User</li>
+            <li>Open Dialog</li>
+            <li>Set Variable Value</li>
+            <li>Increment Value</li>
+            <li>Toggle</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Local Methods</h4>
+          <p>Metodi che appartengono a un oggetto specifico ed eseguono operazioni nel contesto di quell'oggetto.</p>
+          <ul>
+            <li>Log (del DataLogger) — registra un dato a comando</li>
+            <li>Refresh (della DataGrid) — aggiorna i dati mostrati</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Nota:</strong> I Global Commands si trovano sotto <strong>Commands</strong>, divisi per categoria (es. <strong>Core Commands</strong>, <strong>UI Commands</strong>, <strong>Variable Commands</strong>), nella configurazione dell'evento. Ai Local Methods si arriva dall'albero degli oggetti, navigando fino all'oggetto specifico.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t03-s02">
+    <h2>Metodi locali e globali</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Tipo</th><th>Ambito</th><th>Definito da</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Metodi locali</strong></td><td>Il singolo oggetto o tipo che li definisce.</td><td>Allarmi, Logger, Database e alcuni oggetti grafici (es. <em>Acknowledge all</em> su un allarme).</td></tr>
+            <tr><td><strong>Metodi globali</strong></td><td>Disponibili da qualsiasi nodo del progetto.</td><td>Divisi in categorie: <strong>Variable</strong>, <strong>Core</strong>, <strong>Alarm</strong>, <strong>UI</strong>, <strong>Recipe</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t03-s03">
+    <h2>Com'è fatto un metodo</h2>
+    <p class="claim">Un metodo collegato a un evento può esporre:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Properties</strong> — la configurazione del metodo stesso.</li>
+          <li><strong>Input arguments</strong> — i valori passati quando si verifica l'evento (es. la variabile da modificare o un valore da impostare). Fissi o dinamici.</li>
+          <li><strong>Output arguments</strong> — i valori restituiti dal metodo. Fissi o dinamici.</li>
+        </ul>
+        <p>Un solo evento può eseguire <strong>più metodi</strong>: partono nell'ordine in cui sono elencati nella sezione <strong>Events</strong> del pannello Properties.</p>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> quando un evento ha più di un metodo, vengono eseguiti <strong>in modo sincrono, in sequenza</strong>. Se un metodo <strong>fallisce</strong> (eccezione o errore), i <strong>metodi successivi vengono eseguiti lo stesso</strong>. L'ordine conta: metti prima le azioni necessarie alle altre e tieni conto dei metodi che possono fallire.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch11-t04" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m06 t1-historical-pdf t1-events t1-methods t1-dialog t1-idle">
+  <article class="slide" id="ch11-t04-s01">
+    <h2>Esercizio 1 — Button con Open Dialog</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea un nuovo <strong>Dialog</strong> con una Label e un pulsante di chiusura.</li>
+          <li>In uno Screen, aggiungi un <strong>Button</strong>.</li>
+          <li>Sul pulsante, aggiungi un metodo all'evento <strong>MouseClick</strong>.</li>
+          <li>Configura il comando: <strong>UI Commands → Open Dialog</strong>.</li>
+          <li>Scegli come destinazione il dialog che hai creato.</li>
+          <li>Esegui il progetto: cliccando il pulsante si deve aprire il dialog.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t04-s02">
+    <h2>Esercizio 2 — Transitioned Event</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea una variabile <code>MySwitch</code> (Boolean, valore predefinito <code>false</code>).</li>
+          <li>Su un oggetto della UI, aggiungi un <strong>Transitioned Event</strong> su <code>MySwitch</code>.</li>
+          <li>Configura la transizione: <strong>Transition</strong> = <code>Equal to</code>, <strong>Value</strong> = <code>true</code>.</li>
+          <li>Come comando, usa <strong>Set Variable Value</strong> o il metodo <strong>Close</strong> di un dialog.</li>
+          <li>Aggiungi un Toggle button per cambiare <code>MySwitch</code> a runtime.</li>
+          <li>Verifica che l'evento scatti solo nel passaggio <code>false → true</code>, non in <code>true → false</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t04-s03">
+    <h2>Esercizio 3 — ScreenSaver con Idle Timeout</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea un nuovo <strong>Dialog</strong> chiamato <code>ScreenSaver</code>, con una grafica riconoscibile.</li>
+          <li>Nell'albero del progetto, fai clic destro sulla cartella <strong>UI</strong> e aggiungi un oggetto <strong>UI Session</strong>.</li>
+          <li>Imposta <strong>Inactivity timeout duration</strong> (es. 10 secondi per la prova) e <strong>Inactivity timeout active</strong> = <code>True</code>.</li>
+          <li>Configura l'<strong>IdleTimeoutEvent</strong> della UI Session: come comando, usa <strong>Open Dialog</strong> per mostrare il dialog <code>ScreenSaver</code>.</li>
+          <li>Nelle proprietà del <strong>Presentation Engine</strong>, assegna la tua UI Session a <strong>Session</strong>.</li>
+          <li>Esegui il progetto: dopo 10 secondi senza interazioni deve comparire lo screensaver.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch11-t04-s04">
+    <h2>Esercizio 4 — Changed e Range Transitioned Event (registro degli orari)</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea tre variabili nel Model: <code>Variable1</code> (numerica, comandata da uno SpinBox), <code>Variable2</code> e <code>Variable3</code> (ognuna contiene un orario, mostrato in una TextBox).</li>
+          <li>Clic destro su <code>Variable1</code> → <strong>New → Changed event</strong>. Aggiungi il metodo <strong>Commands/Variable commands/Set variable value</strong> con <em>VariableToModify</em> = <code>Variable2</code> e <em>Value</em> = <code>EventArguments/Time</code> dell'evento.</li>
+          <li>Clic destro su <code>Variable1</code> → <strong>New → Range transitioned event</strong>; imposta <strong>Transition = In (Inclusive)</strong>, <strong>From = 40</strong>, <strong>To = 60</strong>. Aggiungi lo stesso metodo <em>Set variable value</em>, che scrive <code>EventArguments/Time</code> in <code>Variable3</code>.</li>
+          <li>Avvia l'emulatore. Ogni cambio di valore aggiorna <code>Variable2</code> con il Changed event; quando il valore entra nell'intervallo 40–60, il Range transitioned event aggiorna anche <code>Variable3</code>: osserva le TextBox.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

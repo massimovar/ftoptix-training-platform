@@ -1,0 +1,289 @@
+{
+  "title": "Day 2 - UI Advanced, Data Logging & Types",
+  "description": "OOP types, aliases, layouts, DialogBox, animations, trends, sessions, loggers, reports, 21 CFR Part 11",
+  "questions": [
+    {
+      "type": "single-choice",
+      "question": "In FactoryTalk Optix, what OOP element is considered a 'type' for instances?",
+      "options": [
+        "Object",
+        "Class",
+        "Method",
+        "Variable",
+        "Property"
+      ],
+      "answer": 1,
+      "explanation": "A Class is the core element in OOP that serves as a type for instances. Objects are instances of a class."
+    },
+    {
+      "type": "multi-choice",
+      "question": "How can you transform an object into a custom type in Optix?",
+      "options": [
+        "Drag & Drop into Types View panel",
+        "Right click > Refactor > Transform instance into type",
+        "Copy and paste the object",
+        "Export to library"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Both drag & drop to Types View and the Refactor menu option allow you to transform an instance into a type, creating reusable objects."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is an Alias in FactoryTalk Optix?",
+      "options": [
+        "A backup copy of a variable",
+        "A reference that allows reusable graphics to connect to different instances",
+        "A type of dynamic link converter",
+        "A database connection string",
+        "A special type of NetLogic variable"
+      ],
+      "answer": 1,
+      "explanation": "An Alias is a reference mechanism that allows the same reusable graphic to display values from different instances of a type."
+    },
+    {
+      "type": "multi-choice",
+      "question": "Which property allows you to set an alias at runtime for Panels?",
+      "options": [
+        "Open Dialog command",
+        "Change Panel command",
+        "Panel Loader properties",
+        "Navigation Panel properties"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Aliases at runtime can be set through Open Dialog command, Change Panel command, Navigation Panel properties, and Panel Loader properties."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the main difference between Panel Loader and Navigation Panel?",
+      "options": [
+        "Panel Loader displays panels while Navigation Panel creates tabs",
+        "Navigation Panel requires NetLogic while Panel Loader doesn't",
+        "Panel Loader only works with custom types",
+        "Navigation Panel cannot hide tabs",
+        "Panel Loader is faster than Navigation Panel"
+      ],
+      "answer": 0,
+      "explanation": "Panel Loader displays panels using the 'Change panel' method, while Navigation Panel automatically organizes panels into navigable tabs."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which layout automatically arranges content in a grid pattern?",
+      "options": [
+        "Horizontal Layout",
+        "Vertical Layout",
+        "Grid Layout",
+        "Scale Layout",
+        "Wrap Layout"
+      ],
+      "answer": 2,
+      "explanation": "Grid Layout automatically arranges content based on a configured grid pattern with columns and rows."
+    },
+    {
+      "type": "single-choice",
+      "question": "In Grid Layout, what does '1fr' notation represent?",
+      "options": [
+        "1 pixel",
+        "1 frame unit (dynamic relative sizing)",
+        "1 fixed ratio",
+        "1 footer reference",
+        "1 fractional percentage"
+      ],
+      "answer": 1,
+      "explanation": "The 'fr' notation stands for frame units, allowing dynamic relative sizing. 1fr = 1 unit, 2fr = 2 frame units, etc."
+    },
+    {
+      "type": "multi-choice",
+      "question": "What are the two Fill Mode options for Scale Layout? (Select all correct)",
+      "options": [
+        "Fit",
+        "Stretch",
+        "None of the above",
+        "Not applicable"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Fit maintains the original aspect ratio while Stretch ignores aspect ratio and can result in distortion."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which container is used for popup displays in Optix?",
+      "options": [
+        "Dialog Panel",
+        "Popup Box",
+        "DialogBox",
+        "Alert Window",
+        "Modal Container"
+      ],
+      "answer": 2,
+      "explanation": "DialogBox is the container used for popup displays in Optix. It must be a type and is displayed on the highest Z-level of the MainWindow."
+    },
+    {
+      "type": "single-choice",
+      "question": "What method is exposed by DialogBox to close it?",
+      "options": [
+        "Close",
+        "executeCommand()",
+        "sendRequest()",
+        "initializeObject()"
+      ],
+      "answer": 0,
+      "explanation": ""
+    },
+    {
+      "type": "single-choice",
+      "question": "Which animation type executes multiple animations at the same time?",
+      "options": [
+        "Sequential animation",
+        "Parallel animation",
+        "Number animation",
+        "Behavior animation",
+        "Simultaneous animation"
+      ],
+      "answer": 1,
+      "explanation": "Parallel animation is a container that executes multiple animations at the same time (in parallel)."
+    },
+    {
+      "type": "single-choice",
+      "question": "What happens to the actual variable value when an animation is applied?",
+      "options": [
+        "The value is permanently modified",
+        "The animation is just an overlay before rendering - the real value is untouched",
+        "The value is temporarily stored in cache",
+        "The animation replaces the variable",
+        "The value is duplicated for animation purposes"
+      ],
+      "answer": 1,
+      "explanation": "Animations are just an 'overlay' added before rendering. The 'real' value of the variable is left untouched by the animation."
+    },
+    {
+      "type": "single-choice",
+      "question": "What type of Trend purges data on application exit?",
+      "options": [
+        "Historical Trend",
+        "Database Trend",
+        "Real-time Trend",
+        "Logger Trend",
+        "Persistent Trend"
+      ],
+      "answer": 2,
+      "explanation": "Real-time Trends show data in the Trend window that will be purged on exit, unlike Historical Trends which retrieve data from a DataLogger."
+    },
+    {
+      "type": "single-choice",
+      "question": "To configure a Historical Trend, which component is required?",
+      "options": [
+        "ODBC Database",
+        "DataLogger",
+        "NetLogic script",
+        "Session Variable",
+        "Embedded Database"
+      ],
+      "answer": 1,
+      "explanation": "Historical Trends require a DataLogger to save historical data. Pens are associated to DataLogger > Variables to Log > Last Value."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the scope of a Session Variable?",
+      "options": [
+        "Project context - same value across all sessions",
+        "Panel context - different per session but lost on panel change",
+        "Session context - different per session and retained on panel change",
+        "Global context - shared across all applications",
+        "Runtime context - only exists during execution"
+      ],
+      "answer": 2,
+      "explanation": "Session variables belong to the Session context, meaning different sessions show different values, but when you change panels the value is retained within that session."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which variable type is lost when changing panels?",
+      "options": [
+        "Model variables",
+        "CommDriver variables",
+        "Panel variables",
+        "Session variables",
+        "Global variables"
+      ],
+      "answer": 2,
+      "explanation": "Panel variables belong to the Panel context, so different sessions show different values, but when you change the panel the value is lost."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is a 'Changed Event' in FactoryTalk Optix?",
+      "options": [
+        "An event triggered when a panel changes",
+        "A custom event configured in the Property Panel",
+        "A native MouseClick event",
+        "A NetLogic method",
+        "An alarm state transition"
+      ],
+      "answer": 1,
+      "explanation": "Changed Event, Transitioned Event, and Range Transitioned Event are custom events configured in the Property Panel, unlike native events in the Event View."
+    },
+    {
+      "type": "single-choice",
+      "question": "Where can you configure native events like MouseClick?",
+      "options": [
+        "Property Panel",
+        "Dynamic Link window",
+        "Event View",
+        "Session Variables",
+        "Command Manager"
+      ],
+      "answer": 2,
+      "explanation": "Native events like MouseClick, MouseDown, and MouseUp are configured in the Event View, not the Property Panel."
+    },
+    {
+      "type": "multi-choice",
+      "question": "What placeholder syntax is used for indexing variables in dynamic links? (Select all correct)",
+      "options": [
+        "{0}",
+        "{#placeholder_identifier}",
+        "None of the above",
+        "Not applicable"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Variables can be indexed using {0} placeholder (numeric index), {index_number}, and {#placeholder_identifier} placeholders."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which converter performs linear conversion using the equation y = mx + q?",
+      "options": [
+        "Engineering Unit converter",
+        "Linear converter",
+        "Key-Value converter",
+        "Expression evaluator",
+        "String formatter"
+      ],
+      "answer": 1,
+      "explanation": "Linear converter performs linear conversion defined by the equation y = mx + q (slope and intercept)."
+    },
+    {
+      "type": "single-choice",
+      "question": "BONUS: What is the most important thing to remember during this training in Prague?",
+      "options": [
+        "Coffee (and Czech beer) breaks are mandatory for optimal learning",
+        "Dynamic Links solve everything",
+        "Always blame the PLC when something does not work",
+        "The instructor is always right (especially when he is not)",
+        "There are no stupid questions (only stupid answers)"
+      ],
+      "answer": 0,
+      "explanation": "Remember: a well-caffeinated (and well-hydrated) engineer is a productive engineer! Prague has excellent coffee AND beer. Take breaks during intense training sessions. Na zdravi!",
+      "bonus": true
+    }
+  ]
+}

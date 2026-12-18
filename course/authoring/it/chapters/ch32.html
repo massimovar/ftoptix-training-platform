@@ -1,0 +1,105 @@
+<section data-topic="ch32-t01" data-title="Tastiera virtuale" data-kind="practice" data-objective="Tastiera virtuale" data-sources="t1-historical-pdf t1-timeline t2-keyboard">
+  <article class="slide" id="ch32-t01-s01">
+    <h2>Tastiera virtuale</h2>
+    <p class="claim">Sceglila nel Presentation Engine, in <strong>Virtual keyboard</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Opzione</th><th>Tastiera</th></tr></thead>
+          <tbody>
+            <tr><td><strong>None</strong></td><td>Nessuna tastiera sullo schermo</td></tr>
+            <tr><td><strong>Built-in</strong></td><td>Quella predefinita, solo nel Native Presentation Engine</td></tr>
+            <tr><td><strong>Custom</strong></td><td>Le tastiere del tuo progetto, nel Native e nel Web Presentation Engine</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch32-t02" data-title="Tastiere personalizzate" data-kind="practice" data-objective="Tastiere personalizzate" data-sources="t1-historical-pdf t1-timeline t2-keyboard t2-keyboard-details">
+  <article class="slide" id="ch32-t02-s01">
+    <h2>Creare una tastiera</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Clicca con il destro su <strong>UI → Keyboards</strong> e seleziona <strong>New → Keyboard</strong>, oppure importane una dalla Template Library.</li>
+          <li>Aggiungi un <strong>Keyboard text button</strong> per ogni carattere e inseriscilo in <strong>Key</strong>.</li>
+          <li>Aggiungi un <strong>Keyboard symbol button</strong> per ogni azione e selezionala in <strong>Symbol</strong>: Enter, Shift, Backspace, Delete, Space o una freccia.</li>
+          <li>Aggiungi altri oggetti della UI per cambiare l'aspetto.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>NumberSign:</strong> Questo simbolo cambia il segno di un numero (+/-).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch32-t02-s02">
+    <h2>Proprietà della tastiera</h2>
+    <p class="claim">Seleziona la tastiera e imposta queste proprietà.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Proprietà</th><th>A cosa serve</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Locales</strong></td><td>Lingue della tastiera: Optix cambia tastiera con la lingua</td></tr>
+            <tr><td><strong>Keyboard type</strong></td><td>Alphanumeric, Numeric o Custom</td></tr>
+            <tr><td><strong>Keyboard type name</strong></td><td>Nome di una tastiera Custom</td></tr>
+            <tr><td><strong>Preedit control</strong></td><td>Oggetto che mostra il testo prima che arrivi al campo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch32-t02-s03">
+    <h2>Controllare prima il valore</h2>
+    <p class="claim">Con un <strong>Preedit control</strong>, l'utente controlla il valore prima di inviarlo al campo.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Aggiungi una Text box alla tastiera e selezionala in <strong>Preedit control</strong>.</li>
+          <li>Aggiungi i tuoi controlli, come la lunghezza o un'espressione regolare.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Unità e limiti:</strong> La tastiera può mostrare <strong>EngineeringUnit</strong> ed <strong>EURange</strong> della variabile.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch32-t03" data-title="Tastiera per un controllo" data-kind="practice" data-objective="Tastiera per un controllo" data-sources="t1-historical-pdf t1-timeline t2-keyboard-open">
+  <article class="slide" id="ch32-t03-s01">
+    <h2>Tastiera per un controllo</h2>
+    <p class="claim">Di default, un controllo apre la tastiera Numeric o Alphanumeric. Per sceglierne un'altra:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Seleziona il controllo, come una Spin box.</li>
+          <li>Nelle Properties, clicca <strong>(+)</strong> e seleziona <strong>Keyboard</strong>.</li>
+          <li>Seleziona la tua tastiera in <strong>Keyboard type</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Altri oggetti:</strong> Il comando <strong>UI Commands → Open virtual keyboard</strong> la apre da oggetti senza un campo di testo.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch32-t04" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-historical-pdf t1-timeline t2-keyboard t2-keyboard-details">
+  <article class="slide" id="ch32-t04-s01">
+    <h2>Esercizio 1 — Tastiera numerica</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nella cartella Model, crea un'Analog variable <strong>Setpoint</strong> in °C con un intervallo da 0 a 90 e collegala a una Spin box.</li>
+          <li>Importa dalla Template Library una tastiera numerica con preedit.</li>
+          <li>Aggiungi due Label alla tastiera, per l'unità e il limite massimo.</li>
+          <li>Nel Native Presentation Engine, imposta <strong>Virtual keyboard</strong> su <strong>Custom</strong>.</li>
+          <li>Aggiungi <strong>Keyboard</strong> alla Spin box e seleziona la tua tastiera.</li>
+          <li>Avvia il progetto, inserisci un valore e confermalo con Enter.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

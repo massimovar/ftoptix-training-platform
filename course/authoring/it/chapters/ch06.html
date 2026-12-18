@@ -1,0 +1,383 @@
+<section data-topic="ch06-t01" data-title="Variabili del Model" data-kind="practice" data-objective="Variabili del Model" data-sources="t1-legacy-m02">
+  <article class="slide" id="ch06-t01-s01">
+    <h2>Variabili del Model</h2>
+    <p class="claim">Le variabili definite sotto il nodo <strong>Model</strong> sono il livello dati interno del progetto. Hanno due scopi principali:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Memorizzare lo <strong>stato interno dell'applicazione</strong>, che non appartiene a nessun PLC.</li>
+          <li>Fare da <strong>ponte</strong> tra un Communication Driver e la UI — la stessa pagina funziona con PLC di produttori diversi: basta ricollegare il tag del Model.</li>
+        </ul>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <h4>Variable <span class="badge">Standard</span></h4>
+          <p>Un tag generico. Quando lo crei, scegli il <strong>tipo di dato</strong> desiderato (Boolean, Int32, Float, String, ecc.).</p>
+        </div>
+        <div class="col">
+          <h4>Analog Variable</h4>
+          <p>Estende una variabile standard con la proprietà <strong>Engineering Unit</strong>, che permette al Measurement System di convertire i valori automaticamente (es. °C ↔ °F).</p>
+        </div>
+        <div class="col">
+          <h4>Object <span class="badge">UDT</span></h4>
+          <p>Uno <strong>Structured Tag</strong> (User Defined Type). Raggruppa variabili correlate in un unico oggetto — come una UDT nella programmazione PLC.</p>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Usare le variabili del Model come livello di astrazione rende l'HMI portabile — puoi sostituire il Communication Driver senza toccare la UI.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t02" data-title="Communication Driver" data-kind="practice" data-objective="Communication Driver" data-sources="t1-legacy-m02 t1-drivers">
+  <article class="slide" id="ch06-t02-s01">
+    <h2>Configurazione del driver</h2>
+    <p class="claim">I Communication Driver permettono a FT Optix di <strong>scambiare i valori dei tag</strong> con un PLC e di <strong>importare i tag</strong> dall'applicazione PLC.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li><strong>Aggiungi un oggetto Communication Driver</strong> — così scegli il protocollo (RA Ethernet/IP, Siemens S7, Modbus TCP, ecc.).</li>
+          <li><strong>Aggiungi uno o più oggetti Station</strong> sotto il driver — ogni Station rappresenta la connessione a un PLC e ne contiene la configurazione (indirizzo IP, slot, rack, ecc.).</li>
+        </ol>
+      </div>
+      <div class="note warn">
+        <p><strong>Nota:</strong> Alcuni driver permettono di scegliere tra trasporto <strong>seriale</strong> ed <strong>ethernet</strong>. Per esempio, la proprietà <strong>Protocol</strong> del driver Modbus offre sia <em>Modbus TCP</em> (ethernet) sia <em>Modbus RTU</em> (seriale).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch06-t02-s02">
+    <h2>Gerarchia Driver → Station</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <pre><code>CommDrivers/
+├── RAEtherNet_IPDriver1/
+│   ├── RAEtherNet_IPStation1   (PLC @ 192.168.1.10)
+│   └── RAEtherNet_IPStation2   (PLC @ 192.168.1.11)
+└── ModbusDriver1/
+    └── ModbusStation1          (Device @ 192.168.1.20)</code></pre>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t03" data-title="Tag Importer" data-kind="practice" data-objective="Tag Importer" data-sources="t1-legacy-m02">
+  <article class="slide" id="ch06-t03-s01">
+    <h2>Tag Importer</h2>
+    <p class="claim">Dopo aver configurato una Station, usa il <strong>Tag Importer</strong> per portare i tag del PLC nel progetto. Sono disponibili due modalità:</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <thead><tr><th>Modalità</th><th>Origine</th><th>Quando usarla</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Offline</strong></td><td>File di esportazione generato dal software di programmazione del PLC (es. L5X da Studio 5000)</td><td>Il PLC non è raggiungibile fisicamente; hai un file di esportazione.</td></tr>
+            <tr><td><strong>Online</strong></td><td>Legge i tag direttamente da un PLC in funzione</td><td>Il PLC è online e il Communication Driver supporta il browsing online.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Buono a sapersi:</strong> Il numero di tag scambiati con il PLC <strong>NON</strong> è conteggiato dal license manager di FT Optix. Puoi importare tutti i tag PLC che ti servono senza effetti sulla taglia della licenza.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t04" data-title="Importazione dei tag a runtime" data-kind="practice" data-objective="Importazione dei tag a runtime" data-sources="t1-legacy-m02 t1-cheat-plc-import">
+  <article class="slide" id="ch06-t04-s01">
+    <h2>Importazione dei tag a runtime</h2>
+    <p class="claim">Alcuni Communication Driver supportano l'importazione dei tag <strong>a runtime</strong> tramite un NetLogic. È utile negli scenari dinamici, in cui l'elenco dei tag non è noto a design time.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Driver supportati</h4>
+          <ul>
+            <li>RA Ethernet/IP</li>
+            <li>Beckhoff TwinCAT</li>
+            <li>Siemens S7 TIA PROFINET</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Cosa sapere</h4>
+          <ul>
+            <li>I tag filtrati vengono restituiti come <strong>elenco piatto</strong>: importa l'intera struttura o usa nomi univoci.</li>
+            <li>Il driver RA Ethernet/IP non importa a runtime gli attributi estesi dei tag.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Trovi esempi pronti all'uso sul <a href="https://github.com/FactoryTalk-Optix" target="_blank" rel="noopener">GitHub di FactoryTalk-Optix</a>. I NetLogic sono trattati nel capitolo 35.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch06-t04-s02">
+    <h2>Esempio C# — Import a runtime</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <pre><code>[ExportMethod]
+public static void ImportFromRAEthernetIP()
+{
+    var station = Project.Current.Get&lt;FTOptix.RAEtherNetIP.Station&gt;(
+        "CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1");
+
+    // Read the tag list from the PLC
+    station.Browse(out var plcItems, out var prototypes);
+
+    // Keep only the tags you need
+    var tagInstances = FilterTagsToImport(
+        new List&lt;string&gt;() { "Controller Tags/Tank1/Level" }, plcItems);
+
+    if (tagInstances.Length == 0) return;
+
+    // Delete the existing tags, then import the new ones
+    station.Tags.Clear();
+    station.Import(tagInstances, prototypes);
+}</code></pre>
+      <p>Copia il metodo <code>FilterTagsToImport</code> dal <a href="https://github.com/FactoryTalk-Optix/NetLogic_CheatSheet/blob/main/pages/runtime-tags-import.md" target="_blank" rel="noopener">NetLogic CheatSheet</a>.</p>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t05" data-title="Importazione dei tag a design time" data-kind="practice" data-objective="Importazione dei tag a design time" data-sources="t1-cheat-design-import t1-driver-matrix">
+  <article class="slide" id="ch06-t05-s01">
+    <h2>Importazione dei tag a design time</h2>
+    <p class="claim">Alcuni Communication Driver supportano anche l'importazione dei tag <strong>a design time</strong> tramite un NetLogic. È utile per importare in modo programmatico solo i tag di interesse, scelti con una regex o con qualsiasi altra logica C#.</p>
+    <div class="slide-body">
+      <div class="cols wide-first">
+        <div class="col">
+          <h4>Driver supportati</h4>
+          <table>
+            <thead><tr><th>Driver</th><th>File offline</th></tr></thead>
+            <tbody>
+              <tr><td>Beckhoff TwinCAT</td><td>TPY</td></tr>
+              <tr><td>RA Ethernet/IP</td><td>L5X</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col">
+          <h4>Come funziona</h4>
+          <ul>
+            <li>Il NetLogic usa il <strong>Tag Importer</strong> della Station, online o offline.</li>
+            <li>Un metodo di filtro decide, tag per tag, cosa importare.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note warn">
+        <p><strong>Nota:</strong> Funziona solo in FT Optix Studio, non in un'applicazione in esecuzione. I NetLogic sono trattati nel capitolo 35.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch06-t05-s02">
+    <h2>Esempio C# — Filtro con regex</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <pre><code>[ExportMethod]
+public void ImportMotorTags()
+{
+    var station = Project.Current.Get&lt;FTOptix.RAEtherNetIP.Station&gt;(
+        "CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1");
+    var tagImporter = station.TagImporter;
+
+    // Online: read from the PLC. Offline: set tagImporter.FilePath to an L5X file
+    tagImporter.Mode = FetchMode.Online;
+    _ = tagImporter.Import(Filter);   // runs in the background
+}
+
+// Called for every tag: true = import it
+private bool Filter(string symbolName, string type)
+{
+    // Motor1, Motor2, ... and all their members
+    return Regex.IsMatch(symbolName, @"^Motor\d+");
+}</code></pre>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t06" data-title="Creazione manuale dei tag" data-kind="practice" data-objective="Creazione manuale dei tag" data-sources="t1-legacy-m02">
+  <article class="slide" id="ch06-t06-s01">
+    <h2>Creazione manuale dei tag</h2>
+    <p class="claim">Per i driver che <strong>non</strong> usano nomi simbolici per i tag — come <strong>Modbus TCP</strong> — i tag si possono creare manualmente:</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Fai clic con il tasto destro sul nodo <strong>Tags</strong> sotto la Station.</li>
+          <li>Seleziona <strong>New &gt; Modbus tag</strong>.</li>
+          <li>Configura la variabile nel pannello <strong>Properties</strong> (indirizzo del registro, tipo di dato, ecc.).</li>
+        </ol>
+      </div>
+      <div class="note warn">
+        <p><strong>Ricorda:</strong> Gli indirizzi Modbus sono registri numerici, non nomi simbolici. Verifica sempre la mappa dei registri nella documentazione del dispositivo.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t07" data-title="Rinominare i tag" data-kind="practice" data-objective="Rinominare i tag" data-sources="t1-legacy-m02">
+  <article class="slide" id="ch06-t07-s01">
+    <h2>Rinominare i tag</h2>
+    <p class="claim">Sia i <strong>tag del Model</strong> sia i <strong>tag importati dal PLC</strong> si possono rinominare direttamente nell'albero del progetto.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ul>
+          <li>Se il tag è <strong>referenziato</strong> altrove (binding, NetLogic, script), compare un <strong>popup di refactoring</strong> e tutti i riferimenti vengono aggiornati automaticamente.</li>
+          <li>I tag importati e poi rinominati sono contrassegnati dall'indicatore <strong>"Renamed"</strong>, così sai sempre quali tag PLC hanno un nome personalizzato.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Suggerimento:</strong> Rinominare i tag importati non interrompe il collegamento con il PLC — cambia solo il nome visualizzato nel progetto FT Optix.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t08" data-title="Scelta del driver" data-kind="practice" data-objective="Scelta del driver" data-sources="t1-driver-matrix t1-drivers t1-release">
+  <article class="slide" id="ch06-t08-s01">
+    <h2>Come scegliere il driver</h2>
+    <p class="claim">RA EtherNet/IP e il Micro Controller Driver servono famiglie di controllori diverse. Anche gli altri driver si distinguono per come importano i tag e i tipi di dato personalizzati.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Passi</h4>
+          <ol>
+            <li>Identifica modello, firmware e protocollo del controllore.</li>
+            <li>Cerca nella prossima slide la modalità di importazione che ti serve.</li>
+            <li>Verifica strutture, proprietà estese e impostazioni di sicurezza su alcuni tag rappresentativi.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <h4>Buono a sapersi</h4>
+          <ul>
+            <li><strong>RA EtherNet/IP:</strong> controllori Logix, con UDT, AOI e proprietà estese dei tag.</li>
+            <li><strong>Micro Controller:</strong> Micro800, MicroLogix 1400 e SLC-500.</li>
+            <li><strong>Connessioni protette:</strong> password per Siemens; utente, password e certificato per CODESYS.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch06-t08-s02">
+    <h2>Importazione dei tag per driver</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table class="compact">
+        <thead><tr><th>Driver</th><th>Import online</th><th>Import offline</th><th>Tipi custom</th><th>NetLogic a design time</th></tr></thead>
+        <tbody>
+          <tr><td>RA EtherNet/IP</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Micro Controller</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>RA Device Driver</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>TwinCAT</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>CODESYS</td><td>✓</td><td>✓</td><td>Solo offline</td><td>—</td></tr>
+          <tr><td>S7 TIA PROFINET</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>S7TCP</td><td>S7-1200, S7-1500</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>OMRON EtherNet/IP</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>OMRON Fins</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>MELSEC Q</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>MELSEC FX3U</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>Modbus</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Serial port</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t09" data-title="Integrazione con FactoryTalk Design Studio" data-kind="practice" data-objective="Integrazione con FactoryTalk Design Studio" data-sources="t1-features t1-drivers t1-release">
+  <article class="slide" id="ch06-t09-s01">
+    <h2>Integrazione con FactoryTalk Design Studio</h2>
+    <p class="claim">FT Optix può importare i tag offline da un progetto controllore di FactoryTalk Design Studio, prima che il controllore sia distribuito. In seguito, la comunicazione online deve comunque corrispondere ai nomi e alle strutture reali del controllore.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li><strong>Importa</strong> offline le definizioni dei tag dal progetto controllore di Design Studio, compresi i nomi dei dispositivi e i tag a livello di routine.</li>
+          <li><strong>Crea</strong> le pagine su quelle definizioni, prima che l'hardware sia pronto.</li>
+          <li><strong>Risincronizza</strong> i tag importati se il progetto del controllore cambia: finché non lo fai, un tag rinominato nel controllore non dà un valore valido.</li>
+          <li><strong>Verifica</strong> i collegamenti e i valori reali sul controllore distribuito.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t10" data-title="RA Device Driver per PowerFlex" data-kind="practice" data-objective="RA Device Driver per PowerFlex" data-sources="t1-device-driver t1-release">
+  <article class="slide" id="ch06-t10-s01">
+    <h2>RA Device Driver per PowerFlex</h2>
+    <p class="claim">Il RA Device Driver comunica direttamente con gli azionamenti PowerFlex supportati tramite EtherNet/IP, senza un PLC nel percorso dei dati. Può importare online i parametri dell'azionamento.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Azionamenti validati</h4>
+          <ul>
+            <li>PowerFlex 525</li>
+            <li>PowerFlex 755, compresi TS, TR, TL, TM Bus Supply e TM-CBI</li>
+            <li>PowerFlex 6000T</li>
+            <li>PowerFlex 7000</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Limiti</h4>
+          <ul>
+            <li>Sono garantiti solo i parametri della <strong>DPI Port 0</strong>.</li>
+            <li>Collega un solo FT Optix Runtime a ogni azionamento.</li>
+            <li>PowerFlex 7000 può richiedere un timeout di 300 secondi.</li>
+            <li>I timestamp di fault e warning non sono supportati.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Nota:</strong> Non confonderlo con <em>Direct Drives Connectivity</em>, la soluzione precedente basata su script, che funziona solo su Windows. Controlla sempre modello e firmware dell'azionamento.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t11" data-title="Aggiornamento dei tag e polling" data-kind="practice" data-objective="Aggiornamento dei tag e polling" data-sources="t1-drivers t3-tags">
+  <article class="slide" id="ch06-t11-s01">
+    <h2>Quando un tag viene aggiornato</h2>
+    <p class="claim">FT Optix legge dal PLC solo i tag in uso. L'intervallo di aggiornamento è il <strong>Dynamic variables polling time</strong> del Presentation Engine. Un tag viene aggiornato quando:</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ul>
+          <li>È mostrato in una pagina aperta in una qualsiasi sessione UI.</li>
+          <li>È usato in un DataLogger o in un EventLogger.</li>
+          <li>È la InputVariable di un Alarm.</li>
+          <li>È aggiunto a una ricetta.</li>
+          <li>Un <strong>evento</strong> è associato al tag, o a una variabile con un dynamic link al tag.</li>
+          <li>Un NetLogic è in ascolto del suo cambio di valore.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Ricorda:</strong> Se nessuna di queste condizioni è soddisfatta, il tag non viene sincronizzato con il PLC, anche se è stato importato.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch06-t11-s02">
+    <h2>Polling time per variabili specifiche</h2>
+    <p class="claim">Con un NetLogic puoi assegnare a un gruppo di variabili un polling time dedicato. Restano sincronizzate anche quando nessuna pagina le usa.</p>
+    <div class="slide-body">
+      <pre><code>private RemoteVariableSynchronizer synchronizer;
+
+public override void Start()
+{
+    var station = Project.Current.Get("CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1");
+
+    // Read these variables every 5 seconds
+    synchronizer = new RemoteVariableSynchronizer(TimeSpan.FromSeconds(5));
+    synchronizer.Add(station.GetVariable("Tags/Controller Tags/Tank1/Level"));
+}
+
+public override void Stop() => synchronizer?.Dispose();</code></pre>
+      <div class="note warn">
+        <p><strong>Nota:</strong> Indica sempre il tempo: senza, le variabili vengono lette alla massima velocità e possono sovraccaricare il PLC. Usalo solo per pochi tag. I NetLogic sono trattati nel capitolo 35.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch06-t12" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m02">
+  <article class="slide" id="ch06-t12-s01">
+    <h2>🛠 Laboratorio pratico</h2>
+    <p class="claim"><strong>Crea tag del Model, aggiungi un driver RA Ethernet/IP e importa i tag da FactoryTalk Logix Echo.</strong></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Nel nodo <strong>Model</strong>, crea una <code>Variable</code> di tipo <code>Int32</code> chiamata <code>TargetLevel</code>.</li>
+          <li>Crea una <code>Analog Variable</code> chiamata <code>Temperature</code> — imposta la sua Engineering Unit su <code>°C</code>.</li>
+          <li>Sotto <strong>CommDrivers</strong>, aggiungi un nuovo <strong>RA Ethernet/IP Driver</strong>.</li>
+          <li>Aggiungi una <strong>Station</strong> e configurala in modo che punti al tuo controllore emulato <strong>FactoryTalk Logix Echo</strong> (es. <code>127.0.0.1</code>).</li>
+          <li>Apri il <strong>Tag Importer</strong> (modalità online) e sfoglia i tag del controllore.</li>
+          <li>Seleziona e importa alcuni tag (es. <code>Tank1/Level</code>, <code>Tank1/Temperature</code>).</li>
+          <li>Rinomina uno dei tag importati e verifica che il popup di refactoring aggiorni tutti i riferimenti.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

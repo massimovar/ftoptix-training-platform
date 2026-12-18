@@ -1,0 +1,212 @@
+<section data-topic="ch23-t01" data-title="System Object" data-kind="practice" data-objective="System Object" data-sources="t1-system-vars t1-system-widgets t1-system-restart">
+  <article class="slide" id="ch23-t01-s01">
+    <h2>System Object</h2>
+    <p class="claim">The System object shows and changes the settings of the device at runtime.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Create one per project: in the Project view, right-click the <strong>System</strong> folder and select <strong>New → System</strong>.</li>
+          <li>Link its variables to your controls with a Dynamic Link.</li>
+          <li>To restart the application from a button, add <strong>Core commands → Restart</strong> to its <strong>MouseClick</strong> event.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Supported devices:</strong> The System object works only on OptixPanel and OptixEdge devices.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t01-s02">
+    <h2>System variables</h2>
+    <p class="claim">The variables of the System object are grouped by category.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Category</th><th>Variables</th></tr></thead>
+          <tbody>
+            <tr><td><strong>DateTime</strong></td><td>Date, time, time zone, NTP server</td></tr>
+            <tr><td><strong>Device</strong></td><td>CPU, memory, storage, firmware, host name</td></tr>
+            <tr><td><strong>Display</strong></td><td>Brightness, resolution, scale, orientation</td></tr>
+            <tr><td><strong>Network interfaces</strong></td><td>DHCP, IP address, mask, gateway, DNS</td></tr>
+            <tr><td><strong>WiFi</strong></td><td>Network name, security mode, password</td></tr>
+            <tr><td><strong>Application</strong></td><td>Blink slow, Blink medium, Blink fast</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Reboot:</strong> Some changes need a reboot of the device, for example the IP address and the time zone.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t01-s03">
+    <h2>Device widgets</h2>
+    <p class="claim">There are ready-made widgets for these settings.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Date and Time:</strong> date, time, time zone, and synchronization with an NTP server.</li>
+          <li><strong>Device Settings:</strong> device name, product information, and diagnostics (CPU, memory, storage).</li>
+          <li><strong>Network Settings:</strong> DHCP, IP address, mask, gateway, and DNS.</li>
+          <li><strong>Load Application:</strong> loads an application on the device from a USB drive.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch23-t02" data-title="Diagnostic Mindset" data-kind="practice" data-objective="Diagnostic Mindset" data-sources="t1-legacy-m17">
+  <article class="slide" id="ch23-t02-s01">
+    <h2>Diagnostic Mindset</h2>
+    <p class="claim">Before opening tools, ask:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li><strong>What changed?</strong> A recent commit, a Studio update, a Windows patch, a new PLC firmware?</li>
+          <li><strong>What's the smallest reproducer?</strong> Can you repeat the bug in the Emulator, or only in production?</li>
+          <li><strong>What does the user see vs what the log says?</strong> Symptom vs cause are often different.</li>
+          <li><strong>Is it deterministic or intermittent?</strong> Intermittent issues usually mean threading, timing, or external systems.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Rule of thumb:</strong> Many "FT Optix bugs" turn out to be PLC tag issues, network problems, or wrong-version libraries. Always check the Output Panel <em>first</em>.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch23-t03" data-title="Output Panel &amp; Logs" data-kind="practice" data-objective="Output Panel &amp; Logs" data-sources="t1-legacy-m17 t1-output-pane t1-system-log t1-logs-parser">
+  <article class="slide" id="ch23-t03-s01">
+    <h2>Output Panel</h2>
+    <p class="claim">The <strong>Output Panel</strong> in Studio is your primary log source during development. At runtime, the same messages go to the runtime log files.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Level</th><th>What it shows</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Error</strong></td><td>Failed operations that the user/system should be aware of.</td></tr>
+            <tr><td><strong>Warning</strong></td><td>Recoverable anomalies: slow query, partial communication failure, fallback used.</td></tr>
+            <tr><td><strong>Info</strong></td><td>Normal operational events: connections opened, alarms triggered, recipes loaded.</td></tr>
+            <tr><td><strong>Verbose</strong></td><td>Two levels, very chatty: only when chasing a specific bug.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Verbose levels:</strong> Enable <strong>Advanced mode</strong>, then show or hide each level with the buttons of the Output Panel. Another button opens the log folder.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t03-s02">
+    <h2>Log File Locations</h2>
+    <p class="claim">The location of the Runtime logs depends on where the application runs.</p>
+    <div class="slide-body">
+      <div class="col">
+        <h3>Emulator</h3>
+        <pre><code>%localappdata%\Rockwell Automation\FactoryTalk Optix\Emulator\Log\&lt;Project name&gt;</code></pre>
+        <h3>Windows device</h3>
+        <pre><code>%localappdata%\Rockwell Automation\FactoryTalk Optix\Application\Log</code></pre>
+        <h3>Linux device</h3>
+        <pre><code>/persistent/log/Rockwell_Automation/FactoryTalk_Optix</code></pre>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t03-s03">
+    <h2>Runtime Logs Parser</h2>
+    <p class="claim">The <a href="https://asem-applicationsoftwareengineers.github.io/OptixRuntimeLogsParser/index.html" target="_blank" rel="noopener">Runtime Logs Parser</a> is a web page that reads the Runtime log files and shows the results in tabs.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Select a <code>*.log</code> file and click <strong>Add File</strong>. Repeat for each file.</li>
+          <li>Click <strong>Parse Logs</strong>.</li>
+          <li>Open the tabs: <strong>License</strong>, <strong>Warnings</strong>, <strong>Errors</strong>, and <strong>UI Timing</strong> (load time of the pages, only with the UI debug logs).</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Privacy:</strong> The page does not send the logs to any server and does not store them.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch23-t04" data-title="Communication errors" data-kind="practice" data-objective="Communication errors" data-sources="t1-ui-errors t1-station-status t1-operation-codes t1-legacy-m17">
+  <article class="slide" id="ch23-t04-s01">
+    <h2>When communication fails</h2>
+    <p class="claim">A control that cannot read or write its tag has a <strong>red outline</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Check the connection to the controller.</li>
+          <li>Check that the tag exists in the controller.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Station Connection Status:</strong> This widget of the Template Libraries shows a green LED when the station is connected, a red one when it is not. Link its <strong>Station</strong> property to the station of the communication driver.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t04-s02">
+    <h2>Operation codes</h2>
+    <p class="claim">Each read or write operation on a tag returns a code that describes the result.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Good</strong></td><td>The operation succeeded.</td></tr>
+            <tr><td><strong>BadNoCommunication</strong></td><td>Timeout, for example of the connection.</td></tr>
+            <tr><td><strong>BadCommunicationError</strong></td><td>The controller returned an error.</td></tr>
+            <tr><td><strong>BadConfigurationError</strong></td><td>Wrong tag configuration, e.g., an invalid address.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch23-t04-s03">
+    <h2>Sync State Changes</h2>
+    <p class="claim">With the <strong>RA EtherNet/IP</strong> driver you may see these INFO lines in the log. They are <strong>not errors</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>Sync State Changes: UPDATING
+Sync State Changes: SYNCHED</code></pre>
+        <ul>
+          <li><strong>UPDATING:</strong> the driver is reading the changes made to the tags and programs of the controller.</li>
+          <li><strong>SYNCHED:</strong> the driver is up to date.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>If they keep repeating:</strong> Something is making online changes to the program in the controller. Check who is online with the controller.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch23-t05" data-title="Common Issues Playbook" data-kind="practice" data-objective="Common Issues Playbook" data-sources="t1-legacy-m17 t1-ui-errors t1-logs-parser">
+  <article class="slide" id="ch23-t05-s01">
+    <h2>Common Issues Playbook</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Symptom</th><th>Likely cause</th><th>First check</th></tr></thead>
+          <tbody>
+            <tr><td>Runtime starts then exits silently</td><td>Missing license / corrupted project</td><td>Log folder, last entries before exit</td></tr>
+            <tr><td>Controls have a red outline</td><td>Controller not connected, or missing tag</td><td>Station Connection Status, then the tag in the controller</td></tr>
+            <tr><td>Slow Screen open</td><td>Large DataGrid query, too many widgets, heavy converter</td><td>UI Timing in the Runtime Logs Parser</td></tr>
+            <tr><td>"Sync State Changes" keeps repeating</td><td>Online changes to the program in the controller</td><td>Who is online with the controller</td></tr>
+            <tr><td>Studio crashes opening project</td><td>Corrupted YAML, library version mismatch</td><td>Restore a previous backup, check library references</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch23-t06" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m17 t1-output-pane">
+  <article class="slide" id="ch23-t06-s01">
+    <h2>Exercise 1 — Read the Output Panel</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Open one of your projects from previous chapters.</li>
+          <li>In the Output Panel, enable <strong>Advanced mode</strong> and show the two <strong>Verbose</strong> levels.</li>
+          <li>Run the project and reproduce a typical user flow.</li>
+          <li>Identify which messages are <em>signal</em> (useful) vs <em>noise</em>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

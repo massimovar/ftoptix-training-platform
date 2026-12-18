@@ -1,0 +1,214 @@
+<section data-topic="ch38-t01" data-title="REST APIs" data-kind="practice" data-objective="REST APIs" data-sources="t1-historical-pdf t1-legacy-m16 t3-http">
+  <article class="slide" id="ch38-t01-s01">
+    <h2>What a REST API is</h2>
+    <p class="claim">With a REST API, Optix exchanges data with other software over HTTP or HTTPS.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Software</th><th>What Optix can do</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ERP, such as SAP</strong></td><td>Read the production orders</td></tr>
+            <tr><td><strong>Weather service</strong></td><td>Read the weather conditions</td></tr>
+            <tr><td><strong>Messaging service</strong></td><td>Send an email or a text message</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Client and server:</strong> Optix is the client and sends the request. The other software is the server and answers.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch38-t01-s02">
+    <h2>Requests and responses</h2>
+    <p class="claim">Each request has an address and a method.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GET</strong></td><td>Reads data</td></tr>
+            <tr><td><strong>POST</strong></td><td>Creates a new item</td></tr>
+            <tr><td><strong>PUT</strong></td><td>Replaces an existing item</td></tr>
+            <tr><td><strong>DELETE</strong></td><td>Deletes an item</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Response:</strong> It has a code, such as 200 (OK) or 404 (not found), and a body, usually in JSON.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch38-t02" data-title="REST API Client" data-kind="practice" data-objective="REST API Client" data-sources="t1-historical-pdf t3-help-rest t3-rest-client t3-rest-methods t3-outputs">
+  <article class="slide" id="ch38-t02-s01">
+    <h2>Add the client</h2>
+    <p class="claim">The <strong>REST API Client</strong> script sends GET, POST, and PUT requests.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Drag <strong>REST API Client</strong> from the Template Library to the <strong>NetLogic</strong> folder.</li>
+          <li>If needed, change <strong>Timeout</strong>: how long Optix waits for the response. The default is 10 seconds.</li>
+          <li>If needed, change <strong>UserAgent</strong>: the name that the server sees. The default is FTOptix.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Other methods:</strong> For DELETE, write your own NetLogic (chapter 35).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch38-t02-s02">
+    <h2>Methods and arguments</h2>
+    <p class="claim">The script has three methods: <strong>Get</strong>, <strong>Post</strong>, and <strong>Put</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Argument</th><th>Method</th><th>What to enter</th></tr></thead>
+          <tbody>
+            <tr><td><strong>apiUrl</strong></td><td>All</td><td>Address of the data</td></tr>
+            <tr><td><strong>queryString</strong></td><td>Get</td><td>Filters, such as <code>id=3&amp;id=5</code></td></tr>
+            <tr><td><strong>requestBody</strong></td><td>Post, Put</td><td>Data to send</td></tr>
+            <tr><td><strong>contentType</strong></td><td>Post, Put</td><td>Format of the data, such as <code>application/json</code></td></tr>
+            <tr><td><strong>bearerToken</strong></td><td>All</td><td>Token, if the server requires it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Output arguments:</strong> <strong>response</strong> is the body, <strong>code</strong> is the result.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch38-t02-s03">
+    <h2>Save the response</h2>
+    <p class="claim">Call the method from an event, then copy the output arguments to your variables.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add <strong>RESTApiClient → Get</strong> to the <strong>MouseClick</strong> event of a button.</li>
+          <li>Enter <strong>apiUrl</strong>, or link it to a variable.</li>
+          <li>In the same event, add <strong>Variable commands → Set variable value</strong>. Select your variable and link <strong>Value</strong> to the <strong>code</strong> output argument.</li>
+          <li>Do the same for <strong>response</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Output arguments:</strong> See chapter 35.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch38-t03" data-title="Use the response" data-kind="practice" data-objective="Use the response" data-sources="t1-historical-pdf t1-legacy-m16 t3-rest-chatgpt t3-rest-example">
+  <article class="slide" id="ch38-t03-s01">
+    <h2>Read the JSON</h2>
+    <p class="claim">With a NetLogic, you can take single values from the response.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>[ExportMethod]
+public void ReadProduct(int code, string response)
+{
+    if (code != 200)
+    {
+        Log.Error("REST", $"The server answered {code}");
+        return;
+    }
+    using var json = JsonDocument.Parse(response);
+    var name = json.RootElement.GetProperty("name").GetString();
+    var price = json.RootElement.GetProperty("data").GetProperty("price").GetDouble();
+    Project.Current.GetVariable("Model/ProductName").Value = name;
+    Project.Current.GetVariable("Model/ProductPrice").Value = price;
+}</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>Library:</strong> Add <code>using System.Text.Json;</code> at the top of the file.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch38-t03-s02">
+    <h2>When a request fails</h2>
+    <p class="claim">Check <strong>code</strong> before you use the data.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Result</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>401, 403</strong></td><td>Wrong or missing credentials</td></tr>
+            <tr><td><strong>404</strong></td><td>Wrong address, or the data does not exist</td></tr>
+            <tr><td><strong>500 or higher</strong></td><td>Problem on the server</td></tr>
+            <tr><td><strong>No code</strong></td><td>Timeout or no network: read the error in the Output Panel</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Try again:</strong> You can repeat a GET. Before you repeat a POST, check the data, or you could create the same item twice.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch38-t04" data-title="Credentials" data-kind="practice" data-objective="Credentials" data-sources="t1-historical-pdf t3-help-secrets t3-rest-chatgpt">
+  <article class="slide" id="ch38-t04-s01">
+    <h2>Protect the credentials</h2>
+    <p class="claim">An <strong>API key</strong> identifies the application. A <strong>bearer token</strong> identifies who sends the request. Keep both secret.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>In the project:</strong> use a variable with data type <strong>Password</strong>, and enable <strong>Encrypt secrets</strong> (chapter 2).</li>
+          <li><strong>On the device:</strong> or use an environment variable, and read it with a NetLogic.</li>
+          <li><strong>Never</strong> write them in the C# code, in a text variable, or in the address: who has the project can read them.</li>
+          <li><strong>Always use HTTPS.</strong></li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>API key in a header:</strong> The REST API Client sends only bearer tokens. For a header such as <code>x-api-key</code>, write your own NetLogic.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch38-t05" data-title="Optix as a REST server" data-kind="practice" data-objective="Optix as a REST server" data-sources="t1-historical-pdf t1-legacy-m16 t3-rest-sample">
+  <article class="slide" id="ch38-t05-s01">
+    <h2>Optix as a REST server</h2>
+    <p class="claim">Optix can also answer requests, with the <a href="https://github.com/FactoryTalk-Optix/REST_WEB_WS_Server" target="_blank" rel="noopener">REST_WEB_WS_Server</a> sample on GitHub.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>It contains a REST server, a web server, and WebSockets.</li>
+          <li>Adapt its C# code to your data and addresses.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Only for tests:</strong> The sample has no login and no HTTPS.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch38-t06" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m16 t1-historical-pdf t3-rest-example">
+  <article class="slide" id="ch38-t06-s01">
+    <h2>Exercise 1 — GET, POST, and PUT</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add the <strong>REST API Client</strong>. In the Model folder, create <strong>Code</strong> (Int32) and <strong>Response</strong> (String), and show them on the screen.</li>
+          <li>Create three buttons, <strong>GET</strong>, <strong>POST</strong>, and <strong>PUT</strong>. Each one calls its method and saves <strong>code</strong> and <strong>response</strong>.</li>
+          <li>GET: address <code>https://api.restful-api.dev/objects</code>, queryString <code>id=3&amp;id=5&amp;id=10</code>.</li>
+          <li>POST: same address, contentType <code>application/json</code>, body <code>{"name": "Pump 1", "data": {"speed": 1200}}</code>.</li>
+          <li>Run the project and click POST. Copy the <strong>id</strong> from the response.</li>
+          <li>PUT: add <code>/</code> and your id to the address, and send the body with a new speed.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch38-t06-s02">
+    <h2>Exercise 2 — Read the JSON</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the Model folder, create <strong>ProductName</strong> (String) and <strong>ProductPrice</strong> (Double), and show them on the screen.</li>
+          <li>Create a Runtime NetLogic with the method <strong>ReadProduct</strong>.</li>
+          <li>Add a button that calls <strong>Get</strong> with the address <code>https://api.restful-api.dev/objects/7</code>.</li>
+          <li>In the same event, call <strong>ReadProduct</strong> and link its inputs to <strong>code</strong> and <strong>response</strong>.</li>
+          <li>Run the project and click: you read "Apple MacBook Pro 16" and 1849.99.</li>
+          <li>Change 7 to 999999: the code is 404, and the Output Panel shows the error.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

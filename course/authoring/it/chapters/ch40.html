@@ -1,0 +1,100 @@
+<section data-topic="ch40-t01" data-title="NodeSet" data-kind="practice" data-objective="NodeSet" data-sources="t1-historical-pdf t1-legacy-m19 t3-help-nodeset-import t3-help-nodeset-export t3-opcua">
+  <article class="slide" id="ch40-t01-s01">
+    <h2>Che cos'è un NodeSet</h2>
+    <p class="claim">Un NodeSet è un file XML che descrive un insieme di nodi OPC UA.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Copiare una parte del progetto</strong> in un altro progetto.</li>
+          <li><strong>Importare i nodi di un server OPC UA</strong> senza una connessione (capitolo 28).</li>
+          <li><strong>Modificare molti nodi in una volta</strong> nel file.</li>
+          <li><strong>Scambiare un modello</strong> con altri software, come UaModeler.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch40-t01-s02">
+    <h2>Esportare e importare</h2>
+    <p class="claim">Clicca con il destro su un nodo nella Project View e apri <strong>NodeSet</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Comando</th><th>Cosa fa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Export to NodeSet</strong></td><td>Salva il nodo e i suoi figli in un file XML</td></tr>
+            <tr><td><strong>Import from NodeSet</strong></td><td>Aggiunge i nodi del file alla cartella Model, o a una sua sottocartella</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Nodo del progetto:</strong> Non puoi esportarlo. Esporta le cartelle che contiene.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch40-t02" data-title="Companion Specifications" data-kind="practice" data-objective="Companion Specifications" data-sources="t1-historical-pdf t1-legacy-m19 t1-companions t1-cheat-companions t3-help-companions">
+  <article class="slide" id="ch40-t02-s01">
+    <h2>Usare una Companion Specification</h2>
+    <p class="claim">Una Companion Specification definisce tipi standard per un genere di macchina o dispositivo, come PackML per le macchine di confezionamento.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Clicca con il destro su una cartella e seleziona <strong>New → All → Companion specifications</strong>.</li>
+          <li>Seleziona il tipo: Optix crea un'istanza.</li>
+          <li>Per aggiungere una parte opzionale, clicca con il destro sull'istanza e seleziona <strong>New → Optional objects</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Già in Studio:</strong> DI, PackML, Machinery, Weihenstephan, PADIM e TMC.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch40-t02-s02">
+    <h2>Aggiungere un'altra specifica</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Scarica il file NodeSet della specifica, per esempio dalla <a href="https://github.com/OPCFoundation/UA-Nodeset" target="_blank" rel="noopener">OPC Foundation su GitHub</a>.</li>
+          <li>Chiudi Studio.</li>
+          <li>Copia il file in <code>Documents\Rockwell Automation\FactoryTalk Optix\CompanionSpecifications</code>.</li>
+          <li>Apri Studio e controlla l'Output: mostra un avviso se il file ha un problema.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Altri file:</strong> Una specifica può averne bisogno di altre. Per esempio, Pumps richiede DI e Machinery.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch40-t03" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t3-help-nodeset-export t3-help-companions">
+  <article class="slide" id="ch40-t03-s01">
+    <h2>Esercizio 1 — Esportare e importare un NodeSet</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nella cartella Model, crea una cartella <strong>Line1</strong> con tre variabili.</li>
+          <li>Esporta <strong>Line1</strong> in un file NodeSet.</li>
+          <li>Apri il file con un editor di testo e trova le tue variabili.</li>
+          <li>Crea un nuovo progetto e importa il file nella cartella Model.</li>
+          <li>Controlla che la cartella e le sue variabili ci siano.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch40-t03-s02">
+    <h2>Esercizio 2 — Oggetto PackML</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nella cartella Model, aggiungi un'istanza di <strong>PackMLBaseObjectType</strong>.</li>
+          <li>Aprila e guarda i suoi figli.</li>
+          <li>Aggiungi l'oggetto opzionale <strong>TagID</strong>.</li>
+          <li>Esporta l'istanza in un file NodeSet.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

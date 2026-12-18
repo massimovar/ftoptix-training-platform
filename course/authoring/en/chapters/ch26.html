@@ -1,0 +1,63 @@
+<section data-topic="ch26-t01" data-title="UI Objects Protection" data-kind="practice" data-objective="UI Objects Protection" data-sources="t1-legacy-m05 t1-historical-pdf t2-ui-password t2-ui-unlock">
+  <article class="slide" id="ch26-t01-s01">
+    <h2>What protection does</h2>
+    <p class="claim">UI Types can be protected to prevent <strong>accidental changes</strong> by other team members.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h3>It does</h3>
+          <ul>
+            <li>Your colleagues can use the type in their projects.</li>
+            <li>They cannot see or change its children without the password.</li>
+            <li>It only works on UI Types (widgets, panels, dialogs).</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>It does not</h3>
+          <ul>
+            <li>Encrypt the YAML files or the NetLogic code.</li>
+            <li>Prevent changes made directly in the YAML files.</li>
+            <li>Apply to non-UI types (Model tags, alarms, etc.).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> It is a design-time feature to avoid mistakes, not a way to protect intellectual property.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch26-t01-s02">
+    <h2>Protect a type</h2>
+    <p class="claim">You protect a type with a <strong>password</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the Project view, right-click the type and select <strong>Password protection → Set password</strong>.</li>
+          <li>Enter a password and select <strong>OK</strong>. A lock appears next to the type, and its children are hidden.</li>
+          <li>To edit the type, click the lock and enter the password.</li>
+          <li>When you finish, click the lock again.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Libraries:</strong> A protected type stays protected when you add it to a library and import it into another project.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch26-t02" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t2-ui-password t2-ui-unlock">
+  <article class="slide" id="ch26-t02-s01">
+    <h2>Exercise 1 — Protect a Widget</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Open the project with <code>MotorWidget</code> (chapter 9) and set a password on the type.</li>
+          <li>Check that you can no longer see or edit its children.</li>
+          <li>Add a new instance to a Screen and run the project: the widget still works.</li>
+          <li>Unlock the type, change a label, and lock it again.</li>
+          <li>Add the type to a library (chapter 10) and import it into another project: it is still protected.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

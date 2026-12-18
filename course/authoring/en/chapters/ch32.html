@@ -1,0 +1,105 @@
+<section data-topic="ch32-t01" data-title="Virtual keyboard" data-kind="practice" data-objective="Virtual keyboard" data-sources="t1-historical-pdf t1-timeline t2-keyboard">
+  <article class="slide" id="ch32-t01-s01">
+    <h2>Virtual keyboard</h2>
+    <p class="claim">Choose it in the Presentation Engine, in <strong>Virtual keyboard</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Option</th><th>Keyboard</th></tr></thead>
+          <tbody>
+            <tr><td><strong>None</strong></td><td>No keyboard on the screen</td></tr>
+            <tr><td><strong>Built-in</strong></td><td>The default one, only in the Native Presentation Engine</td></tr>
+            <tr><td><strong>Custom</strong></td><td>The keyboards of your project, in the Native and Web Presentation Engines</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch32-t02" data-title="Custom keyboards" data-kind="practice" data-objective="Custom keyboards" data-sources="t1-historical-pdf t1-timeline t2-keyboard t2-keyboard-details">
+  <article class="slide" id="ch32-t02-s01">
+    <h2>Create a keyboard</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Right-click <strong>UI → Keyboards</strong> and select <strong>New → Keyboard</strong>, or import one from the Template Library.</li>
+          <li>Add a <strong>Keyboard text button</strong> for each character, and enter it in <strong>Key</strong>.</li>
+          <li>Add a <strong>Keyboard symbol button</strong> for each action, and select it in <strong>Symbol</strong>: Enter, Shift, Backspace, Delete, Space, or an arrow.</li>
+          <li>Add other UI objects to change the look.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>NumberSign:</strong> This symbol changes the sign of a number (+/-).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch32-t02-s02">
+    <h2>Keyboard properties</h2>
+    <p class="claim">Select the keyboard and set these properties.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Property</th><th>What it's for</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Locales</strong></td><td>Languages of the keyboard: Optix changes keyboard with the language</td></tr>
+            <tr><td><strong>Keyboard type</strong></td><td>Alphanumeric, Numeric, or Custom</td></tr>
+            <tr><td><strong>Keyboard type name</strong></td><td>Name of a Custom keyboard</td></tr>
+            <tr><td><strong>Preedit control</strong></td><td>Object that shows the text before it goes to the field</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch32-t02-s03">
+    <h2>Check the value first</h2>
+    <p class="claim">With a <strong>Preedit control</strong>, the user checks the value before sending it to the field.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Add a Text box to the keyboard and select it in <strong>Preedit control</strong>.</li>
+          <li>Add your own checks, such as the length or a regular expression.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Unit and limits:</strong> The keyboard can show <strong>EngineeringUnit</strong> and <strong>EURange</strong> of the variable.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch32-t03" data-title="Keyboard for a control" data-kind="practice" data-objective="Keyboard for a control" data-sources="t1-historical-pdf t1-timeline t2-keyboard-open">
+  <article class="slide" id="ch32-t03-s01">
+    <h2>Keyboard for a control</h2>
+    <p class="claim">By default, a control opens the Numeric or the Alphanumeric keyboard. To choose another one:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Select the control, such as a Spin box.</li>
+          <li>In the Properties, click <strong>(+)</strong> and select <strong>Keyboard</strong>.</li>
+          <li>Select your keyboard in <strong>Keyboard type</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Other objects:</strong> The command <strong>UI Commands → Open virtual keyboard</strong> opens it from objects without a text field.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch32-t04" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-historical-pdf t1-timeline t2-keyboard t2-keyboard-details">
+  <article class="slide" id="ch32-t04-s01">
+    <h2>Exercise 1 — Numeric Keyboard</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the Model folder, create an Analog variable <strong>Setpoint</strong> in °C with a range from 0 to 90, and link it to a Spin box.</li>
+          <li>Import a numeric keyboard with preedit from the Template Library.</li>
+          <li>Add two Labels to it, for the unit and the high limit.</li>
+          <li>In the Native Presentation Engine, set <strong>Virtual keyboard</strong> to <strong>Custom</strong>.</li>
+          <li>Add <strong>Keyboard</strong> to the Spin box and select your keyboard.</li>
+          <li>Run the project, enter a value, and confirm it with Enter.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

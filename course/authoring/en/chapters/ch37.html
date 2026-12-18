@@ -1,0 +1,286 @@
+<section data-topic="ch37-t01" data-title="MQTT" data-kind="practice" data-objective="MQTT" data-sources="t1-historical-pdf t1-legacy-m16 t3-mqtt t3-sizing">
+  <article class="slide" id="ch37-t01-s01">
+    <h2>How it works</h2>
+    <p class="claim">MQTT is a light protocol to exchange data between devices and applications.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Element</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Broker</strong></td><td>Central server: it receives the messages and sends them to the clients</td></tr>
+            <tr><td><strong>Client</strong></td><td>Connects to the broker to send or receive messages</td></tr>
+            <tr><td><strong>Publisher</strong></td><td>Sends messages to a topic</td></tr>
+            <tr><td><strong>Subscriber</strong></td><td>Receives the messages of a topic</td></tr>
+            <tr><td><strong>Topic</strong></td><td>Name of the channel, such as <code>sensor/temperature</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Tokens:</strong> The broker costs 1 token. For each third-party broker, the publisher costs 1 token and the subscriber costs 1 token (chapter 1).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch37-t01-s02">
+    <h2>QoS and Retain</h2>
+    <p class="claim">The QoS (Quality of Service) sets how the messages are delivered.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>QoS</th><th>Guarantee</th></tr></thead>
+          <tbody>
+            <tr><td><strong>0 - At most once</strong></td><td>A message can get lost</td></tr>
+            <tr><td><strong>1 - At least once</strong></td><td>The message always arrives, but it can arrive twice</td></tr>
+            <tr><td><strong>2 - Exactly once</strong></td><td>The message arrives only once</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Retain:</strong> The broker keeps the last message of the topic and sends it to new subscribers.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch37-t02" data-title="Broker" data-kind="practice" data-objective="Broker" data-sources="t1-historical-pdf t1-timeline t3-mqtt-broker">
+  <article class="slide" id="ch37-t02-s01">
+    <h2>Create the broker</h2>
+    <p class="claim">An Optix application can be the broker. Right-click the <strong>MQTT</strong> folder and select <strong>New → MQTT Broker</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Property</th><th>What it's for</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Listener port</strong></td><td>Port for the clients: usually 8883 with TLS, 1883 without</td></tr>
+            <tr><td><strong>Max connections</strong></td><td>Clients connected at the same time, up to 25</td></tr>
+            <tr><td><strong>Max QoS</strong></td><td>Highest QoS that the broker supports</td></tr>
+            <tr><td><strong>Max in-flight messages</strong></td><td>Messages sent to a client and not yet confirmed</td></tr>
+            <tr><td><strong>Max queued messages</strong></td><td>Messages waiting for offline clients</td></tr>
+            <tr><td><strong>Message size limit</strong></td><td>Maximum size in bytes: 0 means no limit</td></tr>
+            <tr><td><strong>Retain available</strong></td><td>The broker can keep the last message of each topic</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch37-t02-s02">
+    <h2>Broker security</h2>
+    <p class="claim">Choose who can connect to the broker.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Property</th><th>What it's for</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Anonymous authentication</strong></td><td>False: clients need a user name and a password</td></tr>
+            <tr><td><strong>Require client certificate</strong></td><td>True: each client needs its own certificate</td></tr>
+            <tr><td><strong>CA certificate file</strong></td><td>Checks the certificates of the clients</td></tr>
+            <tr><td><strong>Broker certificate file, Broker private key file</strong></td><td>Certificate and key of the broker, for TLS</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Users:</strong> Right-click the broker and select <strong>New → MQTTUsers</strong>. Then right-click MQTTUsers and select <strong>New → MQTTUser</strong>.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch37-t03" data-title="Client" data-kind="practice" data-objective="Client" data-sources="t1-historical-pdf t1-legacy-m16 t3-mqtt-client">
+  <article class="slide" id="ch37-t03-s01">
+    <h2>Connect to a broker</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Right-click the <strong>MQTT</strong> folder and select <strong>New → MQTT Client</strong>.</li>
+          <li>Enter the <strong>Broker address</strong> and the <strong>Port</strong>. Use <code>localhost</code> if the broker is in the same application.</li>
+          <li>Enter a <strong>Client Id</strong>.</li>
+          <li>Choose the <strong>User identity type</strong>: Anonymous or Username/Password.</li>
+        </ol>
+      </div>
+      <div class="note warn">
+        <p><strong>Client Id:</strong> It must be different for each client. The default is always <code>FTOptix-1</code>, so change it.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch37-t03-s02">
+    <h2>Secure connection</h2>
+    <p class="claim">With TLS, the messages are encrypted and the client checks the broker.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Property</th><th>What it's for</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SSL/TLS enabled</strong></td><td>Turns on TLS</td></tr>
+            <tr><td><strong>Validate broker certificate</strong></td><td>Checks that a trusted CA signed the certificate, and that it has not expired</td></tr>
+            <tr><td><strong>CA certificate file</strong></td><td>Certificate of the CA that signed the broker certificate</td></tr>
+            <tr><td><strong>Client certificate file, Client private key file</strong></td><td>Only if the broker requires a client certificate</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Files:</strong> They must be in PEM format, in the <code>ProjectFiles\PKI\Own\Certs</code> folder. Chapter 33 explains the certificates.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch37-t04" data-title="Publisher" data-kind="practice" data-objective="Publisher" data-sources="t1-historical-pdf t1-timeline t3-mqtt-publisher t3-complex">
+  <article class="slide" id="ch37-t04-s01">
+    <h2>Publish data</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Right-click the MQTT Client and select <strong>New → MQTT Publisher</strong>.</li>
+          <li>Choose the <strong>Data source</strong>: Folder, Data logger, or Event logger.</li>
+          <li>Select the folder or the logger.</li>
+          <li>Enter the <strong>Topic</strong>. Uppercase and lowercase letters count.</li>
+          <li>Choose <strong>QoS</strong> and <strong>Retain</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Folder:</strong> It can contain variables, arrays, objects, and other folders. It can't be part of a session.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch37-t04-s02">
+    <h2>When to publish</h2>
+    <p class="claim">With a folder or a Data logger, the <strong>Sampling mode</strong> decides when the publisher sends a message.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Sampling mode</th><th>When it publishes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>None</strong></td><td>Only when you call the <strong>Sample</strong> method</td></tr>
+            <tr><td><strong>Periodic</strong></td><td>At every <strong>Sampling period</strong></td></tr>
+            <tr><td><strong>Change in value</strong></td><td>At every <strong>Polling time</strong>, only the values that changed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Data logger:</strong> The publisher has its own sampling. You can record every second and publish every minute.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch37-t04-s03">
+    <h2>Custom message</h2>
+    <p class="claim">By default, Optix sends a JSON message with a fixed structure. To change it:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Set <strong>PF Enabled</strong> to True.</li>
+          <li>In <strong>PF Header</strong>, add a <strong>String formatter</strong> with the structure of the message.</li>
+          <li>In <strong>PF Record</strong>, add a <strong>String formatter</strong> with the format of each variable.</li>
+        </ol>
+        <pre><code>PF Header  {"Records":[#PFRecord],"Timestamp":"{0:o}"}
+PF Record  {"TagName":"{#name}","Value":{#value:j}},</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>Plain text:</strong> Enter the text in PF Header and leave PF Record empty.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch37-t05" data-title="Subscriber" data-kind="practice" data-objective="Subscriber" data-sources="t1-historical-pdf t1-legacy-m16 t1-timeline t3-mqtt-subscriber">
+  <article class="slide" id="ch37-t05-s01">
+    <h2>Subscriber</h2>
+    <p class="claim">Add an <strong>MQTT Subscriber</strong> to the MQTT Client. In <strong>Subscriptions</strong>, click <strong>(+)</strong> and choose the format.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Subscription</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Default JSON</strong></td><td>Writes the values in the variables of a <strong>Folder</strong></td></tr>
+            <tr><td><strong>Plain text</strong></td><td>Writes the whole text in one variable: <strong>Variable to write</strong></td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>Default JSON:</strong> the folder must have the same variables as the message, with the same data types.</li>
+          <li><strong>Other formats:</strong> use Plain text and read the text with a NetLogic (chapter 35).</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch37-t06" data-title="Connection lost" data-kind="practice" data-objective="Connection lost" data-sources="t1-timeline t3-mqtt-publisher t3-mqtt-client">
+  <article class="slide" id="ch37-t06-s01">
+    <h2>Store and Forward</h2>
+    <p class="claim">If the broker is not reachable, the publisher saves the messages. It sends them when the connection is back.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Property</th><th>What it's for</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SF Enabled</strong></td><td>Turns on Store and Forward</td></tr>
+            <tr><td><strong>SF Buffer max size</strong></td><td>How many messages to save</td></tr>
+            <tr><td><strong>SF Buffer overwrite</strong></td><td>True: when the buffer is full, new messages replace the oldest ones</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch37-t06-s02">
+    <h2>Last Will</h2>
+    <p class="claim">The broker tells the other clients if this client disconnects unexpectedly.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the MQTT Client, set <strong>Will message enabled</strong> to True.</li>
+          <li>Enter the <strong>Will topic</strong> and the <strong>Will message</strong>, such as "Line 1 offline".</li>
+          <li>Choose <strong>Will QoS</strong> and <strong>Will retain</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Will delay interval:</strong> The broker waits this time before sending the message. It avoids false alarms on unstable networks.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch37-t07" data-title="Azure connector" data-kind="practice" data-objective="Azure connector" data-sources="t1-timeline t3-mqtt">
+  <article class="slide" id="ch37-t07-s01">
+    <h2>Azure connector</h2>
+    <p class="claim">The <strong>MQTT Azure Connector</strong> exchanges data with the Microsoft cloud. Create it with the <strong>Configure MQTT cloud client</strong> wizard.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Azure service</th><th>What you can do</th></tr></thead>
+          <tbody>
+            <tr><td><strong>IoT Hub</strong></td><td>Only publish. Set <strong>MQTT version</strong> to 3.1.1</td></tr>
+            <tr><td><strong>Event Grid</strong></td><td>Publish and subscribe</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch37-t08" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m16 t1-historical-pdf">
+  <article class="slide" id="ch37-t08-s01">
+    <h2>Exercise 1 — MQTT Broker &amp; Client</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the Model folder, create the folders <strong>Source</strong> and <strong>Target</strong>. Add the same variable <strong>Temperature</strong> to both.</li>
+          <li>Add an MQTT Broker with <strong>Listener port</strong> 1883 and <strong>Anonymous authentication</strong> True.</li>
+          <li>Add an MQTT Client with address <code>localhost</code>, port 1883, and <strong>SSL/TLS enabled</strong> False.</li>
+          <li>Add a Publisher: folder <strong>Source</strong>, topic <code>sensor/temperature</code>.</li>
+          <li>Add a Subscriber with a Default JSON subscription: folder <strong>Target</strong>, same topic.</li>
+          <li>Show both variables on a screen and run the project. Change the source: the target changes too.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch37-t08-s02">
+    <h2>Exercise 2 — Publish a Data Logger</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Open the project of Exercise 1 and add a DataLogger with some variables (chapter 13).</li>
+          <li>Add a Publisher with <strong>Data source</strong> Data logger and topic <code>line1/log</code>.</li>
+          <li>Set <strong>Sampling mode</strong> to Periodic and <strong>Sampling period</strong> to 5 seconds.</li>
+          <li>Install <a href="https://mqttx.app/" target="_blank" rel="noopener">MQTTX</a>, a free MQTT client, and connect it to <code>localhost</code>, port 1883.</li>
+          <li>In MQTTX, subscribe to <code>line1/log</code>.</li>
+          <li>Run the project and check the messages.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

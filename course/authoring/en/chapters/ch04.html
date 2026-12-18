@@ -1,0 +1,58 @@
+<section data-topic="ch04-t01" data-title="Project compatibility and backup" data-kind="practice" data-objective="Project compatibility and backup" data-sources="t1-projects t1-backup t1-release">
+  <article class="slide" id="ch04-t01-s01">
+    <h2>Project compatibility and backup</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>Upgrade</h4>
+          <ul>
+            <li>Projects created with an old version of Studio can be opened with later versions</li>
+            <li>Studio automatically updates the project and all its modules to the current version</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Downgrade</h4>
+          <ul>
+            <li>Projects created with newer versions of Studio cannot be opened with older versions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <h4>Backups</h4>
+        <p><code>%localappdata%\Rockwell Automation\FactoryTalk Optix\FTOptixStudio\Backups\</code></p>
+        <div class="cols">
+          <div class="stack">
+            <p><strong>Automatic</strong><br>contain the last three backups, performed when saving the project</p>
+          </div>
+          <div class="stack">
+            <p><strong>Upgrade</strong><br>performed when updating the project to make it compatible with a newer version</p>
+          </div>
+          <div class="stack">
+            <p><strong>Recovery</strong><br>performed when a corrupt project is opened, and repair is attempted</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch04-t02" data-title="Project structure" data-kind="practice" data-objective="Project structure" data-sources="t1-source-format">
+  <article class="slide" id="ch04-t02-s01">
+    <h2>Project structure</h2>
+    <p class="claim">Contents of the project folder</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <tbody>
+            <tr><td><strong>.optix file</strong></td><td>information on the project's elements</td></tr>
+            <tr><td><strong>.optix.design file</strong></td><td>information on accessory elements only required at design time.</td></tr>
+            <tr><td><strong>Nodes folder</strong></td><td>contains a YAML file for each node that describes its related information model</td></tr>
+            <tr><td><strong>ProjectFiles folder</strong></td><td>containing all files used in the project, including images, fonts and documents.</td></tr>
+            <tr><td><strong>NetSolution subfolder</strong></td><td>contains all files used to create customized C# scripts</td></tr>
+            <tr><td><strong>PKI subfolder</strong></td><td>Public Key Infrastructure folder, used to manage security certificates for OPC-UA</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>

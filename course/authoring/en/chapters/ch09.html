@@ -1,0 +1,415 @@
+<section data-topic="ch09-t01" data-title="Object-Oriented Programming in Optix" data-kind="practice" data-objective="Object-Oriented Programming in Optix" data-sources="t1-legacy-m05 t1-historical-pdf t1-objects">
+  <article class="slide" id="ch09-t01-s01">
+    <h2>Key OOP concepts</h2>
+    <p class="claim">FT Optix is built on OOP principles applied to both the data model and the graphical layer.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Concept</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Class (Type)</strong></td><td>A blueprint that defines the structure — variables, properties, and methods.</td></tr>
+            <tr><td><strong>Object (Instance)</strong></td><td>A concrete copy created from a class. Each instance has its own runtime values.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch09-t01-s02">
+    <h2>Four OOP capabilities</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Capability</th><th>What it means in Optix</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Encapsulation</strong></td><td>Internal details of a type are hidden; only exposed properties are accessible from outside.</td></tr>
+            <tr><td><strong>Abstraction</strong></td><td>Types represent simplified models of real-world objects (e.g., a "Motor" type abstracts a physical drive).</td></tr>
+            <tr><td><strong>Inheritance</strong></td><td>A type can extend another type, inheriting its variables and behaviour.</td></tr>
+            <tr><td><strong>Polymorphism</strong></td><td>Objects of different types derived from the same base type can be used in the same way.</td></tr>
+          </tbody>
+        </table>
+        <p>In Optix this translates to <strong>Native Types</strong> (built-in) and <strong>Custom Types</strong> (user-defined).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch09-t01-s03">
+    <h2>Example: Motor class</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>Motor (Type)
+├── Variables
+│   ├── Speed        (Float)
+│   └── Acceleration (Float)
+└── Methods
+    ├── Start()
+    └── Stop()
+
+Motor#1 → Instance of Motor (own Speed, Acceleration values)</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>Key idea:</strong> Define once as a Type, instantiate as many times as needed. Change the Type and all instances update automatically.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch09-t02" data-title="Custom Types: Reusable Tags" data-kind="practice" data-objective="Custom Types: Reusable Tags" data-sources="t1-legacy-m05 t1-historical-pdf t1-objects t1-object-types">
+  <article class="slide" id="ch09-t02-s01">
+    <h2>How to make an object a Type</h2>
+    <p class="claim">OOP applied to the <strong>Model</strong> means turning objects into reusable Types.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>OOP Term</th><th>Optix Equivalent</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Class</td><td>Type</td><td><code>MyMotor</code> (type)</td></tr>
+            <tr><td>Object</td><td>Instance</td><td><code>MyMotor1</code>, <code>MyMotor2</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <h4>Option 1 — Drag &amp; Drop</h4>
+          <p>Drag the object from the Model folder and drop it into the <strong>Types</strong> view panel.</p>
+          <p>The original object becomes an <strong>instance</strong> of the new type.</p>
+        </div>
+        <div class="col">
+          <h4>Option 2 — Refactor (Advanced Mode)</h4>
+          <p>Right-click the object → <strong>Refactor</strong> → <strong>Transform instance into type</strong>.</p>
+          <p>The object itself becomes the <strong>type</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch09-t02-s02">
+    <h2>Multi-step workflow</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create an object in a Model folder (e.g., <code>MyMotor</code> with <code>Speed</code>, <code>Power</code>, <code>Running</code>).</li>
+          <li>Convert it to a Type using one of the two options.</li>
+          <li>Create additional instances in one of two ways:
+            <ul>
+              <li><strong>From the Types view:</strong> drag the type into a folder (or object) in the Project view.</li>
+              <li><strong>From the Project view:</strong> right-click the target folder, then navigate to and select the object type.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Tip:</strong> A type stays in its project folder (e.g., <strong>Model</strong>), marked with <em>(type)</em>, and also appears in the <strong>Types</strong> view. All instances inherit the type's structure — add a new variable to the type and every instance gets it automatically.</p>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> If you delete a type, you also delete its subtypes and all their instances.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch09-t03" data-title="Custom Types: Reusable Graphics" data-kind="practice" data-objective="Custom Types: Reusable Graphics" data-sources="t1-legacy-m05 t1-historical-pdf">
+  <article class="slide" id="ch09-t03-s01">
+    <h2>Example</h2>
+    <p class="claim">The same OOP principles apply to graphical elements. Reusable graphics in Optix can be:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Widgets</strong> — self-contained UI components dropped onto screens.</li>
+          <li><strong>Dialogs</strong> — popup windows shown on demand.</li>
+          <li><strong>Panels</strong> — reusable UI regions loaded into Panel Loaders.</li>
+        </ul>
+        <pre><code>Panel_with_BG (Type)
+├── Panel1 (Instance)
+└── Panel2 (Instance)</code></pre>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch09-t03-s02">
+    <h2>Two approaches for data binding</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h4>With Local Variable</h4>
+          <p>The panel/widget contains an <strong>internal variable</strong>. Each instance can <strong>override</strong> the default value of that variable.</p>
+          <ul>
+            <li>Simple to set up.</li>
+            <li>Good when instances need slightly different static values.</li>
+            <li>The variable value is stored inside the instance itself.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>With Alias</h4>
+          <p>The widget references an <strong>external variable via an Alias</strong>. Each instance points the alias to a different data source.</p>
+          <ul>
+            <li>The widget is truly data-independent.</li>
+            <li>Perfect for showing the same layout with different live data.</li>
+            <li>Example: <code>MotorWidget</code> displays values of <code>Motor1</code>, <code>Motor2</code>, or <code>Motor3</code> depending on which alias is assigned.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Best practice:</strong> Use <strong>Aliases</strong> when the widget must display <em>live data from different sources</em>. Use <strong>local variables</strong> only when you need to override a static configuration value.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch09-t03-s03">
+    <h2>Panel with a background color</h2>
+    <p class="claim">An example with a local variable: a customized Panel with a rectangle used to set the background color.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In a folder of the <strong>UI</strong> node, select <strong>New &gt; Containers &gt; Panel</strong>. It is created as a type: rename it <code>Panel_with_BG</code>.</li>
+          <li>In the Properties panel, click <strong>+</strong> and add a <strong>Variable</strong> of type <code>Color</code> called <code>Background</code>.</li>
+          <li>Inside the panel, add a <strong>Rectangle</strong> as large as the panel.</li>
+          <li>Link the <strong>Fill color</strong> of the Rectangle to the variable: <code>../../Background</code>.</li>
+          <li>Create the instances of <code>Panel_with_BG</code> and set a different <code>Background</code> on each one.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch09-t04" data-title="Aliases" data-kind="practice" data-objective="Aliases" data-sources="t1-legacy-m05 t1-historical-pdf t1-aliases">
+  <article class="slide" id="ch09-t04-s01">
+    <h2>How it works</h2>
+    <p class="claim">Aliases are <strong>the key to reusable graphics</strong>. An Alias is a placeholder that resolves to a real node at runtime, depending on the instance configuration.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <ol>
+            <li>Inside the Type, create an <strong>Alias node</strong> (e.g., <code>MotorAlias</code>).</li>
+            <li>Bind widget properties to the alias path (e.g., <code>{MotorAlias}/Speed</code>).</li>
+            <li>On each instance, set the alias to point to a different data source.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <pre><code>MotorWidget (Type)
+├── Alias: MotorAlias
+├── Label → Text = {MotorAlias}/Speed
+└── Gauge → Value = {MotorAlias}/Power
+
+Instance 1:  MotorAlias → Model/Motor1
+Instance 2:  MotorAlias → Model/Motor2
+Instance 3:  MotorAlias → Model/Motor3</code></pre>
+        </div>
+      </div>
+      <div class="col">
+        <p>Each instance renders the same layout but displays data from a different motor — <strong>zero duplication</strong>.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch09-t04-s02">
+    <h2>Alias scope (Operation)</h2>
+    <p class="claim">When you create an alias in object <strong>A</strong> that points to source node <strong>B</strong>, the link reaches the whole sub-tree: from <strong>A</strong> <em>or any child node of A</em> you can create dynamic links to <strong>B</strong> <em>and any child node of B</em>.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <p>This is why a Label nested deep inside the widget can still bind to <code>{MotorAlias}/Speed</code> — the alias is visible to every descendant of the node that declares it.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch09-t04-s03">
+    <h2>The Kind property</h2>
+    <p class="claim">Every Alias has a <strong>Kind</strong> property.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>The Kind points to the <strong>Type</strong> of the source node (e.g. <code>Motor</code> type) and is a <strong>design-time aid only</strong>: it tells the Dynamic Link editor which child nodes the alias exposes, so that <code>Speed</code>, <code>Acceleration</code>, etc. appear <em>by name</em> when you browse <code>{MotorAlias}/…</code>.</p>
+        <ul>
+          <li>When you set the alias source <strong>at design time</strong>, the Kind is <strong>filled in automatically</strong> from the source node's Type.</li>
+          <li>When the source is set <strong>at runtime</strong> (reusable widget), set the Kind <strong>manually</strong> to the Type node so you can still build the internal links by name at design time.</li>
+          <li><strong>Kind is optional.</strong> Without it the alias still works — you just have to <em>type the child node paths manually</em> in the Dynamic Link browser (the IDE can't list them).</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Important:</strong> The alias is a <strong>pointer</strong> — its value is the source node's <code>NodeId</code>, and it is resolved to the real node <strong>at runtime regardless of Kind</strong>. Kind has <em>no effect at runtime</em>; it only drives design-time browsing and autocompletion.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch09-t05" data-title="Show Instances" data-kind="practice" data-objective="Show Instances" data-sources="t1-legacy-m05 t1-historical-pdf t1-type-instances">
+  <article class="slide" id="ch09-t05-s01">
+    <h2>Show Instances</h2>
+    <p class="claim">The <strong>Show Instances</strong> feature answers: <em>"Where are the instances of this type?"</em></p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Right-click a Type and select <strong>Show Instances</strong> to list every instance in the project, then select an instance and click <strong>Go to</strong> to navigate straight to it. This works for:</p>
+        <ul>
+          <li>Widgets and Panels</li>
+          <li>Tag Types (Model)</li>
+          <li>Typed Alarms</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Tip:</strong> Use Show Instances before modifying a Type to understand the impact of your changes across the entire project.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch09-t06" data-title="Alias Indexing" data-kind="practice" data-objective="Alias Indexing" data-sources="t1-legacy-m05 t1-historical-pdf t1-aliases">
+  <article class="slide" id="ch09-t06-s01">
+    <h2>Alias Indexing</h2>
+    <p class="claim">Alias variables support <strong>indexing</strong>, just like simple variables in Dynamic Links. The <code>{0}</code> placeholder inside an alias path is replaced at runtime by the value of an index variable.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>Alias path :  Model/Motor{0}
+Index {0}  :  Value of SpinBox1
+
+SpinBox = 1  →  Alias resolves to Model/Motor1
+SpinBox = 2  →  Alias resolves to Model/Motor2
+SpinBox = 3  →  Alias resolves to Model/Motor3</code></pre>
+        <p>This allows a <strong>single widget instance</strong> to dynamically switch between different data sources — the user selects which motor to display, and the alias updates instantly.</p>
+      </div>
+      <div class="note ok">
+        <p><strong>Key advantage:</strong> Alias indexing combined with a SpinBox gives you a data browser with <em>one widget and zero code</em>.</p>
+      </div>
+      <div class="note warn">
+        <p><strong>⚠️ Refactoring limitation:</strong> When an alias path uses indexing (e.g. <code>Model/Motor{0}</code>), FT Optix cannot automatically update that path if you move or rename the target nodes. The IDE's refactor feature only works on fully resolved paths — indexed (formatted) paths must be updated manually. Plan your Model structure before using indexed aliases.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch09-t07" data-title="Set Aliases at Runtime" data-kind="practice" data-objective="Set Aliases at Runtime" data-sources="t1-legacy-m05 t1-historical-pdf">
+  <article class="slide" id="ch09-t07-s01">
+    <h2>Set Aliases at Runtime</h2>
+    <p class="claim">For <strong>Dialogs</strong> and <strong>Panels</strong>, aliases can be set dynamically at runtime through configuration properties on the following commands and objects:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Context</th><th>Where to set the alias</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Open Dialog</strong> command</td><td>The dialog's alias is configured in the command properties when invoking the dialog.</td></tr>
+            <tr><td><strong>Change Panel</strong> command</td><td>When switching a panel in a Panel Loader, specify the alias value in the command.</td></tr>
+            <tr><td><strong>Navigation Panel</strong> properties</td><td>Set the <strong>Panel alias node</strong> property on each panel of the NavigationPanel.</td></tr>
+            <tr><td><strong>Panel Loader</strong> properties</td><td>Configure the alias directly on the PanelLoader's <strong>Panel alias node</strong> property.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Tip:</strong> Runtime alias assignment is essential for navigation-driven UIs — a single detail panel can display information about whichever item the user selects in a list or menu.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch09-t08" data-title="Multiple Aliases" data-kind="practice" data-objective="Multiple Aliases" data-sources="t1-legacy-m05 t1-historical-pdf">
+  <article class="slide" id="ch09-t08-s01">
+    <h2>Multiple Aliases</h2>
+    <p class="claim">A Type can define <strong>more than one Alias</strong>. When an instance is configured and the type has multiple aliases, the <strong>Aliases editor panel</strong> appears automatically, letting you assign each alias individually.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <pre><code>DetailWidget (Type)
+├── Alias: MotorAlias
+│     → binds to motor data
+├── Alias: AlarmAlias
+│     → binds to alarm configuration
+└── Alias: RecipeAlias
+      → binds to recipe parameters</code></pre>
+        </div>
+        <div class="col">
+          <pre><code>Instance on Screen:
+  MotorAlias  → Model/Motor1
+  AlarmAlias  → Alarms/AlarmGroup1
+  RecipeAlias → Recipes/RecipeSchema1</code></pre>
+        </div>
+      </div>
+      <div class="col">
+        <p>When several aliases are associated with an argument, click the <strong>Edit aliases</strong> icon to open a table of aliases and their values. In that table you can create <strong>dynamic links between alias values</strong> — for example, deriving <code>AlarmAlias</code> from the currently selected <code>MotorAlias</code>.</p>
+      </div>
+      <div class="note">
+        <p><strong>Note:</strong> When configuring the <strong>Alias Node</strong> property on a widget instance (or in a command), the Aliases editor shows all aliases defined in the type — each with its own browse/path field.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch09-t09" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m05 t1-historical-pdf">
+  <article class="slide" id="ch09-t09-s01">
+    <h2>Exercise 1 — Create a Motor Type (Tags)</h2>
+    <p class="claim">Define a reusable Motor type in the Model and create instances.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the <strong>Model</strong> folder, create a new <strong>Object</strong> called <code>Motor</code>.</li>
+          <li>Add two child variables: <code>Power</code> — type <code>Float</code>, and <code>Speed</code> — type <code>Int16</code>.</li>
+          <li>Convert <code>Motor</code> to a Type:
+            <ul>
+              <li><strong>Option A:</strong> Drag it into the <strong>Types</strong> view panel.</li>
+              <li><strong>Option B:</strong> Right-click → <strong>Refactor</strong> → <strong>Transform instance into type</strong>.</li>
+            </ul>
+          </li>
+          <li>Create <strong>3 instances</strong> of the Motor type in the Model: <code>Motor1</code>, <code>Motor2</code>, <code>Motor3</code>.</li>
+          <li>Give each instance different default values for <code>Power</code> and <code>Speed</code>.</li>
+          <li>Verify the type appears in the <strong>Types</strong> view and all three instances are linked.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch09-t09-s02">
+    <h2>Exercise 2 — MotorWidget with Alias (Design-Time)</h2>
+    <p class="claim">Create a reusable widget that displays motor data via an alias, and assign the alias at design time.</p>
+    <div class="slide-body">
+      <div class="cols wide-first">
+        <div class="col">
+          <ol>
+            <li>Create a new <strong>Widget Type</strong> called <code>MotorWidget</code>.</li>
+            <li>Inside the widget, add an <strong>Alias</strong> node called <code>MotorAlias</code>.</li>
+            <li>Set the alias <strong>Kind</strong>: beside the <code>Kind</code> property, click <strong>Set Kind</strong> and select the <code>Motor</code> type. Now <code>Power</code> and <code>Speed</code> appear <em>by name</em> when you browse <code>{MotorAlias}/…</code> in the dynamic link editor.</li>
+            <li>Add UI elements (Labels, Gauges, etc.) and bind their properties to <code>{MotorAlias}/Power</code> and <code>{MotorAlias}/Speed</code>.</li>
+            <li>On a Screen, add <strong>3 instances</strong> of <code>MotorWidget</code>.</li>
+            <li>For each instance, set the alias at design time.</li>
+            <li>Run the project and verify each widget shows data from its assigned motor.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <table>
+            <thead><tr><th>Instance</th><th><code>MotorAlias</code></th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><code>Model/Motor1</code></td></tr>
+              <tr><td>2</td><td><code>Model/Motor2</code></td></tr>
+              <tr><td>3</td><td><code>Model/Motor3</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch09-t09-s03">
+    <h2>Exercise 3 — Alias Indexing with SpinBox</h2>
+    <p class="claim">Use a single MotorWidget instance and switch the alias dynamically using an indexed alias and a SpinBox value.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>On a new Screen, add a <strong>single instance</strong> of <code>MotorWidget</code>.</li>
+          <li>Set the alias path with an index placeholder: <code>Model/Motor{0}</code>.</li>
+          <li>Add a <strong>SpinBox</strong> with values <code>1</code>, <code>2</code>, <code>3</code>.</li>
+          <li>Bind the <code>{0}</code> index of the alias to the SpinBox <code>Value</code>.</li>
+          <li>Run the project. Changing the selector should update the widget to display data from the corresponding motor.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch09-t09-s04">
+    <h2>Exercise 4 — Buttons with Runtime Alias</h2>
+    <p class="claim">Add three buttons, each loading the MotorWidget in a Panel Loader with a different alias.</p>
+    <div class="slide-body">
+      <div class="cols wide-first">
+        <div class="col">
+          <ol>
+            <li>On a Screen, add a <strong>PanelLoader</strong>.</li>
+            <li>Add <strong>3 Buttons</strong> labeled <em>Motor 1</em>, <em>Motor 2</em>, <em>Motor 3</em>.</li>
+            <li>On each button, add a <strong>Change Panel</strong> event that loads <code>MotorWidget</code> into the PanelLoader.</li>
+            <li>In the Change Panel command properties, set the alias.</li>
+            <li>Run the project. Clicking each button should load the MotorWidget with the corresponding motor data.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <table>
+            <thead><tr><th>Button</th><th><code>MotorAlias</code></th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><code>Model/Motor1</code></td></tr>
+              <tr><td>2</td><td><code>Model/Motor2</code></td></tr>
+              <tr><td>3</td><td><code>Model/Motor3</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

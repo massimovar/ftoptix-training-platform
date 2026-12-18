@@ -1,0 +1,192 @@
+<section data-topic="ch39-t01" data-title="Optix in un container" data-kind="practice" data-objective="Optix in un container" data-sources="t1-historical-pdf t1-legacy-m16 t3-docker t3-container">
+  <article class="slide" id="ch39-t01-s01">
+    <h2>Perché un container</h2>
+    <p class="claim">Un container contiene tutto ciò che serve all'applicazione per funzionare.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Immagine:</strong> il modello, con Ubuntu, le librerie e i file di Optix.</li>
+          <li><strong>Container:</strong> una copia in esecuzione dell'immagine.</li>
+          <li><strong>Stesso risultato ovunque:</strong> puoi avviare la stessa immagine su molti PC o server.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Nuova versione di Optix:</strong> Non puoi aggiornare un container da Studio. Crea una nuova immagine.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch39-t01-s02">
+    <h2>Due modi per crearlo</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Container</th><th>Come arriva il progetto</th><th>Quando il progetto cambia</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Con l'Update Server</strong></td><td>Lo distribuisci da Studio</td><td>Distribuiscilo di nuovo</td></tr>
+            <tr><td><strong>Con l'applicazione</strong></td><td>Lo esporti e lo copi nell'immagine</td><td>Crea una nuova immagine</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Prima di iniziare:</strong> Ti serve un PC o un server con processore x86-64 (non un Raspberry Pi). La UI funziona solo con il Web Presentation Engine.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch39-t02" data-title="Creare il container" data-kind="practice" data-objective="Creare il container" data-sources="t1-historical-pdf t1-legacy-m16 t3-docker t3-help-export">
+  <article class="slide" id="ch39-t02-s01">
+    <h2>Creare l'immagine</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Scarica il progetto <a href="https://github.com/FactoryTalk-Optix/Optix_Docker_FTOptixUpdateServer" target="_blank" rel="noopener">Optix_Docker_FTOptixUpdateServer</a> da GitHub.</li>
+          <li>Da FactoryTalk Hub, scarica i <strong>Runtime Tools</strong> per Ubuntu, nella stessa versione di Studio.</li>
+          <li>Copia i due file <code>.sh</code> nella cartella <strong>FactoryTalkOptixRuntimeToolsSetup</strong>.</li>
+          <li>Apri un terminale nella cartella del progetto ed esegui:</li>
+        </ol>
+        <pre><code>docker build . -t optix-runtime-image -f Docker/Dockerfile</code></pre>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch39-t02-s02">
+    <h2>Avviare il container</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>docker run -itd --name optix-runtime-container \
+  -p 49100:49100 -p 50080:80 \
+  -e ADMIN_PASSWORD=YourSecurePassword \
+  optix-runtime-image</code></pre>
+        <table>
+          <thead><tr><th>Opzione</th><th>A cosa serve</th></tr></thead>
+          <tbody>
+            <tr><td><strong>49100:49100</strong></td><td>Porta che Studio usa per distribuire: non cambiarla</td></tr>
+            <tr><td><strong>50080:80</strong></td><td>50080 è la porta per il browser, 80 è la porta del Web Presentation Engine</td></tr>
+            <tr><td><strong>ADMIN_PASSWORD</strong></td><td>Password dell'utente <strong>admin</strong>. Senza, il container si ferma</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch39-t02-s03">
+    <h2>Distribuire il progetto</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Elimina il <strong>Native Presentation Engine</strong> dal progetto.</li>
+          <li>Nel Web Presentation Engine, imposta <strong>IP Address</strong> su <code>0.0.0.0</code>, <strong>Port</strong> su <code>80</code> e <strong>Protocol</strong> su <code>http</code>.</li>
+          <li>Distribuisci all'indirizzo IP del PC con Docker, con l'utente <strong>admin</strong> (capitolo 22).</li>
+          <li>Apri <code>http://&lt;indirizzo IP&gt;:50080</code> in un browser.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch39-t02-s04">
+    <h2>Container con l'applicazione</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In Studio, seleziona <strong>Export → FactoryTalk Optix Application</strong> e la piattaforma <strong>Ubuntu</strong>.</li>
+          <li>Scrivi un Dockerfile basato su <code>ubuntu:22.04</code>, che installa le librerie e copia l'applicazione.</li>
+          <li>Nel Dockerfile, imposta <strong>FTOptixRuntime</strong> come programma da avviare.</li>
+          <li>Crea l'immagine e avvia il container.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Nessun Update Server:</strong> Non puoi distribuire da Studio su questo container.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch39-t03" data-title="Entitlement e dati" data-kind="practice" data-objective="Entitlement e dati" data-sources="t1-historical-pdf t1-legacy-m16 t3-docker t3-container">
+  <article class="slide" id="ch39-t03-s01">
+    <h2>Entitlement</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Container</th><th>Come attivarlo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Online</strong></td><td>Aggiungi l'entitlement a <code>docker run</code>, in <strong>FTOPTIX_ENTITLEMENT_SERIAL_NUMBER</strong>. Optix lo controlla ogni 30 minuti, quindi il container ha sempre bisogno di internet</td></tr>
+            <tr><td><strong>Offline</strong></td><td>Usa <strong>FTOptixEntitlementCli</strong> nel container e su un PC con internet. I passi sono nel progetto GitHub</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Senza entitlement:</strong> L'applicazione si ferma dopo 2 ore e devi distribuirla di nuovo.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch39-t03-s02">
+    <h2>Riavvio e dati</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>docker run -itd --name optix-runtime-container --restart unless-stopped \
+  -p 49100:49100 -p 50080:80 \
+  -e ADMIN_PASSWORD=YourSecurePassword \
+  -e FTOPTIX_ENTITLEMENT_SERIAL_NUMBER=AAAAA-BBBBB-CCCCC-DDDDD-EEEEE \
+  -v /home/ubuntu/optix:/home/admin/Rockwell_Automation/FactoryTalk_Optix/FTOptixApplication \
+  optix-runtime-image</code></pre>
+        <ul>
+          <li><strong>--restart unless-stopped:</strong> il container si riavvia da solo dopo un errore.</li>
+          <li><strong>-v:</strong> l'applicazione resta in una cartella del PC, quindi non la distribuisci di nuovo per ogni nuovo container.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch39-t04" data-title="Optix con ThinManager" data-kind="practice" data-objective="Optix con ThinManager" data-sources="t3-thinmanager t3-thinmanager-notes t1-timeline">
+  <article class="slide" id="ch39-t04-s01">
+    <h2>Container in ThinManager</h2>
+    <p class="claim">ThinManager avvia e gestisce i container sui suoi thin client.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Container</th><th>Cosa fa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Chrome o Firefox</strong></td><td>Apre la UI web di un'applicazione Optix che gira su un altro dispositivo</td></tr>
+            <tr><td><strong>FactoryTalk Optix</strong></td><td>Esegue l'applicazione sul thin client, anche con il Native Presentation Engine</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Container FactoryTalk Optix:</strong> Esporta l'applicazione per ThinManager e importa il file .zip nella ThinManager Admin Console. Ogni terminale ha bisogno di un suo entitlement.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch39-t04-s02">
+    <h2>Single sign-on</h2>
+    <p class="claim">L'utente fa il login a ThinManager e non lo rifà in Optix.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Installa la <strong>FactoryTalk Optix ThinManager extension</strong> in Studio. La trovi sul sito di ThinManager.</li>
+          <li>Avvia il progetto nel container FactoryTalk Optix di ThinManager.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch39-t05" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t3-docker t1-legacy-m16">
+  <article class="slide" id="ch39-t05-s01">
+    <h2>Esercizio 1 — Optix in un container Docker</h2>
+    <p class="claim">Ti serve un PC con Ubuntu e Docker. Senza entitlement, l'esercizio funziona per 2 ore.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea l'immagine <strong>optix-runtime-image</strong>.</li>
+          <li>Avvia il container con le porte 49100 e 50080.</li>
+          <li>Apri un progetto con un Web Presentation Engine ed elimina quello Native.</li>
+          <li>Imposta l'IP Address su <code>0.0.0.0</code> e la Port su <code>80</code>.</li>
+          <li>Distribuisci il progetto sul PC con Docker, con l'utente <strong>admin</strong>.</li>
+          <li>Apri <code>http://&lt;indirizzo IP&gt;:50080</code> e controlla la UI.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

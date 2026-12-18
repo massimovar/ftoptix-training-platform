@@ -1,0 +1,223 @@
+<section data-topic="ch30-t01" data-title="Controllo di versione e collaborazione" data-kind="practice" data-objective="Controllo di versione e collaborazione" data-sources="t1-legacy-m13 t1-historical-pdf t2-version-control t2-vc-config t2-vc-identity t2-vc-existing t2-studio-pro">
+  <article class="slide" id="ch30-t01-s01">
+    <h2>Panoramica</h2>
+    <p class="claim">FT Optix usa Git, un sistema di controllo di versione distribuito.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Concetto</th><th>Descrizione</th><th>Quando usarlo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Controllo di versione</strong></td><td>Tiene traccia delle modifiche sul tuo computer. Funziona offline, senza un server.</td><td>Sviluppatore singolo, prototipi</td></tr>
+            <tr><td><strong>Collaborazione</strong></td><td>Condivide il progetto con un repository remoto. Ogni sviluppatore ha la cronologia completa.</td><td>Team, consegna al cliente</td></tr>
+            <tr><td><strong>Provider Git</strong></td><td>GitHub, GitLab, Azure DevOps, Bitbucket</td><td>Ospitare il repository remoto</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Licenza PRO:</strong> Il controllo di versione richiede FactoryTalk Optix Studio PRO, anche se usi solo <strong>Save and Commit</strong>.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t01-s02">
+    <h2>Configurare il controllo di versione</h2>
+    <p class="claim">Configuralo una sola volta in Studio, poi selezionalo in ogni progetto.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Apri <strong>FactoryTalk Optix Studio Options</strong> e seleziona <strong>Version control</strong>.</li>
+          <li>Inserisci <strong>User Name</strong> e <strong>User Email</strong>: identificano i tuoi commit.</li>
+          <li>Per un repository remoto, seleziona un provider e clicca <strong>Add identity</strong>. Accedi dal browser, oppure inserisci l'URL del server e un personal access token per un server on-premises.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Nuovo progetto:</strong> Seleziona <strong>Use version control</strong> nel wizard.</p>
+        <p><strong>Progetto esistente:</strong> Seleziona <strong>Save As</strong>, poi <strong>Use version control</strong>.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch30-t02" data-title="Save and Commit" data-kind="practice" data-objective="Save and Commit" data-sources="t1-legacy-m13 t1-historical-pdf t2-vc-commit t2-vc-history t2-vc-restore">
+  <article class="slide" id="ch30-t02-s01">
+    <h2>Save and Commit</h2>
+    <p class="claim">Salva il progetto e registra un'istantanea nel repository locale. Niente più file zip chiamati v1, v2...</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Apri il menu accanto a <strong>Save</strong> e seleziona <strong>Save and Commit</strong>.</li>
+          <li>Scrivi un messaggio chiaro, come "Aggiunti gli allarmi della caldaia", non "modifiche".</li>
+          <li>Clicca <strong>OK</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Quando:</strong> Fai un commit dopo ogni modifica logica, non a fine giornata con tante modifiche diverse.</p>
+        <p><strong>Suggerimento:</strong> Se aggiungi un repository remoto in seguito, ci finisce anche la tua cronologia locale.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t02-s02">
+    <h2>Cronologia delle versioni</h2>
+    <p class="claim">Clicca <strong>View history</strong> nella barra degli strumenti.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Vedi le modifiche:</strong> seleziona un commit. Le modifiche sono evidenziate, con il valore vecchio e quello nuovo.</li>
+          <li><strong>Confronta:</strong> seleziona due commit.</li>
+          <li><strong>Filter by:</strong> <strong>All</strong> mostra tutto il progetto, <strong>Updates</strong> solo le modifiche.</li>
+          <li><strong>Restore:</strong> seleziona un commit e clicca <strong>Restore</strong> per tornare a quella versione.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> I commit successivi alla versione ripristinata vengono eliminati definitivamente.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch30-t03" data-title="Repository remoto" data-kind="practice" data-objective="Repository remoto" data-sources="t1-legacy-m13 t1-historical-pdf t2-vc-push t2-vc-pull t2-vc-remote-repo t2-vc-open-remote">
+  <article class="slide" id="ch30-t03-s01">
+    <h2>Creare il repository remoto</h2>
+    <p class="claim">Al primo push, Studio può creare il repository per te.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Clicca <strong>Push to remote</strong>.</li>
+          <li>Seleziona la tua <strong>Identity</strong> e l'<strong>Owner/Group</strong>.</li>
+          <li>Seleziona <strong>Private</strong> per i progetti dei clienti, oppure <strong>Public</strong>.</li>
+          <li>Clicca <strong>Push to remote</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Nome:</strong> Il repository e il progetto devono avere lo stesso nome, maiuscole comprese. Usa solo lettere, numeri, punti, trattini e underscore.</p>
+        <p><strong>Creato sul sito del provider?</strong> Lascialo vuoto, senza README, .gitignore o LICENSE.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t03-s02">
+    <h2>Push e pull</h2>
+    <p class="claim">Push e pull tengono allineati il tuo progetto e il repository remoto.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Azione</th><th>Cosa fa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Push to remote</strong></td><td>Invia i tuoi commit al repository remoto</td></tr>
+            <tr><td><strong>Pull from remote</strong></td><td>Scarica i commit dei colleghi</td></tr>
+            <tr><td><strong>Open → Remote</strong></td><td>Scarica un progetto dal suo URL su un nuovo computer</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Numero blu:</strong> Quanti commit devi inviare o scaricare.</p>
+        <p><strong>Importante:</strong> Se ci sono modifiche remote, fai il pull prima del push.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t03-s03">
+    <h2>Flusso di Git e flusso di Optix</h2>
+    <p class="claim">Optix nasconde i comandi Git: non serve conoscerli.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>In Studio</th><th>In Git</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Open → Remote</strong></td><td><code>git clone</code></td></tr>
+            <tr><td><strong>Save and Commit</strong></td><td><code>git add</code> e <code>git commit</code></td></tr>
+            <tr><td><strong>Push to remote</strong></td><td><code>git push</code></td></tr>
+            <tr><td><strong>Pull from remote</strong></td><td><code>git pull</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch30-t04" data-title="Risoluzione dei conflitti" data-kind="practice" data-objective="Risoluzione dei conflitti" data-sources="t1-legacy-m13 t2-vc-pull t2-vc-pull-preview">
+  <article class="slide" id="ch30-t04-s01">
+    <h2>Pull preview</h2>
+    <p class="claim">C'è un conflitto quando due sviluppatori modificano la stessa proprietà, o quando uno elimina un oggetto che l'altro modifica.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Clicca <strong>Pull from remote</strong>. La <strong>Pull preview</strong> mostra modifiche e conflitti.</li>
+          <li>Seleziona <strong>Conflicts</strong> per vedere solo i conflitti.</li>
+          <li>Per ognuno, seleziona la versione locale (a sinistra) o quella remota (a destra). <strong>Take all local</strong> e <strong>Take all remote</strong> le selezionano tutte.</li>
+          <li>Clicca <strong>Accept</strong>. Con <strong>Cancel</strong>, il tuo progetto non cambia.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t04-s02">
+    <h2>Evitare i conflitti</h2>
+    <p class="claim">Un buon lavoro di squadra rende rari i conflitti.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Progetto modulare:</strong> dividi il lavoro in Screen, tipi e cartelle, così ogni sviluppatore lavora su parti diverse.</li>
+          <li><strong>Pull frequenti:</strong> fai il pull a inizio giornata e prima di ogni modifica importante.</li>
+          <li><strong>Comunica:</strong> mettiti d'accordo con il team prima di modificare i tipi condivisi o la MainWindow.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch30-t05" data-title="Condividere le librerie" data-kind="practice" data-objective="Condividere le librerie" data-sources="t1-legacy-m13 t1-historical-pdf t2-library-push t2-library-remote t2-library-commit">
+  <article class="slide" id="ch30-t05-s01">
+    <h2>Condividere le librerie</h2>
+    <p class="claim">Puoi condividere una libreria come un progetto, con i pulsanti della finestra <strong>Library</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Perché:</strong> tutti i progetti dell'azienda riusano gli stessi componenti.</li>
+          <li><strong>Come averla:</strong> seleziona <strong>New remote library</strong> e inserisci l'URL del repository.</li>
+          <li><strong>Dopo un aggiornamento:</strong> prova ogni progetto che usa la libreria.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> Quando qualcuno aggiorna la libreria con uno Studio più recente, tutti devono aggiornare Studio per usarla.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch30-t06" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m13 t1-historical-pdf t2-vc-history t2-vc-push t2-vc-pull">
+  <article class="slide" id="ch30-t06-s01">
+    <h2>Esercizio 1 — Save &amp; Commit in locale</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Salva il progetto con Save and Commit e il messaggio "initial".</li>
+          <li>Fai una modifica visibile, come il colore di un pulsante.</li>
+          <li>Fai un altro Save and Commit con un messaggio chiaro.</li>
+          <li>Apri <strong>View history</strong> e confronta i due commit.</li>
+          <li>Ripristina il primo.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t06-s02">
+    <h2>Esercizio 2 — Repository remoto su GitHub</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Aggiungi la tua identità GitHub nelle opzioni di Studio.</li>
+          <li>Clicca <strong>Push to remote</strong> e crea un repository privato.</li>
+          <li>Apri il repository su GitHub e controlla i file in <strong>Nodes</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t06-s03">
+    <h2>Esercizio 3 — Collaborazione simulata</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Apri lo stesso repository in una seconda cartella con <strong>Open → Remote</strong>.</li>
+          <li>Nella cartella A, aggiungi uno Screen, poi fai commit e push.</li>
+          <li>Nella cartella B, modifica un altro Screen, fai il commit e prova il push: Studio ti chiede prima il pull.</li>
+          <li>Fai il pull, poi il push da B.</li>
+          <li>Facoltativo: modifica la stessa proprietà nelle due cartelle e risolvi il conflitto.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

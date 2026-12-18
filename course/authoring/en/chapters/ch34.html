@@ -1,0 +1,137 @@
+<section data-topic="ch34-t01" data-title="Audit signing" data-kind="practice" data-objective="Audit signing" data-sources="t1-legacy-m09 t2-audit t2-audit-setup t2-part11-help">
+  <article class="slide" id="ch34-t01-s01">
+    <h2>What it is for</h2>
+    <p class="claim">Audit signing asks for a signature when a user changes a critical variable.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Function</th><th>Question</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Login</strong></td><td>Who is using the application?</td></tr>
+            <tr><td><strong>Audit signing</strong></td><td>Who approves this change?</td></tr>
+            <tr><td><strong>Event logger</strong></td><td>What happened, and when?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>21 CFR Part 11:</strong> The FDA rule on electronic records and signatures. Audit signing can help you meet it, but your company must validate the system.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch34-t01-s02">
+    <h2>Workflows</h2>
+    <p class="claim">A dialog box shows a summary of the change.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Workflow</th><th>What it requires</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ConfirmWorkflow</strong></td><td>The user selects Confirm</td></tr>
+            <tr><td><strong>SignWorkflow</strong></td><td>The user enters the credentials and selects Confirm</td></tr>
+            <tr><td><strong>DoubleSignWorkflow</strong></td><td>Two users enter their credentials and select Confirm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Notes:</strong> Users can always add a note.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch34-t02" data-title="Set up the signatures" data-kind="practice" data-objective="Set up the signatures" data-sources="t1-legacy-m09 t2-audit-setup t2-audit-properties t1-timeline">
+  <article class="slide" id="ch34-t02-s01">
+    <h2>Add the component</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Drag <strong>Signing Workflows</strong> from the Template Library to the <strong>UI</strong> folder.</li>
+          <li>Select <strong>AuditDialogBox</strong> and link <strong>Users</strong> to <strong>Security → Users</strong>.</li>
+          <li>Select <strong>SigningController</strong> and choose the default workflow type.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch34-t02-s02">
+    <h2>Who can sign</h2>
+    <p class="claim">Choose the users, groups, or roles in the <strong>SigningController</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Property</th><th>Who</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Users, Groups, Roles Allowed To Sign</strong></td><td>The first user</td></tr>
+            <tr><td><strong>Users, Groups, Roles Allowed To Double Sign</strong></td><td>The second user, who must be another person</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch34-t02-s03">
+    <h2>Protect a variable</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Select the variable.</li>
+          <li>In the Properties, click <strong>(+)</strong> and select <strong>AuditSigning Signature</strong>.</li>
+          <li>If needed, choose the workflow type, the users, and the groups.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Priority:</strong> These settings replace those of the SigningController.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch34-t03" data-title="Record the signatures" data-kind="practice" data-objective="Record the signatures" data-sources="t1-legacy-m09 t2-audit">
+  <article class="slide" id="ch34-t03-s01">
+    <h2>Record the signatures</h2>
+    <p class="claim">The <strong>SigningEventLogger</strong> of the component records the signatures.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Select a database in its <strong>Store</strong> property.</li>
+          <li>Drag the SigningEventLogger to a Data grid to see the records.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch34-t04" data-title="File signature" data-kind="practice" data-objective="File signature" data-sources="t2-file-sign t2-file-sign-setup">
+  <article class="slide" id="ch34-t04-s01">
+    <h2>File signature</h2>
+    <p class="claim">The <strong>File sign and verify</strong> script shows if a file, such as a report, changed after the signature.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Drag it from the Template Library to the <strong>NetLogic</strong> folder.</li>
+          <li>Enter the paths of <strong>PublicKey</strong> and <strong>PrivateKey</strong>.</li>
+          <li>Call its methods from events: <strong>GeneratePublicAndPrivateKey</strong>, <strong>SignFile</strong>, and <strong>VerifyFileSignature</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Not an approval:</strong> It checks the file, not who approved it.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch34-t05" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m09 t2-audit-setup">
+  <article class="slide" id="ch34-t05-s01">
+    <h2>Exercise 1 — Audit Signing</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add <strong>Signing Workflows</strong> to the project and link <strong>Users</strong> of the AuditDialogBox.</li>
+          <li>In the SigningController, choose who can sign and who can double sign.</li>
+          <li>Add <strong>AuditSigning Signature</strong> to three variables, each with a different workflow.</li>
+          <li>Select a database in the <strong>Store</strong> property of the SigningEventLogger.</li>
+          <li>Show the variables in input fields, and the SigningEventLogger in a Data grid.</li>
+          <li>Run the project, log in, and change each variable.</li>
+          <li>Refresh the grid and check the records.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,63 @@
+<section data-topic="ch26-t01" data-title="Protezione degli oggetti UI" data-kind="practice" data-objective="Protezione degli oggetti UI" data-sources="t1-legacy-m05 t1-historical-pdf t2-ui-password t2-ui-unlock">
+  <article class="slide" id="ch26-t01-s01">
+    <h2>Cosa fa la protezione</h2>
+    <p class="claim">I tipi UI possono essere protetti per evitare <strong>modifiche accidentali</strong> da parte dei colleghi.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h3>Cosa fa</h3>
+          <ul>
+            <li>I tuoi colleghi possono usare il tipo nei loro progetti.</li>
+            <li>Senza la password non possono vedere o modificare i suoi elementi figli.</li>
+            <li>Funziona solo sui tipi UI (widget, pannelli, finestre di dialogo).</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Cosa non fa</h3>
+          <ul>
+            <li>Non cifra i file YAML o il codice delle NetLogic.</li>
+            <li>Non impedisce le modifiche fatte direttamente nei file YAML.</li>
+            <li>Non si applica ai tipi non UI (tag del Model, allarmi, ecc.).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note warn">
+        <p><strong>Importante:</strong> È una funzione di progettazione per evitare errori, non un modo per proteggere la proprietà intellettuale.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch26-t01-s02">
+    <h2>Proteggere un tipo</h2>
+    <p class="claim">Un tipo si protegge con una <strong>password</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Nella Project view, tasto destro sul tipo e seleziona <strong>Password protection → Set password</strong>.</li>
+          <li>Inserisci una password e seleziona <strong>OK</strong>. Accanto al tipo compare un lucchetto e i suoi elementi figli sono nascosti.</li>
+          <li>Per modificare il tipo, fai clic sul lucchetto e inserisci la password.</li>
+          <li>Quando hai finito, fai di nuovo clic sul lucchetto.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Librerie:</strong> Un tipo protetto resta protetto quando lo aggiungi a una libreria e lo importi in un altro progetto.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch26-t02" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t2-ui-password t2-ui-unlock">
+  <article class="slide" id="ch26-t02-s01">
+    <h2>Esercizio 1 — Proteggere un widget</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Apri il progetto con <code>MotorWidget</code> (capitolo 9) e imposta una password sul tipo.</li>
+          <li>Controlla di non poter più vedere o modificare i suoi elementi figli.</li>
+          <li>Aggiungi una nuova istanza a una Screen e avvia il progetto: il widget funziona ancora.</li>
+          <li>Sblocca il tipo, modifica una label e bloccalo di nuovo.</li>
+          <li>Aggiungi il tipo a una libreria (capitolo 10) e importalo in un altro progetto: è ancora protetto.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

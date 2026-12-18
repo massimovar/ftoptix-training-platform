@@ -1,0 +1,125 @@
+<section data-topic="ch41-t01" data-title="Custom behavior" data-kind="practice" data-objective="Custom behavior" data-sources="t1-historical-pdf t1-legacy-m19 t3-create t3-help-uamethod t3-help-netlogic">
+  <article class="slide" id="ch41-t01-s01">
+    <h2>What it is</h2>
+    <p class="claim">A custom behavior adds your own methods to an object type.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Where:</strong> only on object types (chapter 9).</li>
+          <li><strong>Instances:</strong> every instance has the methods, and each call works on that instance.</li>
+          <li><strong>Who can call them:</strong> the events of the project and the OPC UA clients.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Example:</strong> Each motor of type MyMotor has its own StartMotor and StopMotor.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch41-t01-s02">
+    <h2>Custom behavior or NetLogic?</h2>
+    <p class="claim">Both can offer methods to the project and to OPC UA clients. The methods are in a different place.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th></th><th>Custom behavior</th><th>Runtime NetLogic in the type</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Where you can add it</strong></td><td>Only to an object type</td><td>To any node</td></tr>
+            <tr><td><strong>Where the method is</strong></td><td>Motor1 → StartMotor</td><td>Motor1 → NetLogic1 → StartMotor</td></tr>
+            <tr><td><strong>How the code reads a variable</strong></td><td><code>Node.Running</code></td><td><code>Owner.GetVariable("Running").Value</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>When to use it:</strong> Use a custom behavior when OPC UA clients must call the methods of an object.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch41-t02" data-title="Create a custom behavior" data-kind="practice" data-objective="Create a custom behavior" data-sources="t1-historical-pdf t1-legacy-m19 t3-create t3-help-uamethod t3-help-methods">
+  <article class="slide" id="ch41-t02-s01">
+    <h2>Create the type</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Right-click <strong>Model</strong> and select <strong>New → Object</strong>.</li>
+          <li>In the Properties, click <strong>(+)</strong> and add the variables.</li>
+          <li>Right-click the object and select <strong>Refactor → Transform instance into type</strong>.</li>
+          <li>Right-click the type and select <strong>Add custom behavior</strong>.</li>
+          <li>To open the code editor, double-click the type, or right-click it and select <strong>Edit with .NET code editor (external)</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch41-t02-s02">
+    <h2>Write the methods</h2>
+    <p class="claim">Write them in the class that Optix creates. <strong>Node</strong> is the instance that receives the call.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>[ExportMethod]
+public void StartMotor()
+{
+    Node.Running = true;
+}
+
+[ExportMethod]
+public void ChangeSpeed(int speed, out bool accepted)
+{
+    accepted = speed &gt;= 0 &amp;&amp; speed &lt;= 1500;
+    if (accepted) Node.Speed = speed;
+}</code></pre>
+        <ul>
+          <li><strong>[ExportMethod]</strong> makes the method visible in the project and to OPC UA clients.</li>
+          <li>Methods are always <strong>void</strong>. To return a value, use <strong>out</strong> (chapter 35).</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> Don't change the region "Auto-generated code, do not edit!".</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch41-t03" data-title="Call the methods" data-kind="practice" data-objective="Call the methods" data-sources="t1-historical-pdf t3-help-uamethod t3-opcua">
+  <article class="slide" id="ch41-t03-s01">
+    <h2>Call the methods</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>From</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><td><strong>An event of the project</strong></td><td>Click <strong>(+)</strong> next to the event, such as MouseClick, then select the instance and the method</td></tr>
+            <tr><td><strong>An OPC UA client</strong></td><td>Browse to the instance and call the method. In UaExpert: right-click, then <strong>Call</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack">
+        <div class="note warn">
+          <p><strong>Check the inputs in the code:</strong> An OPC UA client doesn't use your screens, so the limits of a Spin box don't protect the method.</p>
+        </div>
+        <div class="note">
+          <p><strong>Changed arguments:</strong> If you change them, select the method again in the events that use it.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch41-t04" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-historical-pdf t3-help-uamethod">
+  <article class="slide" id="ch41-t04-s01">
+    <h2>Exercise 1 — Motor with Methods</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the Model folder, create an object <strong>MyMotor</strong> with <strong>Running</strong> (Boolean) and <strong>Speed</strong> (Int32), and transform it into a type.</li>
+          <li>Add a custom behavior with the methods <strong>StartMotor</strong>, <strong>StopMotor</strong>, and <strong>ChangeSpeed</strong>.</li>
+          <li>Create two instances: <strong>Motor1</strong> and <strong>Motor2</strong>.</li>
+          <li>On a screen, show Running and Speed of both motors, and add two buttons that start and stop Motor1.</li>
+          <li>Add an OPC UA server (chapter 29) and run the project.</li>
+          <li>In UaExpert, call StartMotor of Motor2: only Motor2 starts.</li>
+          <li>Call ChangeSpeed with 5000: <strong>accepted</strong> is False, and the speed doesn't change.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

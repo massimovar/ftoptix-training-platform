@@ -1,0 +1,128 @@
+<section data-topic="ch33-t01" data-title="How OPC UA protects the data" data-kind="practice" data-objective="How OPC UA protects the data" data-sources="t1-historical-pdf t1-legacy-m19 t2-ua-security t2-ua-keys t2-ua-mode t2-ua-policy t2-ua-user">
+  <article class="slide" id="ch33-t01-s01">
+    <h2>Public and private key</h2>
+    <p class="claim">Asymmetric cryptography uses pairs of keys: a public key and a private key.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Alice asks for Bob's padlock and receives it (<strong>public key</strong>).</li>
+          <li>Alice closes the letter with the padlock.</li>
+          <li>Alice sends the locked letter to Bob.</li>
+          <li>Bob opens it with his key (<strong>private key</strong>), which only he has.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Signature:</strong> Bob signs with his private key, and everyone can check it with his public key.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch33-t01-s02">
+    <h2>Secure Channel and Session</h2>
+    <p class="claim">A protected connection has two levels.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li><strong>Secure Channel:</strong> client and server exchange their application certificates.</li>
+          <li><strong>Session:</strong> over the Secure Channel, the user logs in as Anonymous, with User/Password, or with a Certificate.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch33-t01-s03">
+    <h2>Security modes and policies</h2>
+    <p class="claim">Client and server choose how to protect the messages.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Security mode</th><th>Protection</th></tr></thead>
+          <tbody>
+            <tr><td><strong>None</strong></td><td>No protection</td></tr>
+            <tr><td><strong>Signature</strong></td><td>The receiver checks who sent the message and that nobody changed it</td></tr>
+            <tr><td><strong>Signature and encryption</strong></td><td>Also, only the receiver can read the message</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Policy:</strong> It sets the algorithms. From the least to the most secure: Basic256Sha256, Aes128_Sha256_RsaOaep, Aes256_Sha256_RsaPss.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch33-t02" data-title="Certificates" data-kind="practice" data-objective="Certificates" data-sources="t1-historical-pdf t1-legacy-m19 t2-ua-certs t2-ua-keys t2-ua-user t2-ua-user-login t2-ua-cert-folders">
+  <article class="slide" id="ch33-t02-s01">
+    <h2>Application and user certificates</h2>
+    <p class="claim">A certificate holds a public key and says who its owner is.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Certificate</th><th>Identifies</th><th>Trusted folder on the server</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Application</strong></td><td>The client or the server</td><td><code>PKI\Trusted\Certs</code></td></tr>
+            <tr><td><strong>User</strong></td><td>The user who logs in: the Common name is the user name</td><td><code>PKI\User\Trusted\Certs</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Files:</strong> <code>.der</code> is the certificate with the public key, <code>.pem</code> is the private key. Never share the <code>.pem</code> file.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch33-t02-s02">
+    <h2>Self-signed or CA-issued</h2>
+    <p class="claim">A Certificate Authority (CA) signs certificates and guarantees who the owner is.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th></th><th>Self-signed</th><th>CA-issued</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Signed by</strong></td><td>Its owner</td><td>A public CA, or a private one, such as your IT department</td></tr>
+            <tr><td><strong>Trust</strong></td><td>Each application must trust it</td><td>Applications that trust the CA accept it</td></tr>
+            <tr><td><strong>Use</strong></td><td>Tests and internal use</td><td>Production</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Expiration:</strong> Replace the certificate before it expires, or the connection stops.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch33-t03" data-title="Create a certificate" data-kind="practice" data-objective="Create a certificate" data-sources="t1-historical-pdf t1-legacy-m19 t2-certificate-create t2-ua-cert-folders t2-ua-spec-certificate">
+  <article class="slide" id="ch33-t03-s01">
+    <h2>Fields in Studio</h2>
+    <p class="claim">Fill in these fields in <strong>Create certificate</strong> (chapter 28).</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Common name</strong></td><td>Name of the application: <code>FTOptixApplication</code> by default</td></tr>
+            <tr><td><strong>Organization, Locality, State, Country</strong></td><td>Data of your company. Country has two letters, such as <code>IT</code></td></tr>
+            <tr><td><strong>Application URI</strong></td><td>The same as in the application: <strong>Product URI</strong> in the server, <strong>Application URI</strong> in the client</td></tr>
+            <tr><td><strong>Domain names</strong></td><td>All the names of the device, in lowercase</td></tr>
+            <tr><td><strong>IP addresses</strong></td><td>Optional: a domain name is better, in case the IP changes</td></tr>
+            <tr><td><strong>RSA key strength, Signature algorithm</strong></td><td>Higher values are more secure, but use more resources</td></tr>
+            <tr><td><strong>Expiration date</strong></td><td>A longer life needs less maintenance, but is less secure</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch33-t03-s02">
+    <h2>Request a certificate from a CA</h2>
+    <p class="claim">Use OpenSSL to create the private key and the request for the CA.</p>
+    <div class="slide-body">
+      <pre><code># Create the private key
+openssl genrsa -out server.pem 2048
+
+# Create the request and answer the questions
+openssl req -new -key server.pem -addext "subjectAltName=URI:&lt;Product URI&gt;,DNS:&lt;host&gt;" -out server.csr
+
+# Send server.csr to the CA, then convert the certificate you receive
+openssl x509 -in server.crt -outform der -out server.der</code></pre>
+      <div class="note">
+        <p><strong>CA certificate:</strong> Import it into <code>ProjectFiles\PKI\Issuers\Certs</code>, and its revocation list (CRL) into <code>Issuers\Crl</code>.</p>
+      </div>
+    </div>
+  </article>
+</section>

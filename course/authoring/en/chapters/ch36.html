@@ -1,0 +1,216 @@
+<section data-topic="ch36-t01" data-title="How debugging works" data-kind="practice" data-objective="How debugging works" data-sources="t1-historical-pdf t1-legacy-m17 t3-help-debug t3-debug">
+  <article class="slide" id="ch36-t01-s01">
+    <h2>How debugging works</h2>
+    <p class="claim">The debugger stops the code at a breakpoint and shows you the values. Attach it to the process that runs your NetLogic.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>NetLogic</th><th>Process</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Design-time</strong></td><td>FTOptixStudio</td></tr>
+            <tr><td><strong>Runtime</strong></td><td>FTOptixRuntime</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch36-t02" data-title="Connect the debugger" data-kind="practice" data-objective="Connect the debugger" data-sources="t1-historical-pdf t1-legacy-m17 t3-help-debug t3-debug">
+  <article class="slide" id="ch36-t02-s01">
+    <h2>Visual Studio Code</h2>
+    <p class="claim">You need the <strong>C#</strong> extension.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In Studio, select <strong>Open .NET Solution</strong>.</li>
+          <li>Click to the left of a line number: a red dot shows the breakpoint.</li>
+          <li>In <strong>Run and Debug</strong>, select <strong>Attach to FTOptixRuntime</strong> or <strong>Attach to FTOptixStudio</strong>.</li>
+          <li>Press <strong>F5</strong>.</li>
+          <li>Run the method from the application or from Studio.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Breakpoints ignored?</strong> Restart Visual Studio Code and update the C# extension.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch36-t02-s02">
+    <h2>Visual Studio</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In Studio, select <strong>Open .NET Solution</strong>.</li>
+          <li>Open the <code>.cs</code> file and click in the left margin to add a breakpoint.</li>
+          <li>Select <strong>Debug → Attach to Process</strong>.</li>
+          <li>Select <strong>FTOptixRuntime.exe</strong> or <strong>FTOptixStudio.exe</strong> and click <strong>Attach</strong>.</li>
+          <li>Run the method from the application or from Studio.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch36-t02-s03">
+    <h2>Follow the code</h2>
+    <p class="claim">When the code stops, look at the variables, then go on one step at a time.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>F10</strong>, Step Over</td><td>Runs the line and goes to the next one</td></tr>
+            <tr><td><strong>F11</strong>, Step Into</td><td>Enters the method called by the line</td></tr>
+            <tr><td><strong>F5</strong>, Continue</td><td>Runs until the next breakpoint</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>"Object reference not set to an instance of an object":</strong> The code uses an object that does not exist. Check the path of the node.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch36-t03" data-title="Common problems" data-kind="practice" data-objective="Common problems" data-sources="t1-historical-pdf t1-legacy-m17 t3-help-debug t3-debugtips t3-lifecycle">
+  <article class="slide" id="ch36-t03-s01">
+    <h2>The breakpoint is not hit</h2>
+    <p class="claim">Check these points in order:</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>The debugger is attached to the right process.</li>
+          <li>The .NET solution compiles.</li>
+          <li>You saved the code in the editor and the project in Studio.</li>
+          <li>The Runtime uses the latest code: restart it if needed.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch36-t03-s02">
+    <h2>Debug the Start method</h2>
+    <p class="claim"><strong>Start</strong> runs when the page opens, often before you can attach the debugger.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>NetLogic in a page:</strong> open the application on another page, attach the debugger, then open the page with the NetLogic.</li>
+          <li><strong>NetLogic that starts with the application:</strong> call the debugger from the code.</li>
+        </ul>
+        <pre><code>public override void Start()
+{
+    System.Diagnostics.Debugger.Launch();
+    // Rest of the Start method
+}</code></pre>
+      </div>
+      <div class="note warn">
+        <p><strong>Remember:</strong> Remove this line before you deploy the project.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch36-t03-s03">
+    <h2>The Runtime crashes</h2>
+    <p class="claim">When the Runtime crashes, it creates a <strong>.dmp</strong> file. This file shows where the code stopped.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>With the Emulator on Windows, the file is in this folder:</p>
+        <pre><code>%localappdata%\Rockwell Automation\FactoryTalk Optix\Emulator\Log\&lt;Project name&gt;</code></pre>
+        <ol>
+          <li>Open the <code>.dmp</code> file in Visual Studio.</li>
+          <li>Look at the call stack: it lists the methods that were running.</li>
+          <li>If you find your NetLogic at the top, look for the error in your code.</li>
+          <li>If not, send the <code>.dmp</code> file and the project to Rockwell support.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch36-t04" data-title="Debug with the log" data-kind="practice" data-objective="Debug with the log" data-sources="t1-historical-pdf t1-legacy-m17 t3-log t3-debugtips t3-lifecycle">
+  <article class="slide" id="ch36-t04-s01">
+    <h2>Write log messages</h2>
+    <p class="claim">The log shows what the code does without stopping it.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>Log.Info(LogicObject.BrowseName, "Export started");
+Log.Warning(LogicObject.BrowseName, "Folder not found: using the default one");
+Log.Error(LogicObject.BrowseName, "Export failed: " + ex.Message);</code></pre>
+        <ul>
+          <li><strong>Category:</strong> the first text tells you which NetLogic wrote the message.</li>
+          <li><strong>Where to read it:</strong> in the Output Panel and in the log files (chapter 23).</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Not too many:</strong> Don't write to the log in fast loops or at every value change. Never write passwords.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch36-t04-s02">
+    <h2>Find slow code</h2>
+    <p class="claim">Measure the time with a <strong>Stopwatch</strong> and write it to the log.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>var watch = System.Diagnostics.Stopwatch.StartNew();
+LoadData();
+Log.Info(LogicObject.BrowseName, $"LoadData: {watch.ElapsedMilliseconds} ms");</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>Slow Start:</strong> Optix writes a warning when a Start method takes more than 2 seconds. Move the slow code to a <strong>LongRunningTask</strong> (chapter 35).</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch36-t05" data-title="Remote debugging" data-kind="practice" data-objective="Remote debugging" data-sources="t1-historical-pdf t3-help-remote t3-debug">
+  <article class="slide" id="ch36-t05-s01">
+    <h2>Remote debugging</h2>
+    <p class="claim">With Visual Studio, you can debug a Runtime NetLogic on another Windows PC.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Install and open the <strong>Remote Debugger</strong> of Visual Studio on the other PC.</li>
+          <li>Deploy the project to that PC.</li>
+          <li>In Visual Studio, select <strong>Debug → Attach to Process</strong>.</li>
+          <li>In <strong>Connection target</strong>, enter the name and the port shown by the Remote Debugger.</li>
+          <li>Select <strong>FTOptixRuntime.exe</strong> and click <strong>Attach</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>OptixPanel:</strong> Remote debugging is not available, for security reasons.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch36-t06" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m17">
+  <article class="slide" id="ch36-t06-s01">
+    <h2>Exercise 1 — Attach a Debugger</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>[ExportMethod]
+public void AddTen()
+{
+    var level = Project.Current.GetVariable("Model/Level");
+    int value = level.Value;
+    level.Value = value + 10;
+}</code></pre>
+        <ol>
+          <li>In the Model folder, create the variable <strong>Level</strong> (Int32).</li>
+          <li>Create a Runtime NetLogic with this method, and call it from a button.</li>
+          <li>Add a breakpoint to the first line and run the project in the Emulator.</li>
+          <li>Attach the debugger to FTOptixRuntime and click the button.</li>
+          <li>Press F10 line by line and look at <strong>value</strong>.</li>
+          <li>Change the path to <code>Model/Levels</code>, run again, and find the line with the error.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch36-t06-s02">
+    <h2>Exercise 2 — Follow an Action in the Log</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the same method, add a <strong>Log.Info</strong> message with the new value.</li>
+          <li>If <strong>level</strong> is null, write a <strong>Log.Error</strong> message and leave the method.</li>
+          <li>Run the project, click the button, and read the messages in the Output Panel.</li>
+          <li>Filter the messages by <strong>Category</strong> to see only your NetLogic.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

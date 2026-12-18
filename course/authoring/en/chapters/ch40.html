@@ -1,0 +1,100 @@
+<section data-topic="ch40-t01" data-title="NodeSet" data-kind="practice" data-objective="NodeSet" data-sources="t1-historical-pdf t1-legacy-m19 t3-help-nodeset-import t3-help-nodeset-export t3-opcua">
+  <article class="slide" id="ch40-t01-s01">
+    <h2>What a NodeSet is</h2>
+    <p class="claim">A NodeSet is an XML file that describes a set of OPC UA nodes.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Copy a part of the project</strong> to another project.</li>
+          <li><strong>Import the nodes of an OPC UA server</strong> without a connection (chapter 28).</li>
+          <li><strong>Change many nodes at once</strong> in the file.</li>
+          <li><strong>Exchange a model</strong> with other software, such as UaModeler.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch40-t01-s02">
+    <h2>Export and import</h2>
+    <p class="claim">Right-click a node in the Project View and open <strong>NodeSet</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Export to NodeSet</strong></td><td>Saves the node and its children in an XML file</td></tr>
+            <tr><td><strong>Import from NodeSet</strong></td><td>Adds the nodes of the file to the Model folder, or to one of its subfolders</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Project node:</strong> You cannot export it. Export the folders inside it.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch40-t02" data-title="Companion Specifications" data-kind="practice" data-objective="Companion Specifications" data-sources="t1-historical-pdf t1-legacy-m19 t1-companions t1-cheat-companions t3-help-companions">
+  <article class="slide" id="ch40-t02-s01">
+    <h2>Use a Companion Specification</h2>
+    <p class="claim">A Companion Specification defines standard types for a kind of machine or device, such as PackML for packaging machines.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Right-click a folder and select <strong>New → All → Companion specifications</strong>.</li>
+          <li>Select the type: Optix creates an instance.</li>
+          <li>To add an optional part, right-click the instance and select <strong>New → Optional objects</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Already in Studio:</strong> DI, PackML, Machinery, Weihenstephan, PADIM, and TMC.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch40-t02-s02">
+    <h2>Add another specification</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Download the NodeSet file of the specification, for example from the <a href="https://github.com/OPCFoundation/UA-Nodeset" target="_blank" rel="noopener">OPC Foundation on GitHub</a>.</li>
+          <li>Close Studio.</li>
+          <li>Copy the file to <code>Documents\Rockwell Automation\FactoryTalk Optix\CompanionSpecifications</code>.</li>
+          <li>Open Studio and check the Output: it shows a warning if the file has a problem.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Other files:</strong> A specification can need others. For example, Pumps needs DI and Machinery.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch40-t03" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t3-help-nodeset-export t3-help-companions">
+  <article class="slide" id="ch40-t03-s01">
+    <h2>Exercise 1 — Export and Import a NodeSet</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the Model folder, create a folder <strong>Line1</strong> with three variables.</li>
+          <li>Export <strong>Line1</strong> to a NodeSet file.</li>
+          <li>Open the file with a text editor and find your variables.</li>
+          <li>Create a new project and import the file into the Model folder.</li>
+          <li>Check that the folder and its variables are there.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch40-t03-s02">
+    <h2>Exercise 2 — PackML Object</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the Model folder, add an instance of <strong>PackMLBaseObjectType</strong>.</li>
+          <li>Open it and look at its children.</li>
+          <li>Add the optional object <strong>TagID</strong>.</li>
+          <li>Export the instance to a NodeSet file.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

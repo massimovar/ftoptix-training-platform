@@ -1,0 +1,482 @@
+<section data-topic="ch35-t01" data-title="What a NetLogic is" data-kind="practice" data-objective="What a NetLogic is" data-sources="t1-historical-pdf t1-legacy-m15 t3-netlogic t3-help-create">
+  <article class="slide" id="ch35-t01-s01">
+    <h2>What a NetLogic is</h2>
+    <p class="claim">A NetLogic adds C# code to your project. Use it when commands, converters, and library objects are not enough.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Type</th><th>Where it runs</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Runtime NetLogic</strong></td><td>In the application</td><td>Reacts to a value change</td></tr>
+            <tr><td><strong>Design-time NetLogic</strong></td><td>In Studio</td><td>Creates 100 motors for you</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t01-s02">
+    <h2>Create and edit</h2>
+    <p class="claim">You create a NetLogic in Studio and write its code in an external editor.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the Studio Options, choose the <strong>Preferred code editor</strong>: Visual Studio 2022, or Visual Studio Code with the C# extension.</li>
+          <li>Right-click a node and select <strong>New → Runtime NetLogic</strong> or <strong>New → Design-time NetLogic</strong>.</li>
+          <li>Double-click the NetLogic, write the code, and save.</li>
+        </ol>
+      </div>
+      <div class="note warn">
+        <p><strong>Only in Studio:</strong> Rename, move, and delete a NetLogic in Studio, never in the editor. The C# class must have the same name as the NetLogic.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch35-t02" data-title="Methods" data-kind="practice" data-objective="Methods" data-sources="t1-historical-pdf t1-legacy-m15 t3-overview t3-help-methods t3-outputs">
+  <article class="slide" id="ch35-t02-s01">
+    <h2>Export a method</h2>
+    <p class="claim">Add <strong>[ExportMethod]</strong> to make a method visible in Studio.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>[ExportMethod]
+public void ResetCounter()
+{
+    LogicObject.GetVariable("Counter").Value = 0;
+}</code></pre>
+        <ul>
+          <li>The method must be <code>public</code> and <code>void</code>.</li>
+          <li><strong>Runtime:</strong> call it from an event, like a command (chapter 11).</li>
+          <li><strong>Design-time:</strong> right-click the NetLogic and select <strong>Execute ResetCounter</strong>.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Changed arguments:</strong> If you change the arguments of a method, select it again in the event.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t02-s02">
+    <h2>Parameters of the NetLogic</h2>
+    <p class="claim">Add variables to the NetLogic and read them with <strong>LogicObject</strong>. You can change them without editing the code.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>string folderName = LogicObject.GetVariable("FolderName").Value;
+int count = LogicObject.GetVariable("Count").Value;
+Log.Info(LogicObject.BrowseName, $"{count} variables in {folderName}");</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>LogicObject:</strong> It is the NetLogic itself. <strong>Owner</strong> is the node that contains it.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t02-s03">
+    <h2>Return a value</h2>
+    <p class="claim">An exported method is <code>void</code>. To return a value, use an <strong>out</strong> argument.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>[ExportMethod]
+public void Sum(int a, int b, out int result)
+{
+    result = a + b;
+}</code></pre>
+        <ol>
+          <li>In an event, add the method and set its inputs.</li>
+          <li>In the same event, add <strong>Variable commands → Set variable value</strong>.</li>
+          <li>In <strong>Variable to modify</strong>, select the variable that gets the result.</li>
+          <li>Link <strong>Value</strong> to <strong>MethodContainer1 → OutputArguments → result</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch35-t03" data-title="Find the nodes" data-kind="practice" data-objective="Find the nodes" data-sources="t1-historical-pdf t1-legacy-m15 t3-nodes t3-help-nodes t3-netlogic">
+  <article class="slide" id="ch35-t03-s01">
+    <h2>Get a node</h2>
+    <p class="claim">Find a node with its path. The names are separated by <code>/</code>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>var motors = Project.Current.Get&lt;Folder&gt;("Model/Motors");
+var speed = Project.Current.GetVariable("Model/Motors/Motor1/Speed");
+if (speed == null)
+    Log.Error(LogicObject.BrowseName, "Speed not found");</code></pre>
+        <table>
+          <thead><tr><th>Code</th><th>If the type is wrong</th></tr></thead>
+          <tbody>
+            <tr><td><code>Get&lt;Folder&gt;(path)</code></td><td>Returns null</td></tr>
+            <tr><td><code>(Folder)Get(path)</code></td><td>Gives an error</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Path:</strong> Right-click the node, select <strong>Copy path to node</strong>, and remove the project name at the start.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t03-s02">
+    <h2>Owner or Project.Current</h2>
+    <p class="claim">The starting point depends on where the node is.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Start from</th><th>Path</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Owner</strong></td><td>From the parent of the NetLogic</td><td>Objects of the same page</td></tr>
+            <tr><td><strong>Project.Current</strong></td><td>From the project</td><td>Model variables, tags, databases</td></tr>
+          </tbody>
+        </table>
+        <pre><code>// NetLogic inside the page
+Owner.Get&lt;Label&gt;("StatusLabel").Text = "Running";
+Project.Current.GetVariable("Model/Counter").Value = 10;</code></pre>
+      </div>
+      <div class="note warn">
+        <p><strong>Pages:</strong> With Project.Current you reach the page of the project, not the one open on the screen.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t03-s03">
+    <h2>Global and session NetLogic</h2>
+    <p class="claim">The position of a runtime NetLogic decides how long it lives and what it can reach.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Position</th><th>How many</th><th>What it reaches</th></tr></thead>
+          <tbody>
+            <tr><td>In the <strong>NetLogic</strong> folder</td><td>One for the whole application</td><td>Model, tags, and databases, but not the open pages</td></tr>
+            <tr><td>In a <strong>page</strong> or a UI object</td><td>One for each session, while the page is open</td><td>Its page and the global nodes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Sessions:</strong> A NetLogic never reaches the pages of another session (chapter 17).</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch35-t04" data-title="Design-time NetLogic" data-kind="practice" data-objective="Design-time NetLogic" data-sources="t1-historical-pdf t1-legacy-m15 t3-create t3-recipex t3-library">
+  <article class="slide" id="ch35-t04-s01">
+    <h2>Create variables</h2>
+    <p class="claim">Create the nodes with <strong>InformationModel</strong>, not with <code>new</code>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>[ExportMethod]
+public void CreateVariables()
+{
+    Project.Current.Get("Model/MyVariables")?.Delete();   // Avoid duplicates
+    var folder = InformationModel.Make&lt;Folder&gt;("MyVariables");
+    for (int i = 1; i &lt;= 3; i++)
+        folder.Add(InformationModel.MakeVariable("Variable" + i, OpcUa.DataTypes.UInt16));
+    Project.Current.Get("Model").Add(folder);             // Add everything at once
+}</code></pre>
+      </div>
+      <div class="stack">
+        <div class="note">
+          <p><strong>Folder last:</strong> First fill the folder, then add it to the project. It is faster.</p>
+        </div>
+        <div class="note warn">
+          <p><strong>Delete:</strong> It removes the whole folder, also what you added by hand.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t04-s02">
+    <h2>Create a type and its objects</h2>
+    <p class="claim">Create the type first, then the objects from its <strong>NodeId</strong> (chapter 9).</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>var motorType = InformationModel.MakeObjectType("MotorType");
+motorType.Add(InformationModel.MakeVariable("Speed", OpcUa.DataTypes.UInt16));
+motorType.Add(InformationModel.MakeVariable("Running", OpcUa.DataTypes.Boolean));
+Project.Current.Get("Model").Add(motorType);
+
+var motors = InformationModel.Make&lt;Folder&gt;("Motors");
+for (int i = 1; i &lt;= 3; i++)
+    motors.Add(InformationModel.MakeObject("Motor" + i, motorType.NodeId));
+Project.Current.Get("Model").Add(motors);</code></pre>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t04-s03">
+    <h2>Create widgets</h2>
+    <p class="claim">Create a widget for each motor, and link its alias to the motor.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>// MotorWidget, with the alias MotorAlias, is already in UI/Widgets
+var widgetType = Project.Current.Get("UI/Widgets/MotorWidget");
+for (int i = 1; i &lt;= 3; i++)
+{
+    var widget = (Panel)InformationModel.MakeObject("MotorWidget" + i, widgetType.NodeId);
+    widget.SetAlias("MotorAlias", Project.Current.Get("Model/Motors/Motor" + i));
+    widget.LeftMargin = (widget.Width + 50) * (i - 1);
+    Project.Current.Get("UI/MainWindow").Add(widget);
+}</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>Panel:</strong> The cast gives access to the margins and the size.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t04-s04">
+    <h2>Other design-time jobs</h2>
+    <p class="claim">A design-time NetLogic can do other repetitive jobs in Studio.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Job</th><th>What you use</th></tr></thead>
+          <tbody>
+            <tr><td>Import tags</td><td>The <code>TagImporter</code> of the station (chapter 6)</td></tr>
+            <tr><td>Import objects from a library</td><td><code>TemplateLibrary.ImportLibraryItem</code></td></tr>
+            <tr><td>Configure a recipe schema</td><td>The <code>Editor</code> of the recipe schema</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>No runtime data:</strong> At design time you cannot read controller values or query a database.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch35-t05" data-title="Runtime NetLogic" data-kind="practice" data-objective="Runtime NetLogic" data-sources="t1-historical-pdf t1-legacy-m15 t3-lifecycle t3-variables t3-tags">
+  <article class="slide" id="ch35-t05-s01">
+    <h2>Start and Stop</h2>
+    <p class="claim">Optix runs these two methods by itself.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Method</th><th>When it runs</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Start</strong></td><td>The application starts, or the page opens</td></tr>
+            <tr><td><strong>Stop</strong></td><td>The application stops, or the page closes</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>Keep <strong>Start</strong> short: the other NetLogics wait for it.</li>
+          <li>In <strong>Stop</strong>, release what you opened in Start.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Page change:</strong> The new page can start before the old one has stopped.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t05-s02">
+    <h2>Read and write values</h2>
+    <p class="claim">Use <strong>Value</strong> to read and write a variable.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>[ExportMethod]
+public void AddVariables()
+{
+    int a = Project.Current.GetVariable("Model/Variable1").Value;
+    int b = Project.Current.GetVariable("Model/Variable2").Value;
+    Project.Current.GetVariable("Model/Variable3").Value = a + b;
+}</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>Controller tags:</strong> Value is the last value that Optix read. Use <code>RemoteRead()</code> to read it now, or a RemoteVariableSynchronizer to keep it updated (chapter 6).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t05-s03">
+    <h2>React to a value change</h2>
+    <p class="claim">Subscribe to <strong>VariableChange</strong> in Start, and unsubscribe in Stop.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>private IUAVariable speed;
+public override void Start()
+{
+    speed = Project.Current.GetVariable("Model/Speed");
+    speed.VariableChange += Speed_VariableChange;
+}
+private void Speed_VariableChange(object sender, VariableChangeEventArgs e)
+{
+    Owner.Get&lt;Label&gt;("SpeedLabel").Text = $"Speed: {e.NewValue}";
+}
+public override void Stop() =&gt; speed.VariableChange -= Speed_VariableChange;</code></pre>
+      </div>
+      <div class="note warn">
+        <p><strong>Always unsubscribe:</strong> Otherwise the subscription stays in memory after the page closes.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch35-t06" data-title="Tasks" data-kind="practice" data-objective="Tasks" data-sources="t1-historical-pdf t1-legacy-m15 t3-tasks t3-help-tasks">
+  <article class="slide" id="ch35-t06-s01">
+    <h2>Choose a task</h2>
+    <p class="claim">A task runs the code without blocking the page.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Task</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>PeriodicTask</strong></td><td>Repeats the code at regular intervals</td></tr>
+            <tr><td><strong>DelayedTask</strong></td><td>Runs the code once, after a delay</td></tr>
+            <tr><td><strong>LongRunningTask</strong></td><td>Runs long work, such as reading a file</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>C# async:</strong> An <code>async</code> method must not use the nodes of the project. Use these tasks instead.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t06-s02">
+    <h2>Example: PeriodicTask</h2>
+    <p class="claim">This NetLogic updates its Time variable every second.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>private PeriodicTask task;
+public override void Start()
+{
+    task = new PeriodicTask(UpdateTime, 1000, LogicObject);   // Every second
+    task.Start();
+}
+private void UpdateTime()
+{
+    LogicObject.GetVariable("Time").Value = DateTime.Now;
+}
+public override void Stop() =&gt; task?.Dispose();</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>Interval:</strong> It is the pause between the end of a run and the next one.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch35-t07" data-title="Databases in C#" data-kind="practice" data-objective="Databases in C#" data-sources="t1-historical-pdf t1-legacy-m15 t3-database">
+  <article class="slide" id="ch35-t07-s01">
+    <h2>Add a row</h2>
+    <p class="claim">INSERT is not available in queries (chapter 12). Use the <strong>Insert</strong> method of the table.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>[ExportMethod]
+public void AddRow(string product, int quantity)
+{
+    var store = Project.Current.Get&lt;Store&gt;("DataStores/EmbeddedDatabase1");
+    var table = store.Tables.Get&lt;Table&gt;("Production");
+    var values = new object[1, 2];   // 1 row, 2 columns
+    values[0, 0] = product;
+    values[0, 1] = quantity;
+    table.Insert(new[] { "Product", "Quantity" }, values);
+}</code></pre>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t07-s02">
+    <h2>Run a query</h2>
+    <p class="claim"><strong>Query</strong> returns the names of the columns and the rows.</p>
+    <div class="slide-body">
+      <div class="col">
+        <pre><code>var store = Project.Current.Get&lt;Store&gt;("DataStores/EmbeddedDatabase1");
+store.Query("SELECT Product, Quantity FROM Production",
+    out string[] header, out object[,] rows);
+for (int i = 0; i &lt; rows.GetLength(0); i++)
+    Log.Info(LogicObject.BrowseName, $"{rows[i, 0]}: {rows[i, 1]}");</code></pre>
+      </div>
+      <div class="note">
+        <p><strong>SQL:</strong> The available commands are in chapter 12.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch35-t08" data-title="Packages and examples" data-kind="practice" data-objective="Packages and examples" data-sources="t1-historical-pdf t1-legacy-m15 t1-timeline t3-help-nuget t3-overview">
+  <article class="slide" id="ch35-t08-s01">
+    <h2>NuGet packages</h2>
+    <p class="claim">You can add NuGet packages that work with the .NET version of Optix. You find the version in the Installation Guide.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Install:</strong> use the NuGet Package Manager in Visual Studio, or the NuGet Gallery extension in Visual Studio Code.</li>
+          <li><strong>Device:</strong> the package must also work on the device where the application runs.</li>
+          <li><strong>Not supported:</strong> Windows Forms, WPF, and ActiveX. To show external content, use the Web browser object.</li>
+          <li><strong>SQL Server:</strong> Microsoft.Data.SqlClient needs at least one ODBC database in the project.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t08-s02">
+    <h2>Ready-made examples</h2>
+    <p class="claim">Start from code that already works.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Template Library:</strong> drag a script to the project and read its code (chapter 10).</li>
+          <li><strong><a href="https://github.com/FactoryTalk-Optix/NetLogic_CheatSheet" target="_blank" rel="noopener">NetLogic CheatSheet</a></strong> on GitHub: examples for recipes, PDF reports, alarms, users, and databases.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch35-t09" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m15 t1-historical-pdf">
+  <article class="slide" id="ch35-t09-s01">
+    <h2>Exercise 1 — Design-Time Script</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the NetLogic folder, create a design-time NetLogic.</li>
+          <li>Write an <strong>[ExportMethod]</strong> that creates a folder with 5 Int32 variables.</li>
+          <li>Right-click the NetLogic, select <strong>Execute</strong>, and check the Model folder.</li>
+          <li>Remove the Delete line and run the method again. What happens with the same names?</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t09-s02">
+    <h2>Exercise 2 — Runtime Script</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add a Label and a runtime NetLogic to a Panel.</li>
+          <li>In Start, subscribe to the <strong>VariableChange</strong> of a Model variable.</li>
+          <li>In the method, update the Label with <code>Owner.Get&lt;Label&gt;()</code>.</li>
+          <li>In Stop, unsubscribe.</li>
+          <li>Run the project, change the variable, and check the Label.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t09-s03">
+    <h2>Exercise 3 — Project.Current vs Owner</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add a Label, a Button, and a runtime NetLogic to a Panel.</li>
+          <li>Write a method that changes the Label with <code>Project.Current</code>, and call it from the Button.</li>
+          <li>Run the project: the Label on the page does not change.</li>
+          <li>Use <code>Owner.Get&lt;Label&gt;()</code> instead: now the Label changes.</li>
+          <li>Explain why.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t09-s04">
+    <h2>Exercise 4 — PeriodicTask for Data Logging</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add a DataLogger with a numeric variable and set <strong>Sampling mode</strong> to None (chapter 13).</li>
+          <li>Create a runtime NetLogic with a PeriodicTask that runs every 10 seconds.</li>
+          <li>In the task, get the DataLogger and call its Log method: <code>Project.Current.Get&lt;DataLogger&gt;("Loggers/DataLogger1").Log();</code></li>
+          <li>Show the records in a Data grid: a new one appears every 10 seconds.</li>
+          <li>Add a condition: log only if the value has changed since the last sample.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch35-t09-s05">
+    <h2>Exercise 5 — Return Parameters from NetLogic</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create a runtime NetLogic with the method <code>Sum(int a, int b, out int c)</code>.</li>
+          <li>Add two Spin boxes and a Button to a page.</li>
+          <li>On the MouseClick of the Button, call Sum with the values of the Spin boxes.</li>
+          <li>Add <strong>Set variable value</strong> and link Value to <strong>MethodContainer1 → OutputArguments → c</strong>.</li>
+          <li>Show the variable in a Label and run the project.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

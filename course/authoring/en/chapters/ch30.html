@@ -1,0 +1,223 @@
+<section data-topic="ch30-t01" data-title="Version control and collaboration" data-kind="practice" data-objective="Version control and collaboration" data-sources="t1-legacy-m13 t1-historical-pdf t2-version-control t2-vc-config t2-vc-identity t2-vc-existing t2-studio-pro">
+  <article class="slide" id="ch30-t01-s01">
+    <h2>Overview</h2>
+    <p class="claim">FT Optix uses Git, a distributed version control system.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Concept</th><th>Description</th><th>When to use</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Version control</strong></td><td>Tracks your changes on your computer. It works offline, without a server.</td><td>Solo developer, prototypes</td></tr>
+            <tr><td><strong>Collaboration</strong></td><td>Shares the project through a remote repository. Every developer has the full history.</td><td>Teams, customer handover</td></tr>
+            <tr><td><strong>Git providers</strong></td><td>GitHub, GitLab, Azure DevOps, Bitbucket</td><td>Hosting the remote repository</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>PRO license:</strong> Version control needs FactoryTalk Optix Studio PRO, even if you only use <strong>Save and Commit</strong>.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t01-s02">
+    <h2>Configure version control</h2>
+    <p class="claim">Configure it once in Studio, then select it in each project.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Open <strong>FactoryTalk Optix Studio Options</strong> and select <strong>Version control</strong>.</li>
+          <li>Enter <strong>User Name</strong> and <strong>User Email</strong>: they identify your commits.</li>
+          <li>For a remote repository, select a provider and click <strong>Add identity</strong>. Sign in from the browser, or enter the server URL and a personal access token for an on-premises server.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>New project:</strong> Select <strong>Use version control</strong> in the wizard.</p>
+        <p><strong>Existing project:</strong> Select <strong>Save As</strong>, then <strong>Use version control</strong>.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch30-t02" data-title="Save and Commit" data-kind="practice" data-objective="Save and Commit" data-sources="t1-legacy-m13 t1-historical-pdf t2-vc-commit t2-vc-history t2-vc-restore">
+  <article class="slide" id="ch30-t02-s01">
+    <h2>Save and Commit</h2>
+    <p class="claim">It saves the project and records a snapshot in the local repository. No more zip files named v1, v2...</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Open the menu next to <strong>Save</strong> and select <strong>Save and Commit</strong>.</li>
+          <li>Write a clear message, such as "Added boiler alarms", not "update".</li>
+          <li>Click <strong>OK</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>When:</strong> Commit after each logical change, not at the end of the day with many mixed changes.</p>
+        <p><strong>Tip:</strong> If you add a remote repository later, your local history goes there too.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t02-s02">
+    <h2>Version history</h2>
+    <p class="claim">Click <strong>View history</strong> in the toolbar.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>See the changes:</strong> select a commit. The changes are highlighted, with the old and the new value.</li>
+          <li><strong>Compare:</strong> select two commits.</li>
+          <li><strong>Filter by:</strong> <strong>All</strong> shows the whole project, <strong>Updates</strong> only the changes.</li>
+          <li><strong>Restore:</strong> select a commit and click <strong>Restore</strong> to go back to that version.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> The commits after the restored version are removed permanently.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch30-t03" data-title="Remote repository" data-kind="practice" data-objective="Remote repository" data-sources="t1-legacy-m13 t1-historical-pdf t2-vc-push t2-vc-pull t2-vc-remote-repo t2-vc-open-remote">
+  <article class="slide" id="ch30-t03-s01">
+    <h2>Create the remote repository</h2>
+    <p class="claim">The first time you push, Studio can create the repository for you.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Click <strong>Push to remote</strong>.</li>
+          <li>Select your <strong>Identity</strong> and the <strong>Owner/Group</strong>.</li>
+          <li>Select <strong>Private</strong> for customer projects, or <strong>Public</strong>.</li>
+          <li>Click <strong>Push to remote</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Name:</strong> The repository and the project must have the same name, including capital letters. Use only letters, numbers, periods, dashes, and underscores.</p>
+        <p><strong>Created on the provider's website?</strong> Leave it empty, without README, .gitignore, or LICENSE.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t03-s02">
+    <h2>Push and pull</h2>
+    <p class="claim">Push and pull keep your project and the remote repository aligned.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Action</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Push to remote</strong></td><td>Sends your commits to the remote repository</td></tr>
+            <tr><td><strong>Pull from remote</strong></td><td>Gets the commits of your colleagues</td></tr>
+            <tr><td><strong>Open → Remote</strong></td><td>Downloads a project from its URL to a new computer</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Blue number:</strong> How many commits you have to push or pull.</p>
+        <p><strong>Important:</strong> If there are remote changes, pull them before you push.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t03-s03">
+    <h2>Git workflow vs. Optix workflow</h2>
+    <p class="claim">Optix hides the Git commands: you don't need to know them.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>In Studio</th><th>In Git</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Open → Remote</strong></td><td><code>git clone</code></td></tr>
+            <tr><td><strong>Save and Commit</strong></td><td><code>git add</code> and <code>git commit</code></td></tr>
+            <tr><td><strong>Push to remote</strong></td><td><code>git push</code></td></tr>
+            <tr><td><strong>Pull from remote</strong></td><td><code>git pull</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch30-t04" data-title="Conflict resolution" data-kind="practice" data-objective="Conflict resolution" data-sources="t1-legacy-m13 t2-vc-pull t2-vc-pull-preview">
+  <article class="slide" id="ch30-t04-s01">
+    <h2>Pull preview</h2>
+    <p class="claim">There is a conflict when two developers change the same property, or when one removes an object that the other changes.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Click <strong>Pull from remote</strong>. The <strong>Pull preview</strong> shows changes and conflicts.</li>
+          <li>Select <strong>Conflicts</strong> to see only the conflicts.</li>
+          <li>For each one, select the local version (left) or the remote version (right). <strong>Take all local</strong> and <strong>Take all remote</strong> select them all.</li>
+          <li>Click <strong>Accept</strong>. With <strong>Cancel</strong>, your project doesn't change.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t04-s02">
+    <h2>Avoid conflicts</h2>
+    <p class="claim">Good teamwork makes conflicts rare.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Modular design:</strong> split the work into Screens, Types, and folders, so each developer works on different parts.</li>
+          <li><strong>Frequent pulls:</strong> pull at the start of the day and before every big change.</li>
+          <li><strong>Communicate:</strong> agree with the team before you change shared Types or the MainWindow.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch30-t05" data-title="Sharing libraries" data-kind="practice" data-objective="Sharing libraries" data-sources="t1-legacy-m13 t1-historical-pdf t2-library-push t2-library-remote t2-library-commit">
+  <article class="slide" id="ch30-t05-s01">
+    <h2>Sharing libraries</h2>
+    <p class="claim">You can share a library in the same way as a project, with the buttons in the <strong>Library</strong> window.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Why:</strong> all the projects of the company reuse the same components.</li>
+          <li><strong>How to get it:</strong> select <strong>New remote library</strong> and enter the URL of the repository.</li>
+          <li><strong>After an update:</strong> test every project that uses the library.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> When someone updates the library with a newer Studio, everybody must update Studio to use it.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch30-t06" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m13 t1-historical-pdf t2-vc-history t2-vc-push t2-vc-pull">
+  <article class="slide" id="ch30-t06-s01">
+    <h2>Exercise 1 — Local Save &amp; Commit</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Save and commit the project with the message "initial".</li>
+          <li>Make a visible change, such as the color of a button.</li>
+          <li>Save and commit again with a clear message.</li>
+          <li>Open <strong>View history</strong> and compare the two commits.</li>
+          <li>Restore the first one.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t06-s02">
+    <h2>Exercise 2 — GitHub Remote Setup</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add your GitHub identity in the Studio Options.</li>
+          <li>Click <strong>Push to remote</strong> and create a private repository.</li>
+          <li>Open the repository on GitHub and check the files in <strong>Nodes</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch30-t06-s03">
+    <h2>Exercise 3 — Simulated Collaboration</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Open the same repository in a second folder with <strong>Open → Remote</strong>.</li>
+          <li>In folder A, add a Screen, commit, and push.</li>
+          <li>In folder B, change another Screen, commit, and try to push: Studio asks you to pull first.</li>
+          <li>Pull, then push from B.</li>
+          <li>Optional: change the same property in both folders and resolve the conflict.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

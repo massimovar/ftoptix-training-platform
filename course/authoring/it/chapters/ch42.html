@@ -1,0 +1,182 @@
+<section data-topic="ch42-t01" data-title="High Availability" data-kind="practice" data-objective="High Availability" data-sources="t1-timeline t1-release t3-ha t3-ha-install">
+  <article class="slide" id="ch42-t01-s01">
+    <h2>Che cos'è</h2>
+    <p class="claim">Con High Availability, l'applicazione resta disponibile se un server si guasta.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Tre server, chiamati <strong>nodi</strong>, formano un cluster.</li>
+          <li>Un nodo è attivo ed esegue l'applicazione. Gli altri due sono in standby.</li>
+          <li>Se il nodo attivo si guasta, subentra un nodo in standby: è il <strong>failover</strong>.</li>
+          <li>I client si collegano all'<strong>IP virtuale</strong> del cluster, mai all'IP di un nodo.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Solo l'applicazione:</strong> High Availability non protegge il controllore, gli I/O o la rete.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch42-t01-s02">
+    <h2>Cosa succede in un failover</h2>
+    <p class="claim">L'applicazione si ferma per poco tempo e riparte su un altro nodo.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Il nodo attivo si guasta. L'applicazione e la registrazione dei dati si fermano.</li>
+          <li>Un nodo in standby diventa attivo e avvia l'applicazione.</li>
+          <li>Controllori e database si ricollegano automaticamente.</li>
+          <li>I client web si ricollegano e tornano alla finestra iniziale, con l'utente iniziale.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Quando il nodo torna:</strong> Si sincronizza e diventa un nodo in standby.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch42-t02" data-title="Preparare il cluster" data-kind="practice" data-objective="Preparare il cluster" data-sources="t1-timeline t1-release t3-ha-requirements t3-ha-install">
+  <article class="slide" id="ch42-t02-s01">
+    <h2>Requisiti</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Cosa</th><th>Requisito</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nodi</strong></td><td>Tre macchine fisiche separate con Ubuntu 22 (64 bit), 8 GB di RAM (meglio 16) e 50 GB di disco</td></tr>
+            <tr><td><strong>Rete</strong></td><td>Un IP statico per ogni nodo e uno libero per l'IP virtuale, tutti nella stessa rete, senza router</td></tr>
+            <tr><td><strong>Orario</strong></td><td>La stessa sorgente NTP: gli orologi possono differire al massimo di 1 secondo</td></tr>
+            <tr><td><strong>Workstation</strong></td><td>Un PC Windows per l'High Availability Manager, con accesso SSH ai nodi</td></tr>
+            <tr><td><strong>Entitlement</strong></td><td>Un pacchetto Base e un pacchetto Extended: il cluster usa 3 extended token (capitolo 1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch42-t02-s02">
+    <h2>Installare il cluster</h2>
+    <p class="claim">Usa il <strong>FactoryTalk Optix High Availability Manager</strong> sul PC Windows. Installa il pacchetto del cluster sui tre nodi.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li><strong>Nodes:</strong> inserisci nome, indirizzo IP e utente di ogni nodo, poi clicca <strong>Validate nodes</strong>.</li>
+          <li><strong>Ports:</strong> controlla le porte per web, OPC UA e MQTT, poi clicca <strong>Install</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch42-t02-s03">
+    <h2>Entitlement e disinstallazione</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Attivazione:</strong> dopo l'installazione, apri <strong>Manage Entitlements</strong> nell'High Availability Manager e inserisci le chiavi Base ed Extended.</li>
+          <li><strong>Un solo pacchetto Base:</strong> ti serve per il cluster, non per ogni nodo.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Prima di disinstallare il cluster:</strong> Rilascia gli entitlement e fai il backup dei dati. La disinstallazione elimina i database del cluster e i progetti che contiene.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch42-t03" data-title="Distribuire il progetto" data-kind="practice" data-objective="Distribuire il progetto" data-sources="t1-timeline t1-release t3-ha-deploy t3-ha">
+  <article class="slide" id="ch42-t03-s01">
+    <h2>Configurare il progetto</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Abilita High Availability nel progetto.</li>
+          <li>Aggiungi un Web Presentation Engine. Il Native Presentation Engine non funziona su un cluster.</li>
+          <li>Usa le stesse porte del cluster per web, OPC UA e MQTT.</li>
+          <li>Aggiungi a un Retentivity storage tutto ciò che deve sopravvivere a un failover (capitolo 19).</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Retentivity:</strong> Non devi cambiare gli storage. Con High Availability usano il database condiviso del cluster.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch42-t03-s02">
+    <h2>Distribuire sul cluster</h2>
+    <p class="claim">Distribuisci sul cluster come distribuisci su un dispositivo (capitolo 22). Poi apri l'IP virtuale in un browser.</p>
+    <div class="slide-body">
+      <div class="note warn">
+        <p><strong>L'applicazione non si avvia:</strong> Un progetto grande può richiedere più memoria, anche se Studio dice che la distribuzione è completata. Vedi la risoluzione dei problemi di High Availability nell'Installation Guide.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch42-t04" data-title="Dati e certificati" data-kind="practice" data-objective="Dati e certificati" data-sources="t1-release t3-ha t3-ha-deploy t3-ha-certs">
+  <article class="slide" id="ch42-t04-s01">
+    <h2>Cosa sopravvive a un failover</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Dati</th><th>Dopo un failover</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Retentivity</strong></td><td>Disponibile: i nodi la condividono</td></tr>
+            <tr><td><strong>Database esterno</strong></td><td>Disponibile: è fuori dal cluster (capitolo 12)</td></tr>
+            <tr><td><strong>Database embedded</strong></td><td>Non condiviso tra i nodi</td></tr>
+            <tr><td><strong>File salvati dall'applicazione, come i report</strong></td><td>Non condivisi tra i nodi</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Data logger:</strong> Usa un database esterno per i dati che non puoi perdere. Durante il failover non viene registrato nulla.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch42-t04-s02">
+    <h2>Un certificato per tutti i nodi</h2>
+    <p class="claim">Se non scegli un certificato per il server OPC UA, ogni nodo ne crea uno suo. Dopo un failover, i client rifiutano quello nuovo.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Scegli il tuo certificato e la sua chiave privata nel server OPC UA (capitolo 29).</li>
+          <li>Aggiungi i certificati dei client alla cartella trusted del progetto.</li>
+          <li>Distribuisci il progetto: tutti i nodi usano gli stessi certificati.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Web e MQTT:</strong> Usa HTTPS e TLS.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch42-t05" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t3-ha t3-ha-deploy">
+  <article class="slide" id="ch42-t05-s01">
+    <h2>Esercizio 1 — Sfida sul failover</h2>
+    <p class="claim">Il nodo 1 si guasta e il nodo 2 diventa attivo. Cosa succede in ogni caso, e cosa cambi?</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <ol>
+            <li>Un operatore ha cambiato un setpoint nella cartella Model.</li>
+            <li>Un Data logger scrive nel database embedded.</li>
+            <li>L'applicazione ha salvato un report PDF sul disco.</li>
+            <li>Un operatore ha fatto il login da un browser.</li>
+            <li>Un client OPC UA si collega all'IP del nodo 1.</li>
+          </ol>
+        </div>
+        <div class="col">
+          <details>
+            <summary>Mostra la soluzione</summary>
+            <table class="compact">
+              <tbody>
+                <tr><td>Setpoint</td><td>Sopravvive solo se è in un Retentivity storage</td></tr>
+                <tr><td>Data logger</td><td>Usa un database esterno</td></tr>
+                <tr><td>Report PDF</td><td>Copialo fuori dal cluster</td></tr>
+                <tr><td>Operatore</td><td>Torna alla finestra iniziale e deve rifare il login</td></tr>
+                <tr><td>Client OPC UA</td><td>Collegalo all'IP virtuale e usa un solo certificato per tutti i nodi</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

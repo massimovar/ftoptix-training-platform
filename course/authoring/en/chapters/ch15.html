@@ -1,0 +1,273 @@
+<section data-topic="ch15-t01" data-title="Alarms Overview" data-kind="practice" data-objective="Alarms Overview" data-sources="t1-legacy-m08 t1-alarm-states">
+  <article class="slide" id="ch15-t01-s01">
+    <h2>Alarms Overview</h2>
+    <p class="claim">Alarms are event-driven objects connected to Tags/Variables. When a condition is met, the alarm becomes <strong>active</strong>; when the condition clears, the alarm returns to <strong>normal</strong>, but it stays in the Alarm Grid until it is acknowledged and confirmed.</p>
+    <div class="slide-body">
+      <div class="col">
+        <h3>Quick setup</h3>
+        <ol>
+          <li><strong>Define alarms</strong> — configure alarm objects linked to process variables.</li>
+          <li><strong>Active Alarms view</strong> — drag &amp; drop an <strong>Alarm Grid</strong> widget from the Template Library onto a Screen.</li>
+          <li><strong>History view</strong> — add a DataStore, add an <strong>Alarms Event Logger</strong> from the Template Library, and add an <strong>Alarm History Grid</strong> widget.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Standards:</strong> FT Optix alarms support the <strong>OPC UA Alarms &amp; Conditions</strong> specification, enabling interoperability with third-party SCADA and MES systems.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t02" data-title="Alarm Types" data-kind="practice" data-objective="Alarm Types" data-sources="t1-legacy-m08 t1-alarm-types">
+  <article class="slide" id="ch15-t02-s01">
+    <h2>Alarm Types</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Type</th><th>Monitors</th><th>Activates When</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Digital Alarm</strong></td><td>Boolean variable</td><td>Value is different from <strong>Normal state value</strong> (two-state: Normal / Active). The default is <code>0</code>, so the alarm is active when the value is <code>true</code>.</td></tr>
+            <tr><td><strong>Level Alarm</strong></td><td>Numeric variable</td><td>Value reaches or exceeds the configured <strong>Low–High</strong> range.</td></tr>
+            <tr><td><strong>Deviation Alarm</strong></td><td>Numeric variable</td><td>Value reaches or exceeds the <strong>Setpoint ± Deviation</strong> band.</td></tr>
+            <tr><td><strong>Rate of Change Alarm</strong></td><td>Numeric variable</td><td>Triggers when the value changes faster than a configured <strong>rate limit</strong> (delta/time). Detects sudden spikes or rapid drops. <strong>Polling time</strong> sets how often the value is compared with the previous one.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t02-s02">
+    <h2>Exclusive vs Non-Exclusive (four-limit alarms)</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Mode</th><th>Behavior</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Exclusive</strong></td><td>Only the <strong>last limit reached</strong> is shown. If both High and High-high are active, only High-high is displayed.</td></tr>
+            <tr><td><strong>Non-Exclusive</strong></td><td><strong>All</strong> active thresholds are shown simultaneously. Both High and High-high levels appear for the same alarm.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Tip:</strong> Use <strong>Exclusive</strong> for cleaner operator displays when only the worst condition matters. Use <strong>Non-Exclusive</strong> when operators need to see every active threshold for diagnostic purposes.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t03" data-title="Alarm Definition" data-kind="practice" data-objective="Alarm Definition" data-sources="t1-legacy-m08">
+  <article class="slide" id="ch15-t03-s01">
+    <h2>Steps</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Choose the alarm type (Digital, Level, Deviation, Rate of Change).</li>
+          <li>Configure the <strong>Input Variable</strong> — the tag/variable being monitored.</li>
+          <li>Set thresholds and severity.</li>
+        </ol>
+        <h3>Bit-level monitoring</h3>
+        <p>For bit-level alarms: select the tag and specify the <strong>bit index</strong> to monitor a single bit within a word-type variable.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t03-s02">
+    <h2>Import / Export</h2>
+    <p class="claim">Alarm configurations can be imported/exported via <strong>CSV</strong> using the Template Library script.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <p>The file path supports the <code>%PROJECTDIR%</code> placeholder for portability.</p>
+      </div>
+      <div class="note ok">
+        <p><strong>Bulk configuration:</strong> For projects with hundreds of alarms, configure a few in the IDE, export to CSV, edit the spreadsheet, and re-import — much faster than manual definition.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t04" data-title="Alarm Widgets" data-kind="practice" data-objective="Alarm Widgets" data-sources="t1-legacy-m08 t1-alarm-controller">
+  <article class="slide" id="ch15-t04-s01">
+    <h2>Alarm Widgets</h2>
+    <p class="claim">The Template Library provides ready-made alarm widgets:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Widget</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Alarm Grid</strong></td><td>Tabular view of active alarms. Supports acknowledge, confirm, shelve, and filter actions.</td></tr>
+            <tr><td><strong>Alarm Banner</strong></td><td>Compact notification bar — typically placed at the top/bottom of the screen.</td></tr>
+            <tr><td><strong>Alarm Icon</strong></td><td>Small bell icon that turns red when there are alarms. Its Runtime NetLogic exposes <code>AlarmCount</code> and <code>LastAlarm</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t04-s02">
+    <h2>Customization</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Columns</strong> — configure which alarm fields are visible (Timestamp, Severity, Message, Source Variable, etc.).</li>
+          <li><strong>Buttons</strong> — Acknowledge, Confirm and Shelve are already in the grid: customize their properties and events.</li>
+          <li><strong>Query</strong> — filter alarms by source, severity, or custom criteria.</li>
+          <li><strong>Multi-language</strong> — alarm messages can be configured in multiple languages, with different messages per threshold level.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t05" data-title="Alarm History" data-kind="practice" data-objective="Alarm History" data-sources="t1-legacy-m08 t1-alarm-history t1-table-export">
+  <article class="slide" id="ch15-t05-s01">
+    <h2>Alarm History</h2>
+    <p class="claim">Recording alarm history requires two additional components:</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li><strong>DataStore</strong> — a target database for historical records.</li>
+          <li><strong>Alarms Event Logger</strong> — from the Template Library, connects alarms to the DataStore.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t05-s02">
+    <h2>History widgets</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Widget</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Alarm History Grid</strong></td><td>Tabular view of past alarm events with timestamps and acknowledgements. Each row is a change of state.</td></tr>
+            <tr><td><strong>Alarm History Grid with filter</strong></td><td>Same as above, plus a built-in date range filter.</td></tr>
+          </tbody>
+        </table>
+        <h3>Export</h3>
+        <ul>
+          <li><strong>Alarms History Exporter</strong> — script from the Template Library to export alarm history to CSV.</li>
+          <li><strong>Generic Table Exporter</strong> — generic script to export any database table to CSV.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t06" data-title="Operator Alarm Workflows" data-kind="practice" data-objective="Operator Alarm Workflows" data-sources="t1-alarm-states t1-alarm-controller t1-alarm-query t1-timeline">
+  <article class="slide" id="ch15-t06-s01">
+    <h2>Alarm States</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Active</strong></td><td>The condition is present.</td></tr>
+            <tr><td><strong>Acknowledged</strong></td><td>The operator is aware of the alarm.</td></tr>
+            <tr><td><strong>Confirmed</strong></td><td>The cause is resolved.</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>Acknowledge</strong> and <strong>Confirm</strong> act on the selected alarm; <strong>Acknowledge All</strong> and <strong>Confirm All</strong> act on every alarm.</li>
+          <li>Set <strong>Auto acknowledge</strong> and <strong>Auto confirm</strong> to <code>True</code> to skip the operator's action.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t06-s02">
+    <h2>Shelving</h2>
+    <p class="claim">Shelving removes an alarm from the active list for a period of time, so operators can deal with lower priority or nuisance alarms.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Command</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><strong>One-Shot Shelve</strong></td><td>Until the alarm is deactivated.</td></tr>
+            <tr><td><strong>Timed Shelve</strong></td><td>For a fixed time.</td></tr>
+            <tr><td><strong>Unshelve</strong></td><td>Ends the shelving.</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>Preset TimedShelve duration</strong> — the default time.</li>
+          <li><strong>Max TimedShelve duration</strong> — the longest time allowed.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t06-s03">
+    <h2>Severity, Messages and Filters</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Severity</strong> — from <code>1</code> (information) to <code>1000</code> (serious error).</li>
+          <li><strong>Message</strong> — one per alarm or one per limit. A <strong>String formatter</strong> adds the value: <code>Temperature too high: {0}</code></li>
+          <li><strong>Query</strong> — shows only some alarms, for example those whose name starts with "Faulty": <code>SELECT * FROM Model WHERE BrowseName LIKE 'Faulty%'</code></li>
+          <li><strong>Timestamp</strong> — local time of the device. Link the column to <code>Time</code> to show UTC.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t07" data-title="Logix Controller Alarms" data-kind="practice" data-objective="Logix Controller Alarms" data-sources="t1-timeline t1-alarm-widgets t1-alarm-types">
+  <article class="slide" id="ch15-t07-s01">
+    <h2>Logix Controller Alarms</h2>
+    <p class="claim"><strong>Tag-based</strong> and <strong>instruction-based</strong> alarms are configured in the controller, with fast detection and more accurate time-stamping.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Configure the alarms in the controller.</li>
+          <li>Enable <strong>Use Alarms</strong> in the RA EtherNet/IP Station.</li>
+          <li>Use the <strong>Alarm Widgets</strong> of the Template Library to view and manage them at runtime.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t07-s02">
+    <h2>Alarm Summary and Alarm Manager</h2>
+    <p class="claim">Both show Logix and Optix alarms, with counters, filters, configurable columns and <strong>Alarm Details</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Widget</th><th>Shows</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Alarm Summary</strong></td><td>Active alarms</td><td>Acknowledge, Confirm, Shelve</td></tr>
+            <tr><td><strong>Alarm Manager</strong></td><td>All alarms</td><td>Shelve, Unshelve, Enable, Disable</td></tr>
+          </tbody>
+        </table>
+        <p>The <strong>Medium</strong> and <strong>Small</strong> versions fit smaller screens.</p>
+      </div>
+      <div class="note">
+        <p><strong>Counters:</strong> They need <strong>Enable alarms collection</strong> set to <code>True</code>.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t08" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m08">
+  <article class="slide" id="ch15-t08-s01">
+    <h2>Exercise 1 — Digital Alarms</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create 2–3 <strong>Boolean</strong> Model variables (e.g., <code>Alarm_OverTemp</code>, <code>Alarm_LowPressure</code>).</li>
+          <li>Define a <strong>Digital Alarm</strong> for each variable.</li>
+          <li>From the Template Library, drag an <strong>Alarm Grid</strong> onto a Screen.</li>
+          <li>On the same Screen, add a <strong>Switch</strong> for each variable and link its <code>Checked</code> property to the variable.</li>
+          <li>Run the project, turn on the switches, and verify alarms appear in the grid.</li>
+          <li>Turn off the switches, then acknowledge and confirm the alarms: verify they disappear from the grid.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t08-s02">
+    <h2>Exercise 2 — Alarm History</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add an <strong>EmbeddedDatabase</strong> DataStore.</li>
+          <li>From the Template Library, add an <strong>Alarms Event Logger</strong> and link it to the DataStore with its <code>Database</code> property.</li>
+          <li>Add an <strong>Alarm History Grid</strong> widget on a Screen and link its <code>AlarmsEventLogger</code> property to the logger.</li>
+          <li>Run the project, trigger alarms, acknowledge them, and verify the history records.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

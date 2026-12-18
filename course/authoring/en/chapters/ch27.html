@@ -1,0 +1,193 @@
+<section data-topic="ch27-t01" data-title="Reports" data-kind="practice" data-objective="Reports" data-sources="t1-legacy-m12 t1-historical-pdf t2-reports t2-report-object">
+  <article class="slide" id="ch27-t01-s01">
+    <h2>Reports</h2>
+    <p class="claim">You design a report in Studio, and the application generates it as a PDF at runtime. The data comes from the application or from a database.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>To create one, right-click <strong>Reports</strong> and select <strong>New → Reports</strong>.</p>
+        <table>
+          <thead><tr><th>Component</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>StyleSheet</strong></td><td>The visual style of the report</td></tr>
+            <tr><td><strong>Header</strong></td><td>Appears at the top of each page</td></tr>
+            <tr><td><strong>Sections</strong></td><td>The body of the report: panels, data grids, and page breaks</td></tr>
+            <tr><td><strong>Footer</strong></td><td>Appears at the bottom of each page</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch27-t02" data-title="Report properties" data-kind="practice" data-objective="Report properties" data-sources="t1-legacy-m12 t1-historical-pdf t2-report-object t2-report-footer">
+  <article class="slide" id="ch27-t02-s01">
+    <h2>Page layout</h2>
+    <p class="claim">These properties apply to all the pages of the PDF.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Property</th><th>Values</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Page size</strong></td><td>A3, A4, A5, Letter, Legal, Executive, or Custom</td></tr>
+            <tr><td><strong>Page orientation</strong></td><td>Portrait or Landscape</td></tr>
+            <tr><td><strong>StyleSheet</strong></td><td>The style to use</td></tr>
+            <tr><td><strong>Margins</strong></td><td>Left, Top, Right, and Bottom</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch27-t02-s02">
+    <h2>Header and footer</h2>
+    <p class="claim">Header and footer appear on every page of the report.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Visible:</strong> shows or hides them.</li>
+          <li><strong>Height:</strong> sets how much space they take.</li>
+          <li><strong>Page number and date:</strong> add a Label and link its <strong>Text</strong> to <strong>Page number</strong>, <strong>Page count</strong>, or <strong>Print time</strong> of the report.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch27-t03" data-title="Report sections" data-kind="practice" data-objective="Report sections" data-sources="t1-legacy-m12 t1-historical-pdf t2-report-object t2-report-create t2-demo-report t1-timeline">
+  <article class="slide" id="ch27-t03-s01">
+    <h2>Section types</h2>
+    <p class="claim">Right-click <strong>Sections</strong> and select <strong>New</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Section</th><th>Content</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Panel section</strong></td><td>Labels, images, variable values, Trend, XY chart, Pie chart, Histogram chart</td><td>Cover page, summary, charts</td></tr>
+            <tr><td><strong>Data grid section</strong></td><td>Table with data from a database</td><td>Alarm history, logged data</td></tr>
+            <tr><td><strong>Page break</strong></td><td>Continues the report on a new page</td><td>Separating the parts of the report</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch27-t03-s02">
+    <h2>Data grid section</h2>
+    <p class="claim">It works like the Data grid of chapter 12.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Model:</strong> the database.</li>
+          <li><strong>Query:</strong> the rows to show, for example <code>SELECT * FROM "DataLogger" LIMIT 20</code>. Filter the data to keep the report short.</li>
+          <li><strong>Columns:</strong> click <strong>(+)</strong> and select <strong>Text column</strong> or <strong>Image column</strong>.</li>
+          <li><strong>Word wrap:</strong> shows long texts on more than one line. Only the data grid of a report has this property.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> Check that the section has data to show, or the report may not be generated correctly.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch27-t03-s03">
+    <h2>Example</h2>
+    <p class="claim">A report with a summary, the logged data, and some final notes.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Page</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>Panel section with the summary, then a page break</td></tr>
+            <tr><td><strong>2 and following</strong></td><td>Data grid section: it continues on as many pages as it needs</td></tr>
+            <tr><td><strong>Last</strong></td><td>Panel section with the final notes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Header and footer:</strong> They are on every page.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch27-t04" data-title="Generate the report" data-kind="practice" data-objective="Generate the report" data-sources="t1-legacy-m12 t1-historical-pdf t2-report-generate t1-timeline">
+  <article class="slide" id="ch27-t04-s01">
+    <h2>Generate PDF</h2>
+    <p class="claim">A button calls the <strong>Generate PDF</strong> method of the report.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add a button and click <strong>(+)</strong> next to its <strong>MouseClick event</strong>.</li>
+          <li>Select <strong>Generate PDF</strong> under your report.</li>
+          <li><strong>OutputPath:</strong> enter the path of the PDF file.</li>
+          <li><strong>LocaleId</strong> (optional): the language of the report, such as <code>it-IT</code>. If it is empty, the report uses the locale of the project.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>PDF generated event:</strong> Use it to tell the operator that the file is ready.</p>
+        <p><strong>Devices without a display:</strong> OptixEdge and the 1756-CMEE module can also generate reports.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch27-t04-s02">
+    <h2>Output path</h2>
+    <p class="claim">In <strong>OutputPath</strong>, use a shortcut instead of a full path.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Shortcut</th><th>Folder</th></tr></thead>
+          <tbody>
+            <tr><td><code>%APPLICATIONDIR%</code></td><td>Files created at runtime, for example <code>%APPLICATIONDIR%/Report.pdf</code></td></tr>
+            <tr><td><code>%PROJECTDIR%</code></td><td>Project files transferred to the device, such as images</td></tr>
+            <tr><td><code>%USB1%</code></td><td>USB device number 1 connected to the device</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> The PDF is saved on the device that runs the application. To open it on a web client, use the <strong>Download</strong> method of the UI Session (chapter 17).</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch27-t05" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m12 t1-historical-pdf t2-report-create t2-report-generate">
+  <article class="slide" id="ch27-t05-s01">
+    <h2>Exercise 1 — Simple Report</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create a new report.</li>
+          <li>Add a title and the company logo to the Header.</li>
+          <li>Add a Panel section that shows 3–4 variable values.</li>
+          <li>Add the print time and the page number to the Footer.</li>
+          <li>Add a button that calls <strong>Generate PDF</strong> with a fixed path.</li>
+          <li>Run the project, click the button, and open the PDF.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch27-t05-s02">
+    <h2>Exercise 2 — Alarm History Report with DataGrid</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Reuse the EmbeddedDatabase and the Alarms Event Logger of chapter 15.</li>
+          <li>Create a report with a Header, a Data grid section, and a Footer.</li>
+          <li>Link <strong>Model</strong> to the database and add columns for time, source, severity, and message.</li>
+          <li>Build the <strong>Query</strong> with a String formatter, to read the alarms after a start date (chapter 12).</li>
+          <li>Add a button that calls <strong>Generate PDF</strong>.</li>
+          <li>Generate the report of the last 24 hours and check the alarms.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch27-t05-s03">
+    <h2>Exercise 3 — Multi-language Report</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Take the report of Exercise 1 and use a translation key for each static label (chapter 18).</li>
+          <li>Add the English and Italian texts in the translations table.</li>
+          <li>Generate the report twice, with a different <strong>LocaleId</strong> each time.</li>
+          <li>Check that the labels and the date format follow the language.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

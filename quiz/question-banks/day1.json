@@ -1,0 +1,128 @@
+{
+  "title": "Day 1 — Getting Started & UI Basics",
+  "description": "Project setup, UI objects, layouts, events, and basic navigation",
+  "questions": [
+    {
+      "type": "single-choice",
+      "question": "What file format does FT Optix use to store project files?",
+      "options": [
+        "XML files",
+        "YAML files",
+        "JSON files",
+        "Binary proprietary format"
+      ],
+      "answer": 1,
+      "explanation": "FT Optix uses YAML-based files to store the project information model, making them human-readable and version-control friendly."
+    },
+    {
+      "type": "true-false",
+      "question": "FT Optix supports both Windows and Linux as runtime targets.",
+      "answer": true,
+      "explanation": "FT Optix Runtime can run on Windows (x64) and Linux (x64 and ARM), enabling deployment on a variety of hardware."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which panel in the FT Optix IDE shows the hierarchical structure of your project?",
+      "options": [
+        "Properties panel",
+        "Project view (tree)",
+        "Output panel",
+        "Toolbox"
+      ],
+      "answer": 1,
+      "explanation": "The Project view displays the full information model tree of your project, organized by functional folders (UI, Model, NetLogic, etc.)."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the primary container in FT Optix for arranging UI elements?",
+      "options": [
+        "StackPanel",
+        "Panel",
+        "Canvas",
+        "PanelLoader"
+      ],
+      "answer": 1,
+      "explanation": "Panel is the main container type in FT Optix that supports anchoring and layout rules for child elements."
+    },
+    {
+      "type": "multi-choice",
+      "question": "Which of the following are valid UI object types in FT Optix? (Select all that apply)",
+      "options": [
+        "Button",
+        "TextBox",
+        "CircularGauge",
+        "DataGridView",
+        "Console"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Button, TextBox, CircularGauge, and DataGridView are all standard UI types. Console is not a UI object type in FT Optix."
+    },
+    {
+      "type": "true-false",
+      "question": "In FT Optix, you can use aliases to create dynamic bindings between UI objects and data sources.",
+      "answer": true,
+      "explanation": "Aliases are a powerful mechanism to make UI screens reusable by dynamically pointing to different nodes at runtime."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the purpose of a PanelLoader in FT Optix?",
+      "options": [
+        "To load external DLLs at runtime",
+        "To dynamically load and display different UI panels (screens)",
+        "To manage database connections",
+        "To load images from the file system"
+      ],
+      "answer": 1,
+      "explanation": "PanelLoader dynamically loads UI panels into a designated area, enabling screen navigation without creating multiple windows."
+    },
+    {
+      "type": "single-choice",
+      "question": "Which approach is recommended for navigation between screens in FT Optix?",
+      "options": [
+        "Creating multiple MainWindow objects",
+        "Using a PanelLoader with Panel references",
+        "Opening new browser tabs",
+        "Using DialogBox for each screen"
+      ],
+      "answer": 1,
+      "explanation": "Best practice is to use a single MainWindow with a PanelLoader that switches between Panel types for navigation."
+    },
+    {
+      "type": "true-false",
+      "question": "FT Optix projects can be managed with Git version control.",
+      "answer": true,
+      "explanation": "Since FT Optix uses YAML text files, projects integrate naturally with Git for versioning, branching, and collaboration."
+    },
+    {
+      "type": "single-choice",
+      "question": "What is the role of the 'Model' folder in an FT Optix project?",
+      "options": [
+        "Stores 3D model files",
+        "Contains the data model (variables, types, instances) of the application",
+        "Holds machine learning models",
+        "Stores UI templates"
+      ],
+      "answer": 1,
+      "explanation": "The Model folder contains the application's data model — variable types, instances, and the overall information model structure."
+    },
+    {
+      "type": "single-choice",
+      "question": "BONUS: After surviving Day 1 of training, what is the best way to recover in Prague?",
+      "options": [
+        "Walk across Charles Bridge while mentally reviewing PanelLoaders",
+        "Order a Trdelnik and pretend it is a ScrollView wrapping around a cylinder",
+        "Visit a beer garden and debate YAML vs XML with colleagues",
+        "All of the above (optimal knowledge retention strategy)",
+        "Skip recovery, open the IDE and keep practicing"
+      ],
+      "answer": 3,
+      "explanation": "All of the above! Prague offers the perfect balance of culture, food, and engineering debates. Enjoy the city and recharge for Day 2!",
+      "bonus": true
+    }
+  ]
+}

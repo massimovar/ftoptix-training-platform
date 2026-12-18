@@ -1,0 +1,11 @@
+{
+  "name": "optix-training-quiz",
+  "version": "1.0.0",
+  "description": "FT Optix Training Quiz with live leaderboard",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test tests/recovery.test.js"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,232 @@
+/* ============================================================
+   FT Optix Training – Component styles
+   Built on top of the Common Design System (report.css)
+   ============================================================ */
+
+/* ---- Layout ---- */
+.page {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  background: var(--bg-primary);
+}
+.sidebar h2 {
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+  margin: 18px 0 8px;
+}
+.sidebar a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: .92rem;
+  transition: var(--transition);
+}
+.sidebar a:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.sidebar .logo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar .logo span { color: var(--accent); }
+
+/* ---- Main content ---- */
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+@media (max-width: 600px) { .main { padding: 24px 16px 60px; } }
+
+/* ---- Typography ---- */
+h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em; margin-bottom: 8px; }
+h2 { font-size: 1.6rem; font-weight: 700; margin: 48px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.2rem; font-weight: 600; margin: 32px 0 8px; color: var(--accent); }
+h4 { font-size: 1.05rem; font-weight: 600; margin: 20px 0 6px; }
+p  { margin-bottom: 12px; color: var(--text-primary); }
+.lead { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 24px; }
+
+/* ---- Module-level Badges ---- */
+.badge {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  vertical-align: middle;
+}
+.badge.base { background: rgba(52,199,89,0.14); color: var(--ok); }
+.badge.mid  { background: rgba(255,149,0,0.14); color: var(--warn); }
+.badge.adv  { background: rgba(255,59,48,0.14); color: var(--err); }
+.badge.accent { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+
+/* ---- Cards ---- */
+.card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  margin: 16px 0;
+  transition: var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.card h4 { margin-top: 0; }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+/* ---- Code blocks ---- */
+pre {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: Menlo, Consolas, 'SF Mono', 'Fira Code', monospace;
+  font-size: .88rem;
+  line-height: 1.55;
+  margin: 14px 0;
+}
+code {
+  font-family: Menlo, Consolas, 'SF Mono', 'Fira Code', monospace;
+  font-size: .88em;
+  background: var(--accent-light);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+pre code { background: none; padding: 0; }
+
+/* ---- Tables ---- */
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .92rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 700; color: var(--text-secondary); font-size: .84rem; text-transform: uppercase; letter-spacing: .03em; }
+tr:hover { background: var(--bg-tertiary); }
+
+/* ---- Lists ---- */
+ul, ol { margin: 8px 0 14px 22px; }
+li { margin: 5px 0; }
+li::marker { color: var(--accent); }
+
+/* ---- Callout ---- */
+.callout {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-light);
+  border-radius: 0 12px 12px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+.callout.warn  { border-left-color: var(--warn);  background: rgba(255,149,0,0.08); }
+.callout.ok     { border-left-color: var(--ok);   background: rgba(52,199,89,0.08); }
+.callout strong { display: block; margin-bottom: 4px; }
+
+/* ---- Details / Accordion ---- */
+details {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+  background: var(--bg-primary);
+}
+summary {
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: var(--transition);
+}
+summary:hover { background: var(--bg-tertiary); border-radius: 12px; }
+summary::before { content: "▸ "; color: var(--accent); }
+details[open] summary::before { content: "▾ "; }
+details .inner { padding: 0 16px 14px; }
+
+/* ---- Theme toggle ---- */
+.theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-md);
+  z-index: 999;
+}
+.theme-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.theme-toggle button[aria-pressed="true"] {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* ---- Navigation breadcrumb ---- */
+.breadcrumb {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: .85rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.breadcrumb span { opacity: .5; }
+
+/* ---- Prev/Next footer ---- */
+.nav-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 60px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.nav-footer a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: .95rem;
+  transition: var(--transition);
+}
+.nav-footer a:hover { text-decoration: underline; }
+
+/* ---- Print ---- */
+@media print {
+  .sidebar, .theme-toggle, .nav-footer { display: none; }
+  .page { grid-template-columns: 1fr; }
+  .main { max-width: 100%; }
+}

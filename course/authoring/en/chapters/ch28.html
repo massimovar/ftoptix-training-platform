@@ -1,0 +1,161 @@
+<section data-topic="ch28-t01" data-title="Configure the client" data-kind="practice" data-objective="Configure the client" data-sources="t1-legacy-m14 t1-historical-pdf t2-ua-client t2-ua-client-config">
+  <article class="slide" id="ch28-t01-s01">
+    <h2>OPC UA client</h2>
+    <p class="claim">An <strong>OPC UA client</strong> reads and writes the data of an OPC UA server, such as a PLC or another Optix application.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Add it with <strong>OPC-UA → New → OPC UA client</strong>.</li>
+          <li>It can also receive events and call methods of the server.</li>
+          <li>A project can have more than one client.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch28-t01-s02">
+    <h2>Client properties</h2>
+    <p class="claim">Select the client and set these properties in the <strong>Properties</strong> panel.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Server endpoint URL:</strong> the address of the server, for example <code>opc.tcp://localhost:48020</code>.</li>
+          <li><strong>Events:</strong> None, All, or Alarms. Choose None if you don't need the events of the server.</li>
+          <li><strong>Synchronize the Node IDs on start:</strong> use it if the Node IDs can change on the server. If you are not sure, set it to True.</li>
+          <li><strong>Requested publishing interval:</strong> how often the server sends the changed values.</li>
+        </ul>
+      </div>
+      <div class="note ok">
+        <p><strong>Tip:</strong> With Events set to None, you reduce network traffic and memory consumption.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch28-t02" data-title="Import nodes" data-kind="practice" data-objective="Import nodes" data-sources="t1-legacy-m14 t1-historical-pdf t2-ua-client t2-ua-import-runtime">
+  <article class="slide" id="ch28-t02-s01">
+    <h2>Import at design time</h2>
+    <p class="claim">The <strong>OPC UA tag importer</strong> works like any other Tag Importer.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Right-click the OPC UA client and select <strong>New → OPC UA tag importer</strong>.</li>
+          <li>Select the nodes to import, then click <strong>Synchronize</strong>.</li>
+          <li>If the server changes, refresh the list and synchronize again.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Offline:</strong> Without a connection, import the nodes from a NodeSet file (XML).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch28-t02-s02">
+    <h2>Import at runtime</h2>
+    <p class="claim">Use a <strong>Runtime configuration</strong> when you know the nodes of the server only at runtime. You don't need a NetLogic.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h3>Settings</h3>
+          <ul>
+            <li><strong>Local destination node:</strong> where the imported nodes are created.</li>
+            <li><strong>Remote source node:</strong> the starting node on the server.</li>
+            <li><strong>Include remote source node:</strong> also imports the starting node, not only its children.</li>
+            <li><strong>Enable event synchronization:</strong> also receives the events of the chosen <strong>Event type</strong>.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Content synchronization mode</h3>
+          <ul>
+            <li><strong>No synchronization:</strong> imports nothing.</li>
+            <li><strong>Import only:</strong> imports the nodes, without updating them.</li>
+            <li><strong>Import and synchronize values:</strong> also keeps the values synchronized.</li>
+            <li><strong>Full synchronization:</strong> values and structure, only if the server is an Optix application.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch28-t03" data-title="Security and certificates" data-kind="practice" data-objective="Security and certificates" data-sources="t1-legacy-m14 t1-historical-pdf t2-ua-client-config t2-ua-client-certs t2-ua-user t2-certificate-create t2-ua-cert-folders t2-ua-cert-problems">
+  <article class="slide" id="ch28-t03-s01">
+    <h2>Security settings</h2>
+    <p class="claim">Client and server must agree on how to protect the connection.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Setting</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Verify server identity</strong></td><td>True = accept only CA-issued certificates. False = accept self-signed certificates.</td></tr>
+            <tr><td><strong>Minimum message security mode</strong></td><td>None, Signature, or Signature and encryption</td></tr>
+            <tr><td><strong>Minimum security policy</strong></td><td>The minimum security policy the client will accept from the server</td></tr>
+            <tr><td><strong>Client certificate file</strong></td><td><code>.der</code> file located in <code>ProjectFiles\PKI\Own\Certs</code></td></tr>
+            <tr><td><strong>Client private key file</strong></td><td><code>.pem</code> file for the client's private key</td></tr>
+            <tr><td><strong>User identity type</strong></td><td>Anonymous, User/Password, or Certificate</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch28-t03-s02">
+    <h2>Create a certificate</h2>
+    <p class="claim">The Runtime does not create a certificate for the client: create it in Studio.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Open the <strong>Studio Options</strong> menu and select <strong>Create certificate</strong>.</li>
+          <li>Enter the name and the <strong>Domain names</strong> of the device where the client runs. You can also enter its <strong>IP addresses</strong>, but a domain name is better, in case the IP changes.</li>
+          <li>In the client, select the <code>.der</code> file (certificate) and the <code>.pem</code> file (private key) with <strong>Browse</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Self-signed or CA-issued:</strong> This certificate is self-signed, for testing or internal use. For production environments, use one issued by a Certificate Authority (CA).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch28-t03-s03">
+    <h2>Trust the certificate</h2>
+    <p class="claim">The server must explicitly trust each new client certificate.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>At the first connection, the server rejects the client certificate: <code>BadSecurityChecksFailed</code>.</li>
+          <li>On the server, move the certificate from the <strong>Rejected</strong> folder to the <strong>Trusted</strong> folder.</li>
+          <li>Connect again.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Note:</strong> This "reject-then-trust" flow is standard OPC UA behavior.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch28-t04" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m14 t1-historical-pdf t2-ua-demo-server t2-ua-cert-problems">
+  <article class="slide" id="ch28-t04-s01">
+    <h2>Exercise 1 — OPC UA Client</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Launch the <strong>UaAnsiCServer</strong> sample server.</li>
+          <li>In your FT Optix project, add an <strong>OPC UA client</strong> and set the endpoint URL to <code>opc.tcp://localhost:48020</code>.</li>
+          <li>Use the <strong>OPC UA tag importer</strong> to import the folder <code>Demo &gt; BoilerDemo</code>.</li>
+          <li>On a Screen, display <code>FillLevel</code> and <code>Temperature</code> values using Labels or Gauges.</li>
+          <li>Add buttons to call the <code>Fill</code> and <code>Heat</code> methods on the BoilerDemo object, and link their <code>SetPoint</code> argument to a variable.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch28-t04-s02">
+    <h2>Exercise 2 — Connect with a Certificate</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Create a certificate and select its two files in the client.</li>
+          <li>Set <strong>Minimum message security mode</strong> to Signature and encryption, <strong>Minimum security policy</strong> to Basic256Sha256, and <strong>Verify server identity</strong> to False.</li>
+          <li>Open the importer: the connection fails with <code>BadSecurityChecksFailed</code>.</li>
+          <li>On the server, move the certificate from <code>C:\ProgramData\UnifiedAutomation\UaAnsiCServer\pki\rejected</code> to the trusted folder.</li>
+          <li>Refresh the importer: the nodes appear.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,273 @@
+<section data-topic="ch15-t01" data-title="Panoramica sugli allarmi" data-kind="practice" data-objective="Panoramica sugli allarmi" data-sources="t1-legacy-m08 t1-alarm-states">
+  <article class="slide" id="ch15-t01-s01">
+    <h2>Panoramica sugli allarmi</h2>
+    <p class="claim">Gli allarmi sono oggetti basati su eventi, collegati a Tag/Variabili. Quando una condizione si verifica, l'allarme diventa <strong>attivo</strong>; quando la condizione cessa, l'allarme torna <strong>normale</strong>, ma resta nell'Alarm Grid finché non è riconosciuto e confermato.</p>
+    <div class="slide-body">
+      <div class="col">
+        <h3>Configurazione rapida</h3>
+        <ol>
+          <li><strong>Definisci gli allarmi</strong> — configura oggetti allarme collegati alle variabili di processo.</li>
+          <li><strong>Vista degli allarmi attivi</strong> — trascina un widget <strong>Alarm Grid</strong> dalla Template Library su una Screen.</li>
+          <li><strong>Vista dello storico</strong> — aggiungi un DataStore, un <strong>Alarms Event Logger</strong> dalla Template Library e un widget <strong>Alarm History Grid</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Standard:</strong> Gli allarmi di FT Optix supportano la specifica <strong>OPC UA Alarms &amp; Conditions</strong>, che permette l'interoperabilità con sistemi SCADA e MES di terze parti.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t02" data-title="Tipi di allarme" data-kind="practice" data-objective="Tipi di allarme" data-sources="t1-legacy-m08 t1-alarm-types">
+  <article class="slide" id="ch15-t02-s01">
+    <h2>Tipi di allarme</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Tipo</th><th>Controlla</th><th>Si attiva quando</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Digital Alarm</strong></td><td>Variabile Boolean</td><td>Il valore è diverso da <strong>Normal state value</strong> (due stati: Normal / Active). Il valore predefinito è <code>0</code>, quindi l'allarme è attivo quando il valore è <code>true</code>.</td></tr>
+            <tr><td><strong>Level Alarm</strong></td><td>Variabile numerica</td><td>Il valore raggiunge o supera l'intervallo <strong>Low–High</strong> configurato.</td></tr>
+            <tr><td><strong>Deviation Alarm</strong></td><td>Variabile numerica</td><td>Il valore raggiunge o supera la banda <strong>Setpoint ± Deviation</strong>.</td></tr>
+            <tr><td><strong>Rate of Change Alarm</strong></td><td>Variabile numerica</td><td>Scatta quando il valore cambia più velocemente di un <strong>limite di variazione</strong> configurato (delta/tempo). Rileva picchi improvvisi o cali rapidi. <strong>Polling time</strong> stabilisce ogni quanto il valore viene confrontato con il precedente.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t02-s02">
+    <h2>Exclusive e Non-Exclusive (allarmi a quattro limiti)</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Modo</th><th>Comportamento</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Exclusive</strong></td><td>Viene mostrato solo <strong>l'ultimo limite raggiunto</strong>. Se High e High-high sono entrambi attivi, si vede solo High-high.</td></tr>
+            <tr><td><strong>Non-Exclusive</strong></td><td><strong>Tutte</strong> le soglie attive vengono mostrate insieme. I livelli High e High-high compaiono entrambi per lo stesso allarme.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Suggerimento:</strong> Usa <strong>Exclusive</strong> per viste più pulite, quando all'operatore interessa solo la condizione peggiore. Usa <strong>Non-Exclusive</strong> quando gli operatori devono vedere ogni soglia attiva a scopo diagnostico.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t03" data-title="Definizione degli allarmi" data-kind="practice" data-objective="Definizione degli allarmi" data-sources="t1-legacy-m08">
+  <article class="slide" id="ch15-t03-s01">
+    <h2>Passaggi</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Scegli il tipo di allarme (Digital, Level, Deviation, Rate of Change).</li>
+          <li>Configura la <strong>Input Variable</strong>, cioè il tag o la variabile da controllare.</li>
+          <li>Imposta le soglie e la severity.</li>
+        </ol>
+        <h3>Controllo di un singolo bit</h3>
+        <p>Per gli allarmi sui bit: seleziona il tag e specifica il <strong>bit index</strong> per controllare un singolo bit di una variabile di tipo word.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t03-s02">
+    <h2>Import / Export</h2>
+    <p class="claim">Le configurazioni degli allarmi si possono importare ed esportare in <strong>CSV</strong> con lo script della Template Library.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <p>Il percorso del file accetta il segnaposto <code>%PROJECTDIR%</code>, così il progetto resta portabile.</p>
+      </div>
+      <div class="note ok">
+        <p><strong>Configurazione in blocco:</strong> Per i progetti con centinaia di allarmi, configurane alcuni nell'IDE, esporta in CSV, modifica il foglio di calcolo e reimporta: molto più veloce della definizione manuale.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t04" data-title="Widget per gli allarmi" data-kind="practice" data-objective="Widget per gli allarmi" data-sources="t1-legacy-m08 t1-alarm-controller">
+  <article class="slide" id="ch15-t04-s01">
+    <h2>Widget per gli allarmi</h2>
+    <p class="claim">La Template Library offre widget già pronti per gli allarmi:</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Widget</th><th>Scopo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Alarm Grid</strong></td><td>Vista a tabella degli allarmi attivi. Permette di riconoscere, confermare, sospendere (shelve) e filtrare gli allarmi.</td></tr>
+            <tr><td><strong>Alarm Banner</strong></td><td>Barra di notifica compatta, di solito in alto o in basso nella schermata.</td></tr>
+            <tr><td><strong>Alarm Icon</strong></td><td>Piccola icona a campanella che diventa rossa quando ci sono allarmi. Il suo Runtime NetLogic espone <code>AlarmCount</code> e <code>LastAlarm</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t04-s02">
+    <h2>Personalizzazione</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Colonne</strong> — configura quali campi dell'allarme sono visibili (Timestamp, Severity, Message, Source Variable, ecc.).</li>
+          <li><strong>Pulsanti</strong> — Acknowledge, Confirm e Shelve sono già nella griglia: personalizzane proprietà ed eventi.</li>
+          <li><strong>Query</strong> — filtra gli allarmi per sorgente, severity o criteri personalizzati.</li>
+          <li><strong>Più lingue</strong> — i messaggi di allarme si possono configurare in più lingue, con messaggi diversi per ogni soglia.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t05" data-title="Storico degli allarmi" data-kind="practice" data-objective="Storico degli allarmi" data-sources="t1-legacy-m08 t1-alarm-history t1-table-export">
+  <article class="slide" id="ch15-t05-s01">
+    <h2>Storico degli allarmi</h2>
+    <p class="claim">Per registrare lo storico degli allarmi servono altri due componenti:</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li><strong>DataStore</strong> — il database di destinazione per i dati storici.</li>
+          <li><strong>Alarms Event Logger</strong> — dalla Template Library, collega gli allarmi al DataStore.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t05-s02">
+    <h2>Widget per lo storico</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Widget</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Alarm History Grid</strong></td><td>Vista a tabella degli eventi di allarme passati, con data e ora e riconoscimenti. Ogni riga è un cambio di stato.</td></tr>
+            <tr><td><strong>Alarm History Grid with filter</strong></td><td>Come sopra, con in più un filtro per intervallo di date.</td></tr>
+          </tbody>
+        </table>
+        <h3>Esportazione</h3>
+        <ul>
+          <li><strong>Alarms History Exporter</strong> — script della Template Library per esportare lo storico degli allarmi in CSV.</li>
+          <li><strong>Generic Table Exporter</strong> — script generico per esportare in CSV qualunque tabella di un database.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t06" data-title="Gestione degli allarmi da parte dell&#x27;operatore" data-kind="practice" data-objective="Gestione degli allarmi da parte dell&#x27;operatore" data-sources="t1-alarm-states t1-alarm-controller t1-alarm-query t1-timeline">
+  <article class="slide" id="ch15-t06-s01">
+    <h2>Stati di un allarme</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Stato</th><th>Significato</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Active</strong></td><td>La condizione è presente.</td></tr>
+            <tr><td><strong>Acknowledged</strong></td><td>L'operatore ha preso visione dell'allarme.</td></tr>
+            <tr><td><strong>Confirmed</strong></td><td>La causa è stata risolta.</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>Acknowledge</strong> e <strong>Confirm</strong> agiscono sull'allarme selezionato; <strong>Acknowledge All</strong> e <strong>Confirm All</strong> agiscono su tutti gli allarmi.</li>
+          <li>Imposta <strong>Auto acknowledge</strong> e <strong>Auto confirm</strong> su <code>True</code> per non richiedere l'azione dell'operatore.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t06-s02">
+    <h2>Shelving</h2>
+    <p class="claim">Lo shelving toglie un allarme dall'elenco di quelli attivi per un certo tempo, così gli operatori possono gestire gli allarmi a bassa priorità o di disturbo.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Comando</th><th>Effetto</th></tr></thead>
+          <tbody>
+            <tr><td><strong>One-Shot Shelve</strong></td><td>Fino a quando l'allarme si disattiva.</td></tr>
+            <tr><td><strong>Timed Shelve</strong></td><td>Per un tempo stabilito.</td></tr>
+            <tr><td><strong>Unshelve</strong></td><td>Termina lo shelving.</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>Preset TimedShelve duration</strong> — il tempo predefinito.</li>
+          <li><strong>Max TimedShelve duration</strong> — il tempo massimo consentito.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t06-s03">
+    <h2>Severity, messaggi e filtri</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Severity</strong> — da <code>1</code> (informazione) a <code>1000</code> (errore grave).</li>
+          <li><strong>Message</strong> — uno per allarme o uno per ogni limite. Uno <strong>String formatter</strong> aggiunge il valore: <code>Temperature too high: {0}</code></li>
+          <li><strong>Query</strong> — mostra solo alcuni allarmi, per esempio quelli il cui nome inizia con "Faulty": <code>SELECT * FROM Model WHERE BrowseName LIKE 'Faulty%'</code></li>
+          <li><strong>Timestamp</strong> — ora locale del dispositivo. Collega la colonna a <code>Time</code> per mostrare l'ora UTC.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t07" data-title="Allarmi dei controller Logix" data-kind="practice" data-objective="Allarmi dei controller Logix" data-sources="t1-timeline t1-alarm-widgets t1-alarm-types">
+  <article class="slide" id="ch15-t07-s01">
+    <h2>Allarmi dei controller Logix</h2>
+    <p class="claim">Gli allarmi <strong>tag-based</strong> e <strong>instruction-based</strong> si configurano nel controller, con rilevamento veloce e data e ora più precise.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Configura gli allarmi nel controller.</li>
+          <li>Attiva <strong>Use Alarms</strong> nella Station RA EtherNet/IP.</li>
+          <li>Usa gli <strong>Alarm Widgets</strong> della Template Library per vederli e gestirli a runtime.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t07-s02">
+    <h2>Alarm Summary e Alarm Manager</h2>
+    <p class="claim">Entrambi mostrano gli allarmi Logix e Optix, con contatori, filtri, colonne configurabili e <strong>Alarm Details</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Widget</th><th>Mostra</th><th>Azioni</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Alarm Summary</strong></td><td>Allarmi attivi</td><td>Acknowledge, Confirm, Shelve</td></tr>
+            <tr><td><strong>Alarm Manager</strong></td><td>Tutti gli allarmi</td><td>Shelve, Unshelve, Enable, Disable</td></tr>
+          </tbody>
+        </table>
+        <p>Le versioni <strong>Medium</strong> e <strong>Small</strong> sono adatte agli schermi più piccoli.</p>
+      </div>
+      <div class="note">
+        <p><strong>Contatori:</strong> Richiedono <strong>Enable alarms collection</strong> impostato su <code>True</code>.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch15-t08" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m08">
+  <article class="slide" id="ch15-t08-s01">
+    <h2>Esercizio 1 — Allarmi Digital</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Crea 2–3 variabili <strong>Boolean</strong> nel Model (es. <code>Alarm_OverTemp</code>, <code>Alarm_LowPressure</code>).</li>
+          <li>Definisci un <strong>Digital Alarm</strong> per ogni variabile.</li>
+          <li>Dalla Template Library, trascina un'<strong>Alarm Grid</strong> su una Screen.</li>
+          <li>Sulla stessa Screen, aggiungi uno <strong>Switch</strong> per ogni variabile e collega la sua proprietà <code>Checked</code> alla variabile.</li>
+          <li>Avvia il progetto, attiva gli switch e verifica che gli allarmi compaiano nella griglia.</li>
+          <li>Disattiva gli switch, poi riconosci e conferma gli allarmi: verifica che spariscano dalla griglia.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch15-t08-s02">
+    <h2>Esercizio 2 — Storico degli allarmi</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Aggiungi un DataStore <strong>EmbeddedDatabase</strong>.</li>
+          <li>Dalla Template Library, aggiungi un <strong>Alarms Event Logger</strong> e collegalo al DataStore con la sua proprietà <code>Database</code>.</li>
+          <li>Aggiungi un widget <strong>Alarm History Grid</strong> su una Screen e collega la sua proprietà <code>AlarmsEventLogger</code> al logger.</li>
+          <li>Avvia il progetto, fai scattare gli allarmi, riconoscili e verifica le righe dello storico.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

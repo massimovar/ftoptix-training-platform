@@ -1,0 +1,210 @@
+<section data-topic="ch29-t01" data-title="Configure the server" data-kind="practice" data-objective="Configure the server" data-sources="t1-legacy-m14 t1-historical-pdf t2-ua-server t2-ua-server-config t2-ua-server-props t2-ua-firewall">
+  <article class="slide" id="ch29-t01-s01">
+    <h2>OPC UA server</h2>
+    <p class="claim">An <strong>OPC UA server</strong> makes the data of your project available to OPC UA clients.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li>Add it with <strong>OPC-UA → New → OPC UA server</strong>.</li>
+          <li>Clients can read and write variables, receive events, and call methods.</li>
+          <li>A project can have only one server.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t01-s02">
+    <h2>Server properties</h2>
+    <p class="claim">Select the server and set these properties in the <strong>Properties</strong> panel.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Property</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Endpoint URL</strong></td><td>Protocol, hostname or IP address, and port. Default: <code>opc.tcp://localhost:59100</code></td></tr>
+            <tr><td><strong>Maximum number of connections</strong></td><td>Clients connected at the same time. More clients cost more tokens (chapter 1).</td></tr>
+            <tr><td><strong>Maximum number of subscriptions per session</strong></td><td>Limit for each client</td></tr>
+            <tr><td><strong>Sampling interval</strong></td><td>Minimum time between two readings of the field variables</td></tr>
+            <tr><td><strong>Use node path in NodeIds</strong></td><td>Shows the path of the node in its ID</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Firewall:</strong> On Windows, open the port of the Endpoint URL.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch29-t02" data-title="Nodes to publish" data-kind="practice" data-objective="Nodes to publish" data-sources="t1-legacy-m14 t1-historical-pdf t2-ua-server t2-ua-server-config">
+  <article class="slide" id="ch29-t02-s01">
+    <h2>Nodes to publish</h2>
+    <p class="claim">By default, the server publishes the entire project. Add a <strong>configuration</strong> to choose what each user sees.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Next to <strong>Nodes to publish</strong>, click <strong>(+)</strong>.</li>
+          <li>Add the <strong>Nodes</strong>. Their children are published too.</li>
+          <li>Add at least one of the <strong>Users</strong>: a project user or Anonymous.</li>
+        </ol>
+      </div>
+      <div class="note warn">
+        <p><strong>Important:</strong> Clients can write to the published variables. Publish only the nodes they need.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch29-t03" data-title="Server certificates" data-kind="practice" data-objective="Server certificates" data-sources="t1-legacy-m14 t2-ua-server-certs t2-ua-cert-folders t2-ua-runtime-trust">
+  <article class="slide" id="ch29-t03-s01">
+    <h2>Server certificate</h2>
+    <p class="claim">If you don't choose a certificate, the Runtime creates a self-signed one in <code>ApplicationFiles\PKI\Own\Certs</code>.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h3>Development</h3>
+          <ul>
+            <li>Use the self-signed certificate of the Runtime.</li>
+            <li>Never use it in production.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Production</h3>
+          <ul>
+            <li>Use a certificate issued by a Certificate Authority (CA).</li>
+            <li>Select the <code>.der</code> file in <strong>Server certificate file</strong>.</li>
+            <li>Select the <code>.pem</code> file in <strong>Server private key file</strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Security mode None:</strong> The server still uses certificates when a client logs in.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t03-s02">
+    <h2>Trust the clients</h2>
+    <p class="claim">The server puts the certificate of a new client in <code>ApplicationFiles\PKI\Rejected</code>. Move it to a trusted folder.</p>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="col">
+          <h3>In the project</h3>
+          <ul>
+            <li>Folder: <code>ProjectFiles\PKI\Trusted\Certs</code></li>
+            <li>The certificate is deployed with the application.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>On a running application</h3>
+          <ul>
+            <li>Folder: <code>ApplicationFiles\PKI\Trusted\Certs</code></li>
+            <li>It works after a few seconds, without a restart.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch29-t04" data-title="Client-server architecture" data-kind="practice" data-objective="Client-server architecture" data-sources="t1-historical-pdf t1-legacy-m17 t2-ua-client-config t2-ua-server-config t2-ua-cert-problems">
+  <article class="slide" id="ch29-t04-s01">
+    <h2>What the client can use</h2>
+    <p class="claim">With OPC UA, an Optix application can be the client of another Optix application. More than one client can use the same server.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Clients have access to:</p>
+        <ul>
+          <li>Variables</li>
+          <li>Methods</li>
+          <li>Alarms and historical alarms</li>
+          <li>DataLoggers and event loggers</li>
+          <li>Recipes</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Tokens:</strong> Both the server and the client cost tokens (chapter 1).</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t04-s02">
+    <h2>Set up the client</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In the server project, add the OPC UA server and publish the folders that the clients need.</li>
+          <li>In the client project, add an OPC UA client with the endpoint URL of the server.</li>
+          <li>Set <strong>Events</strong> to <strong>All</strong> to receive alarms and events.</li>
+          <li>In the OPC UA tag importer, select entire folders, such as Model, Alarms, Loggers, and DataStores, then click <strong>Synchronize</strong>.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Use the imported objects:</strong> They work as if they were part of the client project. For example, drag a DataLogger to a Data grid, or link the AlarmsEventLogger to an Alarm History Grid.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t04-s03">
+    <h2>Connection problems</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Problem</th><th>What to check</th></tr></thead>
+          <tbody>
+            <tr><td><strong>The client doesn't connect</strong></td><td>The address and port of the endpoint, and the firewall</td></tr>
+            <tr><td><strong>The connection is rejected</strong></td><td>Security mode and policy, trusted certificates, user and password</td></tr>
+            <tr><td><strong>Some nodes are missing</strong></td><td><strong>Nodes to publish</strong> for that user</td></tr>
+            <tr><td><strong>A variable has "Bad" status</strong></td><td>The node still exists on the server, and the connection works</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <p><strong>Tip:</strong> Connect with UaExpert to see if the problem is in the client or in the server.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch29-t05" data-title="🛠 Hands-on Lab" data-kind="practice" data-objective="🛠 Hands-on Lab" data-sources="t1-legacy-m14 t1-historical-pdf t2-certificate-create t2-ua-server-certs t2-ua-runtime-trust">
+  <article class="slide" id="ch29-t05-s01">
+    <h2>Exercise 1 — OPC UA Server</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Add an <strong>OPC UA server</strong> node to your project.</li>
+          <li>Configure the endpoint URL and leave the default <strong>Nodes to publish</strong> setting.</li>
+          <li>Run the project in the Emulator.</li>
+          <li>Open <strong>UaExpert</strong> and connect to your FT Optix OPC UA server.</li>
+          <li>Browse the exposed nodes and verify you can read/write variable values.</li>
+          <li>Call a method, such as <strong>Log</strong> of a DataLogger.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t05-s02">
+    <h2>Exercise 2 — OPC UA Certificate Configuration</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>In Studio, create a certificate and select its two files in the server.</li>
+          <li>Set <strong>Minimum message security mode</strong> to Signature and encryption, and <strong>Minimum security policy</strong> to Basic256Sha256.</li>
+          <li>Run the Emulator and connect with UaExpert. Accept the server certificate: the server rejects the one of UaExpert.</li>
+          <li>Move the rejected certificate to <code>ProjectFiles\PKI\Trusted\Certs</code> in the project.</li>
+          <li>Run the Emulator again, connect, and check that the connection is encrypted.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch29-t05-s03">
+    <h2>Exercise 3 — Client-Server Architecture</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Use a project with alarms, an alarm history, and a DataLogger as the server. Add an OPC UA server and run it.</li>
+          <li>Create a new project for the client and add an OPC UA client with <strong>Events</strong> set to <strong>All</strong>.</li>
+          <li>Import the folders Model, Alarms, Loggers, and DataStores.</li>
+          <li>Show the alarms, the alarm history, and the data of the DataLogger.</li>
+          <li>Run the client and acknowledge an alarm: it changes on the server too.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

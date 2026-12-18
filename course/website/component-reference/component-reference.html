@@ -1,0 +1,223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Optix Component Reference | FT Optix Training</title><script src="../assets/theme.js"></script><link rel="stylesheet" href="../assets/report.css"/><link rel="stylesheet" href="../assets/training.css"/>
+<style>
+  /* ---- Component Reference page-specific styles ---- */
+  .cr-toolbar{position:sticky;top:0;z-index:5;background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:18px 0 26px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:12px;}
+  .cr-search{display:flex;gap:10px;align-items:center;}
+  .cr-search input{flex:1;font-size:1rem;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-tertiary);color:var(--text-primary);outline:none;transition:var(--transition);}
+  .cr-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);}
+  .cr-count{font-size:.82rem;color:var(--text-muted);white-space:nowrap;}
+  .cr-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .cr-chip{font-size:.78rem;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--bg-tertiary);color:var(--text-secondary);cursor:pointer;transition:var(--transition);}
+  .cr-chip:hover{border-color:var(--accent);color:var(--accent);}
+  .cr-chip[aria-pressed="true"]{background:var(--accent-light);border-color:var(--accent);color:var(--accent);}
+  .cr-kind-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+  .cr-toolbar .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-right:4px;}
+  .cat-block{margin:34px 0;}
+  .cat-block > h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .cat-block .cat-n{font-size:.8rem;font-weight:600;color:var(--text-muted);}
+  .cat-intro{color:var(--text-secondary);margin:6px 0 10px;}
+  .group-head{margin:54px 0 0;font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.10em;color:var(--accent);border:0;padding:0;}
+  table.cr-table{table-layout:fixed;}
+  table.cr-table th.col-name{width:24%;} table.cr-table th.col-tag{width:14%;} table.cr-table th.col-ns{width:20%;}
+  td.col-name code{font-weight:600;background:var(--accent-light);}
+  .tag{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;}
+  .tag.t-object{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);}
+  .tag.t-variable{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);}
+  .tag.t-datatype{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);}
+  td.col-ns{font-size:.8rem;color:var(--text-muted);font-family:Menlo,Consolas,monospace;}
+  .no-desc{color:var(--text-muted);}
+  .cr-empty{padding:40px;text-align:center;color:var(--text-muted);}
+  mark{background:color-mix(in srgb,var(--warn) 35%,transparent);color:inherit;border-radius:3px;padding:0 1px;}
+  details.adv-cat > summary{font-weight:700;}
+  .cr-kinds-list{margin-top:8px;}
+</style>
+</head><body>
+<div class="page">
+<nav class="sidebar">
+  <div class="logo">FT <span>Optix</span> Training</div>
+  <a href="../index.html">← Home</a>
+  <a href="../index.html#resources">← Resources and useful links</a>
+  <h2>Categories</h2>
+  <div id="sidebar-nav"></div>
+</nav>
+<main class="main">
+<div class="breadcrumb"><a href="../index.html">Home</a> <span>›</span> Component Reference</div>
+
+<h1>Optix Component Reference <span class="badge accent">reference</span></h1>
+<p class="lead">Every node you can add to a FactoryTalk&nbsp;Optix project, organized by category. Each category explains what it is and where it lives in the project tree; each row lists the node, its kind, and the official description.</p>
+
+<div class="callout">
+<strong>How to read this page</strong>
+A FactoryTalk Optix project is a tree of <em>nodes</em>. Each node is an instance of a <strong>type</strong>. Types come in three kinds — shown as tags in every table:
+<ul class="cr-kinds-list">
+  <li><span class="tag t-object">Object</span> a structured node you place in the tree (a UI control, a driver, an alarm, a report…).</li>
+  <li><span class="tag t-variable">Variable</span> a node that holds a value (tags, properties, analog/digital variables…).</li>
+  <li><span class="tag t-datatype">Data Type</span> a value definition or enumeration used by properties and variables.</li>
+</ul>
+Descriptions come from the product Help. Where the Help has no prose description, the type's inheritance (<em>Sub-type of …</em>) is shown instead. The <code>Namespace</code> column is the Optix library the type belongs to.
+</div>
+
+<div class="cr-toolbar">
+  <div class="cr-search">
+    <input id="cr-q" type="search" placeholder="Search components by name or description… (e.g. button, alarm, trend, recipe)" autocomplete="off" aria-label="Search components"/>
+    <span class="cr-count" id="cr-count"></span>
+  </div>
+  <div class="cr-kind-row">
+    <span class="lbl">Kind</span>
+    <button class="cr-chip" data-kind="Object" aria-pressed="false">Object</button>
+    <button class="cr-chip" data-kind="Variable" aria-pressed="false">Variable</button>
+    <button class="cr-chip" data-kind="Data Type" aria-pressed="false">Data Type</button>
+  </div>
+  <div class="cr-filters" id="cr-cat-filters">
+    <span class="lbl">Category</span>
+    <button class="cr-chip" data-cat="__all" aria-pressed="true">All</button>
+  </div>
+</div>
+
+<div id="cr-content"></div>
+<div class="cr-empty" id="cr-empty" hidden>No components match your search.</div>
+
+<div class="nav-footer">
+  <a href="../index.html#resources">← Resources and useful links</a>
+  <span></span>
+</div>
+</main></div>
+<div class="theme-toggle"><button data-theme-choice="light" aria-pressed="false">☀</button><button data-theme-choice="auto" aria-pressed="true">Auto</button><button data-theme-choice="dark" aria-pressed="false">☾</button></div>
+
+<script src="component-data.js"></script>
+<script>
+// ── Category metadata: ordered display groups + intros ───────────────────────
+const GROUPS = [
+  { name:"User Interface", cats:[
+    {id:"UI - Containers & Layout", intro:"Nodes that hold and arrange other graphical objects. They live inside Screens and Panels under <code>UI/Screens</code> and define the structure and responsiveness of a page."},
+    {id:"UI - Input Controls", intro:"Interactive controls the operator uses to read and write values — buttons, text fields, selectors and sliders. Usually bound to model variables through dynamic links."},
+    {id:"UI - Shapes & Media", intro:"Vector shapes, images and embedded media used for synoptics, mimics and decoration."},
+    {id:"UI - Data Display", intro:"Controls that present collections of data (database tables, model nodes, alarms) as grids and lists."},
+    {id:"UI - Charts & Gauges", intro:"Visualization widgets for trends, process values and KPIs — charts, gauges, dials and sparklines."},
+    {id:"UI - Animations", intro:"Animation types that change a property over time, used to bring synoptics and transitions to life."},
+    {id:"UI - Events & Interaction", intro:"UI event types (mouse, value-changed, idle timeout…) that you handle to trigger commands and methods."},
+    {id:"UI - Keyboards & Input Methods", intro:"Virtual keyboards and on-screen input helpers for touch panels and Native UI presentations."},
+    {id:"UI - Styles & Theming", intro:"Style types and the StyleSheet that centralize the look & feel (colors, fonts, borders) of controls across the project."},
+    {id:"UI - Presentation & Session", intro:"The presentation engines (Native / Web) that render the UI and the per-client UI session context."},
+    {id:"UI - Data & Enum Types", intro:"Value definitions and enumerations used by UI properties (alignment, orientation, fill modes, fonts, sizes…)."},
+  ]},
+  { name:"Information Model & Data", cats:[
+    {id:"Model - Core Objects & Variables", intro:"The building blocks of the information model — objects, folders, variables and the base types every other node derives from. This is where your application data lives."},
+    {id:"Data - Loggers & Stores", intro:"Persistence layer: DataStores (SQLite, ODBC, InfluxDB), DataLoggers and EventLoggers that record process values and events, plus retentivity."},
+    {id:"Recipes", intro:"Recipe schema and recipe types used to store and apply sets of parameters to the machine."},
+    {id:"Localization & Engineering Units", intro:"Engineering-unit definitions used for analog variable localization and measurement-system conversion."},
+  ]},
+  { name:"Communication & Connectivity", cats:[
+    {id:"Communication Drivers", intro:"Field communication drivers and their station/tag types: Rockwell EtherNet/IP, Modbus, Siemens S7, Omron, Mitsubishi, TwinCAT, CODESYS and serial. Added under <code>Communication</code>."},
+    {id:"OPC UA - Client & Server", intro:"OPC UA Client (consume external servers) and OPC UA Server (expose the project) types and their configuration nodes."},
+    {id:"MQTT", intro:"MQTT client, broker connection and SparkplugB-related types for publish/subscribe messaging."},
+  ]},
+  { name:"Alarms, Reports & Logic", cats:[
+    {id:"Alarms", intro:"Alarm controller types (digital, level/limit, deviation, rate-of-change) and their supporting objects, plus alarm localization containers."},
+    {id:"Reports", intro:"The report engine and its layout components (sections, items, data sources) used to design and generate PDF reports."},
+    {id:"NetLogic", intro:"NetLogic — the C#/.NET runtime and design-time scripting node attached to the model to add custom logic."},
+  ]},
+  { name:"Security & System", cats:[
+    {id:"Audit & Signing", intro:"Audit-trail and electronic-signature types supporting traceability and 21 CFR Part 11-style workflows."},
+    {id:"System & Project", intro:"Project-level and system types: the HMI project root, users/roles, system variables, tag importer and platform UI roots (Native/Web)."},
+  ]},
+  { name:"OPC-UA Base Information Model", advanced:true, cats:[
+    {id:"OPC UA - Base Information Model", intro:"The standard OPC UA base type system that the whole Optix model inherits from. You rarely add these directly — they are the foundation every FT Optix type builds on. Collapsed by default; use search to explore."},
+  ]},
+];
+
+const NODES = window.OPTIX_NODES||[];
+const TAGCLASS = {"Object":"t-object","Variable":"t-variable","Data Type":"t-datatype"};
+
+// State
+let q = "";
+let activeCat = "__all";
+const activeKinds = new Set();
+
+const esc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function hi(text){ const t=esc(text); return q ? t.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"ig"),"<mark>$&</mark>") : t; }
+
+// Build category presence + counts
+const catCounts = {};
+NODES.forEach(n=>{catCounts[n.cat]=(catCounts[n.cat]||0)+1;});
+
+// Render sidebar nav + category filter chips
+const nav = document.getElementById("sidebar-nav");
+const filt = document.getElementById("cr-cat-filters");
+GROUPS.forEach(g=>{
+  const present = g.cats.filter(c=>catCounts[c.id]);
+  if(!present.length) return;
+  const gh = document.createElement("h2"); gh.textContent = g.name; gh.style.marginTop="16px"; nav.appendChild(gh);
+  present.forEach(c=>{
+    const a=document.createElement("a"); a.href="#cat-"+slug(c.id);
+    a.innerHTML = labelShort(c.id)+' <span style="color:var(--text-muted);font-size:.8em">'+catCounts[c.id]+'</span>';
+    nav.appendChild(a);
+    const chip=document.createElement("button"); chip.className="cr-chip"; chip.dataset.cat=c.id; chip.setAttribute("aria-pressed","false"); chip.textContent=labelShort(c.id);
+    filt.appendChild(chip);
+  });
+});
+function labelShort(id){ return id.replace(/^(UI|Model|Data|OPC UA) - /,"$1 · "); }
+function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,""); }
+
+// Render content
+function render(){
+  const content = document.getElementById("cr-content");
+  content.innerHTML="";
+  let shown=0;
+  GROUPS.forEach(g=>{
+    const present = g.cats.filter(c=>catCounts[c.id] && (activeCat==="__all"||activeCat===c.id));
+    if(!present.length) return;
+    const frag=document.createDocumentFragment();
+    const gh=document.createElement("div"); gh.className="group-head"; gh.textContent=g.name; frag.appendChild(gh);
+    present.forEach(c=>{
+      let rows = NODES.filter(n=>n.cat===c.id);
+      if(activeKinds.size) rows=rows.filter(n=>activeKinds.has(n.kind));
+      if(q){ const ql=q.toLowerCase(); rows=rows.filter(n=>n.name.toLowerCase().includes(ql)||(n.desc||"").toLowerCase().includes(ql)||(n.ns||"").toLowerCase().includes(ql)); }
+      if(!rows.length) return;
+      shown+=rows.length;
+      const block=document.createElement(g.advanced?"details":"div");
+      block.className = g.advanced?"cat-block adv-cat":"cat-block";
+      block.id="cat-"+slug(c.id);
+      block.innerHTML = buildCatInner(c, rows, g.advanced);
+      frag.appendChild(block);
+    });
+    if(frag.childNodes.length>1) content.appendChild(frag);
+  });
+  document.getElementById("cr-empty").hidden = shown>0;
+  const total=NODES.length;
+  document.getElementById("cr-count").textContent = (q||activeKinds.size||activeCat!=="__all") ? (shown+" of "+total+" shown") : (total+" components");
+}
+
+function buildCatInner(c, rows, advanced){
+  const label = esc(labelShort(c.id)), body = '<p class="cat-intro">'+c.intro+'</p>'+tableHtml(rows);
+  return advanced
+    ? '<summary><h2 style="display:inline;border:0;font-size:1.4rem">'+label+' <span class="cat-n">'+rows.length+'</span></h2></summary><div class="inner" style="padding-top:8px">'+body+'</div>'
+    : '<h2>'+label+' <span class="cat-n">'+rows.length+(rows.length===1?" type":" types")+'</span></h2>'+body;
+}
+
+function tableHtml(rows){
+  rows.sort((a,b)=>a.name.localeCompare(b.name));
+  let h='<table class="cr-table"><thead><tr><th class="col-name">Name</th><th class="col-tag">Kind</th><th>Description</th><th class="col-ns">Namespace</th></tr></thead><tbody>';
+  rows.forEach(n=>{
+    const tag='<span class="tag '+(TAGCLASS[n.kind]||"")+'">'+esc(n.kind||"")+'</span>';
+    const desc=n.desc?hi(n.desc):'<span class="no-desc">—</span>';
+    h+='<tr><td class="col-name"><code>'+hi(n.name)+'</code></td><td>'+tag+'</td><td>'+desc+'</td><td class="col-ns">'+esc(n.ns)+'</td></tr>';
+  });
+  return h+'</tbody></table>';
+}
+
+// Events
+document.getElementById("cr-q").addEventListener("input",e=>{q=e.target.value.trim();render();});
+document.querySelectorAll('.cr-kind-row .cr-chip').forEach(btn=>btn.addEventListener("click",()=>{
+  const k=btn.dataset.kind, on=!activeKinds.delete(k); if(on) activeKinds.add(k); btn.setAttribute("aria-pressed",on); render();
+}));
+document.getElementById("cr-cat-filters").addEventListener("click",e=>{
+  const btn=e.target.closest(".cr-chip"); if(!btn) return;
+  activeCat=btn.dataset.cat;
+  document.querySelectorAll('#cr-cat-filters .cr-chip').forEach(b=>b.setAttribute("aria-pressed", b===btn));
+  render();
+});
+
+render();
+</script>
+</body></html>

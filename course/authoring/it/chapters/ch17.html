@@ -1,0 +1,150 @@
+<section data-topic="ch17-t01" data-title="UI Session" data-kind="practice" data-objective="UI Session" data-sources="t1-legacy-m16 t1-ui-session-ref t1-timeline">
+  <article class="slide" id="ch17-t01-s01">
+    <h2>UI Session</h2>
+    <p class="claim">Una <strong>sessione</strong> è un contesto di runtime in cui un utente esegue operazioni di lettura e scrittura in base ai suoi permessi.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Espone anche informazioni di contesto, come i gruppi e il locale dell'utente: così puoi costruire interfacce dinamiche guidate da permessi, impostazioni o proprietà dell'utente.</p>
+        <p>Una sessione viene <strong>generata automaticamente</strong> ogni volta che un client si collega a un presentation engine. Ogni engine ha la <strong>propria sessione indipendente</strong>:</p>
+        <ul>
+          <li>Un client sul <strong>WebPresentationEngine</strong> crea una sessione separata da quella del <strong>NativePresentationEngine</strong>.</li>
+          <li>Due browser collegati allo stesso WebPresentationEngine hanno ciascuno la propria sessione.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch17-t01-s02">
+    <h2>Creare una UI Session</h2>
+    <p class="claim">Una <strong>UI Session</strong> definisce una sessione di runtime personalizzata per i presentation engine Native e Web, e controlla come si comporta la UI per un client collegato.</p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <ol>
+          <li>Tasto destro sulla cartella <strong>UI</strong> in Project view e seleziona <strong>New → UI Session</strong>.</li>
+          <li>Assegnala a un engine: imposta la proprietà <strong>Session</strong> dell'engine sulla nuova UI Session (fallo per il NativePresentationEngine, per il WebPresentationEngine o per entrambi).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch17-t01-s03">
+    <h2>Proprietà della UI Session</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table class="compact">
+          <thead><tr><th>Proprietà</th><th>Descrizione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Inactivity timeout duration</strong></td><td>Tempo di inattività dopo il quale può scattare l'<strong>IdleTimeoutEvent</strong>.</td></tr>
+            <tr><td><strong>Inactivity timeout active</strong></td><td>Boolean che stabilisce se l'<strong>IdleTimeoutEvent</strong> scatta dopo il timeout. <code>True</code> = l'evento scatta (così puoi eseguire un comando, es. logout o navigazione); <code>False</code> = nessun evento.</td></tr>
+            <tr><td><strong>Locale</strong></td><td>Formati regionali (data, ora, numeri).</td></tr>
+            <tr><td><strong>Language</strong></td><td>Lingua dell'interfaccia utente.</td></tr>
+            <tr><td><strong>Measurement system</strong></td><td>Sistema di misura, per mostrare le unità in modo coerente.</td></tr>
+            <tr><td><strong>Style sheet</strong></td><td>Style sheet della sessione (se manca, vale quello del presentation engine).</td></tr>
+            <tr><td><strong>Scale factor</strong></td><td>Ridimensiona la UI e i font. Il valore predefinito è <code>1</code> (nessun ridimensionamento). Il valore viene salvato per ogni dispositivo o indirizzo web.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Errore comune:</strong> <em>Inactivity timeout active</em> <strong>non</strong> ferma e non chiude la sessione. Una sessione finisce solo quando si chiude l'applicazione (NativePresentationEngine) o la scheda del browser (WebPresentationEngine). La proprietà abilita l'<strong>IdleTimeoutEvent</strong>: aggiungi all'evento un comando (es. logout, ritorno alla schermata iniziale, screen saver), che viene eseguito allo scadere del tempo.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch17-t01-s04">
+    <h2>Informazioni sul client</h2>
+    <p class="claim">La UI Session ti dice anche quale client è collegato.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>IP Address:</strong> l'indirizzo IP del client web. Esempio: aprire una schermata diversa per ogni client.</li>
+          <li><strong>IsWeb / IsNative:</strong> <code>True</code> quando la sessione è web o nativa.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Riconnessione:</strong> Se un client web perde la connessione con il Runtime, avvisa l'operatore e si ricollega da solo quando la connessione ritorna.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch17-t02" data-title="Variabili di sessione" data-kind="practice" data-objective="Variabili di sessione" data-sources="t1-legacy-m16 t1-historical-pdf">
+  <article class="slide" id="ch17-t02-s01">
+    <h2>Creare le variabili di sessione</h2>
+    <p class="claim">Le variabili di sessione si creano nel <strong>pannello Properties della UI Session</strong>, con <strong>+ → Variable</strong>.</p>
+    <div class="slide-body">
+      <div class="col">
+        <p>Conservano <strong>dati specifici dell'utente</strong> a runtime. I dati sono isolati per sessione, così più utenti della stessa applicazione non interferiscono tra loro (input, filtri e viste indipendenti).</p>
+        <p>Per leggere o scrivere una variabile di sessione da un widget, aggiungi un <strong>Dynamic Link</strong> e vai a <code>Aliases &gt; {Session} &gt; Session &gt; UI Session &gt; UISession1</code> → la tua variabile.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch17-t02-s02">
+    <h2>Ambito delle variabili</h2>
+    <p class="claim"></p>
+    <div class="slide-body roomy">
+      <div class="col">
+        <table>
+          <thead><tr><th>Ambito</th><th>Contesto</th><th>Comportamento</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Model / CommDriver</strong></td><td>Progetto</td><td>Stesso valore in tutte le sessioni e in tutti i pannelli.</td></tr>
+            <tr><td><strong>Variabili di pannello</strong></td><td>Pannello</td><td>Diverse tra le sessioni; <strong>si azzerano quando cambi pannello</strong>.</td></tr>
+            <tr><td><strong>Variabili di sessione</strong></td><td>Sessione</td><td>Diverse tra le sessioni (specifiche dell'utente); <strong>restano quando cambi pannello</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch17-t02-s03">
+    <h2>Esempio</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Variabile</th><th>Session1, Panel1</th><th>Session1, Panel2</th><th>Session2, Panel1</th><th>Session2, Panel2</th></tr></thead>
+          <tbody>
+            <tr><td><strong>var1</strong> = variabile del Model</td><td>11</td><td>11</td><td>11</td><td>11</td></tr>
+            <tr><td><strong>var2</strong> = variabile di pannello</td><td>2</td><td>1</td><td>3</td><td>4</td></tr>
+            <tr><td><strong>var3</strong> = variabile di sessione</td><td>7</td><td>7</td><td>8</td><td>8</td></tr>
+          </tbody>
+        </table>
+        <h3>Esempi di UI Session diverse</h3>
+        <ul>
+          <li>Una sessione attiva sul Native Presentation Engine e un'altra sul Web Presentation Engine.</li>
+          <li>Due browser collegati allo stesso Web Presentation Engine.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch17-t03" data-title="Trasferimento di file via web" data-kind="practice" data-objective="Trasferimento di file via web" data-sources="t1-release t1-timeline">
+  <article class="slide" id="ch17-t03-s01">
+    <h2>Trasferimento di file via web</h2>
+    <p class="claim">La UI Session ha due metodi per spostare file tra il Runtime e il client web.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ul>
+          <li><strong>Download:</strong> dal Runtime al dispositivo del client.</li>
+          <li><strong>Upload:</strong> dal dispositivo del client al Runtime.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><strong>Configurazione:</strong> Aggiungi una UI Session al progetto e assegnala alla proprietà <strong>Session</strong> del Web Presentation Engine. I due metodi si trovano su quella UI Session.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch17-t04" data-title="🛠 Laboratorio pratico" data-kind="practice" data-objective="🛠 Laboratorio pratico" data-sources="t1-legacy-m16">
+  <article class="slide" id="ch17-t04-s01">
+    <h2>Esercizio 1 — Variabili di sessione tra sessioni e pannelli</h2>
+    <p class="claim"></p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Tasto destro sulla cartella <strong>UI</strong> e aggiungi <strong>New → UI Session</strong> (<code>UISession1</code>). Nel suo pannello Properties, aggiungi una variabile <code>SessionVariable</code>.</li>
+          <li>Imposta la proprietà <strong>Session</strong> di <strong>NativePresentationEngine</strong> e <strong>WebPresentationEngine</strong> su <code>UISession1</code>.</li>
+          <li>Crea due pannelli, <code>Screen1</code> e <code>Screen2</code>, con un <strong>NavigationPanel</strong> per passare dall'uno all'altro. Aggiungi una <code>ModelVariable</code> alla cartella Model e una <code>PanelVariable</code> a <code>Screen1</code>.</li>
+          <li>Su <code>Screen1</code>, aggiungi tre TextBox e collega con un Dynamic Link il loro <strong>Text</strong> a <code>ModelVariable</code>, a <code>SessionVariable</code> (da <code>Aliases &gt; {Session} &gt; Session &gt; UI Session &gt; UISession1</code>) e a <code>PanelVariable</code>.</li>
+          <li>Avvia l'emulatore e apri più istanze web, all'indirizzo IP e alla porta del WebPresentationEngine (es. <code>http://127.0.0.1:8080</code>).</li>
+          <li>Verifica il comportamento: la variabile del Model è identica ovunque; quella di sessione è diversa per ogni sessione ma resta quando cambi pannello; quella di pannello è diversa per ogni sessione e si azzera quando cambi pannello.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,128 @@
+<section data-topic="ch33-t01" data-title="Come OPC UA protegge i dati" data-kind="practice" data-objective="Come OPC UA protegge i dati" data-sources="t1-historical-pdf t1-legacy-m19 t2-ua-security t2-ua-keys t2-ua-mode t2-ua-policy t2-ua-user">
+  <article class="slide" id="ch33-t01-s01">
+    <h2>Chiave pubblica e privata</h2>
+    <p class="claim">La crittografia asimmetrica usa coppie di chiavi: una chiave pubblica e una chiave privata.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li>Alice chiede il lucchetto di Bob e lo riceve (<strong>chiave pubblica</strong>).</li>
+          <li>Alice chiude la lettera con il lucchetto.</li>
+          <li>Alice invia la lettera chiusa a Bob.</li>
+          <li>Bob la apre con la sua chiave (<strong>chiave privata</strong>), che ha solo lui.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <p><strong>Firma:</strong> Bob firma con la sua chiave privata, e tutti possono verificare la firma con la sua chiave pubblica.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch33-t01-s02">
+    <h2>Secure Channel e Session</h2>
+    <p class="claim">Una connessione protetta ha due livelli.</p>
+    <div class="slide-body">
+      <div class="col">
+        <ol>
+          <li><strong>Secure Channel:</strong> client e server si scambiano i loro certificati di applicazione.</li>
+          <li><strong>Session:</strong> sopra il Secure Channel, l'utente fa il login come Anonymous, con User/Password o con un certificato (Certificate).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch33-t01-s03">
+    <h2>Security mode e policy</h2>
+    <p class="claim">Client e server scelgono come proteggere i messaggi.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Security mode</th><th>Protezione</th></tr></thead>
+          <tbody>
+            <tr><td><strong>None</strong></td><td>Nessuna protezione</td></tr>
+            <tr><td><strong>Signature</strong></td><td>Chi riceve controlla chi ha inviato il messaggio e che nessuno l'abbia modificato</td></tr>
+            <tr><td><strong>Signature and encryption</strong></td><td>In più, solo chi riceve può leggere il messaggio</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><strong>Policy:</strong> Stabilisce gli algoritmi. Dalla meno alla più sicura: Basic256Sha256, Aes128_Sha256_RsaOaep, Aes256_Sha256_RsaPss.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch33-t02" data-title="Certificati" data-kind="practice" data-objective="Certificati" data-sources="t1-historical-pdf t1-legacy-m19 t2-ua-certs t2-ua-keys t2-ua-user t2-ua-user-login t2-ua-cert-folders">
+  <article class="slide" id="ch33-t02-s01">
+    <h2>Certificati di applicazione e utente</h2>
+    <p class="claim">Un certificato contiene una chiave pubblica e dice chi è il proprietario.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Certificato</th><th>Identifica</th><th>Cartella attendibile sul server</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Applicazione</strong></td><td>Il client o il server</td><td><code>PKI\Trusted\Certs</code></td></tr>
+            <tr><td><strong>Utente</strong></td><td>L'utente che fa il login: il Common name è il nome utente</td><td><code>PKI\User\Trusted\Certs</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>File:</strong> <code>.der</code> è il certificato con la chiave pubblica, <code>.pem</code> è la chiave privata. Non condividere mai il file <code>.pem</code>.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch33-t02-s02">
+    <h2>Self-signed o emesso da una CA</h2>
+    <p class="claim">Una Certificate Authority (CA) firma i certificati e garantisce chi è il proprietario.</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th></th><th>Self-signed</th><th>Emesso da una CA</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Firmato da</strong></td><td>Il suo proprietario</td><td>Una CA pubblica, o privata, come il tuo reparto IT</td></tr>
+            <tr><td><strong>Attendibilità</strong></td><td>Ogni applicazione deve renderlo attendibile</td><td>Lo accettano le applicazioni che considerano attendibile la CA</td></tr>
+            <tr><td><strong>Uso</strong></td><td>Test e uso interno</td><td>Produzione</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn">
+        <p><strong>Scadenza:</strong> Sostituisci il certificato prima che scada, altrimenti la connessione si interrompe.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section data-topic="ch33-t03" data-title="Creare un certificato" data-kind="practice" data-objective="Creare un certificato" data-sources="t1-historical-pdf t1-legacy-m19 t2-certificate-create t2-ua-cert-folders t2-ua-spec-certificate">
+  <article class="slide" id="ch33-t03-s01">
+    <h2>Campi in Studio</h2>
+    <p class="claim">Compila questi campi in <strong>Create certificate</strong> (capitolo 28).</p>
+    <div class="slide-body">
+      <div class="col">
+        <table>
+          <thead><tr><th>Campo</th><th>Cosa inserire</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Common name</strong></td><td>Nome dell'applicazione: <code>FTOptixApplication</code> di default</td></tr>
+            <tr><td><strong>Organization, Locality, State, Country</strong></td><td>Dati della tua azienda. Country ha due lettere, come <code>IT</code></td></tr>
+            <tr><td><strong>Application URI</strong></td><td>Lo stesso dell'applicazione: <strong>Product URI</strong> nel server, <strong>Application URI</strong> nel client</td></tr>
+            <tr><td><strong>Domain names</strong></td><td>Tutti i nomi del dispositivo, in minuscolo</td></tr>
+            <tr><td><strong>IP addresses</strong></td><td>Facoltativo: meglio un domain name, nel caso l'IP cambi</td></tr>
+            <tr><td><strong>RSA key strength, Signature algorithm</strong></td><td>Valori più alti sono più sicuri, ma usano più risorse</td></tr>
+            <tr><td><strong>Expiration date</strong></td><td>Una durata più lunga richiede meno manutenzione, ma è meno sicura</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+  <article class="slide" id="ch33-t03-s02">
+    <h2>Richiedere un certificato a una CA</h2>
+    <p class="claim">Usa OpenSSL per creare la chiave privata e la richiesta per la CA.</p>
+    <div class="slide-body">
+      <pre><code># Crea la chiave privata
+openssl genrsa -out server.pem 2048
+
+# Crea la richiesta e rispondi alle domande
+openssl req -new -key server.pem -addext "subjectAltName=URI:&lt;Product URI&gt;,DNS:&lt;host&gt;" -out server.csr
+
+# Invia server.csr alla CA, poi converti il certificato che ricevi
+openssl x509 -in server.crt -outform der -out server.der</code></pre>
+      <div class="note">
+        <p><strong>Certificato della CA:</strong> Importalo in <code>ProjectFiles\PKI\Issuers\Certs</code>, e la sua lista di revoca (CRL) in <code>Issuers\Crl</code>.</p>
+      </div>
+    </div>
+  </article>
+</section>
