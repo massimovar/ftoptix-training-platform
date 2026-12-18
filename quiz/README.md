@@ -46,7 +46,7 @@ the question-bank JSON format, scoring rules and how to add questions are in
 ## Repository Status
 
 This folder is part of the FT Optix Training Platform repository, published at
-<https://github.com/massimovar/test>. The current layout is in
+<https://github.com/massimovar/ftoptix-training-platform>. The current layout is in
 [ARCHITECTURE.md](../docs/ARCHITECTURE.md).
 
 ## Install and Start

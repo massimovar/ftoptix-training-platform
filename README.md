@@ -5,7 +5,7 @@ Training material for FactoryTalk Optix, in English and Italian:
 - **Course:** a static slide site with 3 tiers and 42 chapters, for instructor-led training.
 - **Quiz:** four daily quizzes with a live leaderboard, run by a small Node.js server.
 
-**[Open the course online](https://massimovar.github.io/test/)**
+**[Open the course online](https://massimovar.github.io/ftoptix-training-platform/)**
 
 > **Work in progress.** All chapters have been rewritten. The quiz questions have not been aligned with the new chapters yet.
 

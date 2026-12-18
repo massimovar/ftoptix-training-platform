@@ -1,0 +1,42 @@
+# Publishes only course/website on GitHub Pages.
+# In the repository settings, Pages > Source must be "GitHub Actions".
+name: Publish the course
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+# Two jobs: in a single one, deploy-pages can run before GitHub lists the uploaded site.
+# If "deploy" fails, use "Re-run failed jobs": it publishes the site already uploaded.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the generated site is up to date
+        run: python3 tools/workbook/build_course.py --check
+      - name: Run the Python tests
+        run: python3 -m unittest discover -s tools/workbook/tests -p "test_*.py"
+      - name: Run the search and page tests
+        run: node --test tools/workbook/tests/course.test.js
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: course/website
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

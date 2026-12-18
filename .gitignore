@@ -1,0 +1,78 @@
+# FT Optix Training Platform - ignore rules
+# Policy: version everything needed to rebuild and maintain the platform
+# (sources, content, question banks, tests, lockfiles, docs, configuration,
+# trainer-only source material), whether or not it is publicly deployed.
+# Ignore only dependencies, caches, reproducible generated output, test output,
+# logs, credentials and local noise.
+# Deliberately NOT ignored: package-lock.json, tools/wayground/ spreadsheets (trainer-only),
+# course/authoring/site/component-reference/component-data.js. The last is generated, but regenerating
+# it needs tools that are not available everywhere (openpyxl, a local Optix Studio Help
+# install), so it is not reliably reproducible.
+#
+# Kept out of the public repo (this repo is public so GitHub Pages works):
+# trainer-only answer key and internal recovery reports. Files stay on disk locally.
+internal/
+ANSWER_KEY.md
+
+# --- Node / npm ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.npm-cache/
+.pnpm-store/
+
+# --- Python (tools) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Temporary output, test output and logs ---
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+*.rej
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# --- Local configuration and secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+
+# --- Private runtime data (never publish participant results) ---
+/quiz/exports/
+/quiz/results/
+
+# --- IDE and editor caches ---
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.code-workspace
+
+# --- OS-specific files ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*~
+~$*

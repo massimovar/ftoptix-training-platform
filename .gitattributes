@@ -1,0 +1,29 @@
+# Line-ending and binary policy for the FT Optix Training Platform.
+# The repository stores LF for text; the working tree uses the eol set below, on every platform.
+* text=auto
+
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+
+# Added beyond the agreed list: the Wayground spreadsheets are zip containers and must never be converted.
+*.xlsx binary
+
+# The curriculum snapshot stays byte-identical to the external master CSV.
+course/authoring/curriculum.csv -text
